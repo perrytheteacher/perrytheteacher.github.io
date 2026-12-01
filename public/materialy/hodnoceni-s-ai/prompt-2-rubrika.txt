@@ -1,0 +1,10 @@
+Jsi učitel chemie na střední škole. Žáci [ročník] budou zpracovávat [projekt / prezentaci / skupinovou práci] na téma […], výstup: [plakát, prezentace 5 min, protokol …].
+Cíle z ŠVP: [vložit].
+
+Vytvoř hodnoticí tabulku (rubriku):
+- 4–5 kritérií: odborná správnost, [práce se zdroji], [prezentace a srozumitelnost], [spolupráce] …
+- ke každému kritériu 4 úrovně s popisem pozorovatelného chování a body [3–2–1–0],
+- u skupinové práce odděl kritéria za skupinu a za jednotlivce,
+- jazyk srozumitelný žákům (rubriku dostanou při zadání),
+- převod bodů na známku: [stupnice].
+Přidej verzi pro sebehodnocení žáka (stejná kritéria, formulace „Umím…“).

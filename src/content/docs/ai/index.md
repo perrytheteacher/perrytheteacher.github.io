@@ -8,4 +8,8 @@ sidebar:
 
 Jak umělá inteligence funguje a jak ji rozumně využívat ve škole.
 
-Kapitoly postupně doplňujeme.
+## Články
+
+- [Hodnocení písemných prací s pomocí AI](/ai/hodnoceni-pisemnych-praci-s-ai/) – kritéria před výukou, sumativní hodnocení písemky, slovní a formativní zpětná vazba, prompty ke stažení.
+
+Další články postupně doplňujeme.

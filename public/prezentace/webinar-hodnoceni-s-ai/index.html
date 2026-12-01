@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hodnocení s pomocí AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#122987; --navy2:#0F2C99; --blue:#143DCB; --sky:#6ABFF5; --ice:#F3F8FF; --silver:#D3D5DB;
+  --ink:#000; --muted:#3a3f48; --line:#c9cfdb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#00051b;overflow:hidden}
+body.zoomed{overflow:auto}
+#spacer{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none}
+#zoomlbl{min-width:56px!important;font-size:13px!important}
+body{font-family:Ubuntu,system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.slide{position:absolute;inset:0;padding:56px 72px 64px;display:none;flex-direction:column;background:var(--ice);overflow:hidden}
+.slide.active{display:flex}
+/* dark brand slides */
+.dark{background:radial-gradient(87.74% 87.74% at 50% 12.26%,#6ABFF5 0%,#143DCB 30.8%,#122987 100%);color:#fff}
+.dark .muted{color:#d9e6ff}
+.title-xl{font-family:"Exo 2",Ubuntu,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;
+  background:linear-gradient(#F3F8FF 0%,#D3D5DB 50%,#F3F8FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:"Exo 2",Ubuntu,sans-serif;font-weight:800;font-size:64px}
+h2{font-family:"Exo 2",Ubuntu,sans-serif;font-weight:600;font-size:34px;color:var(--navy);margin-bottom:6px;letter-spacing:.01em}
+.dark h2{color:#fff}
+.kicker{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.dark .kicker{color:var(--sky)}
+.lead{font-size:21px;color:var(--muted);margin-bottom:24px;max-width:1050px;line-height:1.4}
+.dark .lead{color:#e6eeff}
+p,li{font-size:20px;line-height:1.45}
+ul.b{list-style:none;display:grid;gap:10px}
+ul.b li{padding-left:28px;position:relative}
+ul.b li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:3px;background:linear-gradient(#6ABFF5,#143DCB)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card h3{font-size:20px;color:var(--navy);margin-bottom:8px}
+.card p,.card li{font-size:17px}
+.num{font-family:"Exo 2",sans-serif;font-weight:800;font-size:30px;color:var(--blue);line-height:1;margin-bottom:8px}
+.pill{display:inline-block;background:var(--sky);color:var(--navy);font-weight:700;font-size:14px;border-radius:8px;padding:5px 12px;margin-right:6px}
+.quote-bad{text-decoration:line-through;color:var(--muted)}
+.ex{background:#fff;border-left:5px solid var(--blue);border-radius:8px;padding:14px 18px;font-size:18px;line-height:1.45}
+.ex small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;font-size:16px;line-height:1.35;color:#000}
+th{font-weight:700}
+pre{font-family:"Ubuntu Mono",monospace;font-size:15px;line-height:1.4;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow:auto;white-space:pre-wrap;color:#000}
+.footer{position:absolute;left:72px;right:72px;bottom:20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.dark .footer{color:#cfe0ff}
+.footer img{height:16px}
+.logos{display:flex;gap:28px;align-items:center}
+.logos img{height:22px}
+a{color:var(--blue);font-weight:700}
+.dark a{color:#fff;text-decoration:underline}
+.btn{font-family:Ubuntu,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--navy)}
+/* timeline */
+.tl{display:flex;height:150px;margin-top:8px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.tl div{border-right:1px solid var(--line);padding:10px 8px;font-size:14px;line-height:1.3;background:#fff;display:flex;flex-direction:column;gap:4px}
+.tl div:last-child{border-right:0}
+.tl b{font-family:"Exo 2",sans-serif;font-size:13px;color:var(--blue)}
+.tl .pr{background:linear-gradient(#6ABFF5 0%,#143DCB 54.81%);color:#fff}
+.tl .pr b{color:#fff}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.flow .card{padding:14px 14px;position:relative}
+.flow .card p{font-size:15px;line-height:1.35}
+.flow .card h3{font-size:16px}
+.cycle{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+.cycle .card{position:relative}
+.cycle .card:not(:last-child)::after{content:"→";position:absolute;right:-28px;top:42%;font-size:24px;color:var(--blue);font-weight:700}
+.section-num{font-family:"Exo 2",sans-serif;font-weight:800;font-size:140px;line-height:1;opacity:.25}
+#ui{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;z-index:10;font-family:Ubuntu,sans-serif}
+#ui button{min-width:40px;width:auto!important;padding:0 8px;background:rgba(18,41,135,.85);color:#fff;border:1px solid #6ABFF5;border-radius:8px;width:40px;height:34px;font-size:16px;cursor:pointer}
+#count{color:#fff;background:rgba(18,41,135,.85);border-radius:8px;padding:8px 6px;font-size:13px;align-self:center;min-width:64px;text-align:center}
+#bar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,#6ABFF5,#143DCB);z-index:10;transition:width .2s}
+.disclaimer{font-size:12px;color:#cfe0ff;font-style:italic;margin-top:auto;border-top:1px solid rgba(255,255,255,.3);padding-top:10px}
+.hero-img{position:absolute;right:0;top:0;bottom:0;width:46%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%);opacity:.9}
+@media print{html,body{overflow:visible;background:#fff}#ui,#bar{display:none}#stage{position:static;transform:none!important}.slide{display:flex!important;position:relative;page-break-after:always;height:720px;width:1280px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide dark">
+  <img class="hero-img" src="https://navratdobudoucnosti.cz/_media/predmety/chemie.webp" alt="" onerror="this.remove()">
+  <div class="logos" style="position:relative"><img src="https://navratdobudoucnosti.cz/_media/logo-main.svg" alt="Návrat do budoucnosti" onerror="this.replaceWith('Návrat do budoucnosti')"></div>
+  <div style="margin-top:auto;margin-bottom:auto;position:relative;max-width:700px">
+    <div class="kicker">Webinář AI kabinetu chemie</div>
+    <h1 class="title-xl" style="font-size:58px">Hodnocení<br>s pomocí AI</h1>
+    <p class="lead" style="margin-top:22px">Od bodů a známek k formativní a slovní zpětné vazbě. Prakticky na skenech písemek z chemie.</p>
+    <p style="font-size:20px"><b>Jaroslav Peřka</b> · AI praktik, AI kabinet</p>
+  </div>
+  <div class="footer"><span>Zavádění nástrojů AI do výuky na SŠ Ústeckého kraje</span><img src="https://navratdobudoucnosti.cz/_media/uk_logo.svg" alt="Ústecký kraj" onerror="this.remove()"></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Program · 120 min</div>
+  <h2>Od kritérií k hodnocení, po každé části praxe</h2>
+  <p class="lead">Začneme tím, co hodnocení předchází. Pak si hodnocení vyzkoušíte sami na vyzkoušených zadáních a porovnáte s mým hodnocením.</p>
+  <div class="tl">
+    <div style="flex:5"><b>0:00</b>Přivítání</div>
+    <div style="flex:20"><b>0:05</b>Úvod: kritéria před výukou</div>
+    <div style="flex:5"><b>0:25</b>GDPR, ověřování</div>
+    <div style="flex:20"><b>0:30</b>Část 1: sumativní hodnocení</div>
+    <div class="pr" style="flex:15"><b>0:50</b>Praxe A</div>
+    <div style="flex:5"><b>1:05</b>Pauza</div>
+    <div style="flex:20"><b>1:10</b>Část 2: formativní a slovní</div>
+    <div class="pr" style="flex:15"><b>1:30</b>Praxe B</div>
+    <div style="flex:10"><b>1:45</b>Srovnání s učitelem</div>
+    <div style="flex:5"><b>1:55</b>Závěr</div>
+  </div>
+  <div class="grid3" style="margin-top:28px">
+    <div class="card"><h3>Co budete potřebovat</h3><p>Účet aspoň v jednom modelu: ChatGPT, Gemini, Claude nebo Copilot (ideálně se školním účtem).</p></div>
+    <div class="card"><h3>Podklady</h3><p>Pět vyzkoušených zadání s anonymizovanými pracemi žáků, klíče a srovnávací tabulka.</p><p style="margin-top:8px"><a href="/ai/hodnoceni-pisemnych-praci-s-ai/#materiály" target="_blank" rel="noopener">Složka s materiály →</a></p></div>
+    <div class="card"><h3>Výstup pro vás</h3><p>Prompty na kritéria, rubriku, sumativní i slovní hodnocení, upravené pro vaše třídy.</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Cíle</div>
+  <h2>Po webináři zvládnete</h2>
+  <div class="grid3" style="margin-top:22px">
+    <div class="card"><div class="num">01</div><p>Stanovit hodnoticí kritéria před výukovým celkem a odvodit z nich materiály, písemku nebo rubriku.</p></div>
+    <div class="card"><div class="num">02</div><p>Připravit klíč a pravidla bodování a získat z AI body, statistiku, slabá místa a návrh známek.</p></div>
+    <div class="card"><div class="num">03</div><p>Doplnit specifika třídy a nezaviněné handicapy a zmírnit přísnost AI.</p></div>
+    <div class="card"><div class="num">04</div><p>Vybrat typ slovního či formativního hodnocení a napsat k němu prompt.</p></div>
+    <div class="card"><div class="num">05</div><p>Ověřit výstup AI proti vlastnímu hodnocení a vědět, kde AI chybuje.</p></div>
+    <div class="card"><div class="num">06</div><p>Dodržet GDPR: anonymizace a minimum osobních údajů v promptu.</p></div>
+  </div>
+</section>
+
+<!-- 3a -->
+<section class="slide dark">
+  <div style="margin:auto 0">
+    <div class="section-num title-xl">00</div>
+    <h1 class="title-xl" style="font-size:52px">Hodnocení začíná<br>před výukou</h1>
+    <p class="lead" style="margin-top:18px">Písemku dobře vyhodnotím jen tehdy, když měří to, co bylo cílem výuky.</p>
+  </div>
+  <div class="footer"><img src="https://navratdobudoucnosti.cz/_media/logo-main.svg" alt="" onerror="this.remove()"><span>Úvod · 20 min</span></div>
+</section>
+
+<!-- 3b -->
+<section class="slide">
+  <div class="kicker">Úvod · cesta A: písemná práce</div>
+  <h2>Kritéria → materiály → písemka → hodnocení</h2>
+  <p class="lead">Kritéria stanovím před výukovým celkem a všechno další z nich odvodím. Žáci je znají od začátku.</p>
+  <div class="cycle">
+    <div class="card"><div class="num">1</div><h3>Hodnoticí kritéria</h3><p>Z výstupů ŠVP 4–6 pozorovatelných dovedností: „žák pojmenuje halogenderivát“, „doplní produkt a typ reakce“.</p></div>
+    <div class="card"><div class="num">2</div><h3>Studijní materiály</h3><p>Učebnice, podklady, prezentace. Každé kritérium má místo, kde se učí a procvičuje.</p></div>
+    <div class="card"><div class="num">3</div><h3>Písemka</h3><p>Podle kritérií a materiálů. U každé úlohy je jasné, co měří; váha kritéria = body.</p></div>
+    <div class="card"><div class="num">4</div><h3>Hodnocení</h3><p>Podle týchž kritérií: statistika po úlohách (část 1), kritéria jako oblasti slovního hodnocení (část 2).</p></div>
+  </div>
+  <div class="ex" style="margin-top:24px"><small>Pravidlo</small>Co studijní materiály nepokrývají, nepatří do písemky. Co písemka neměří, nebylo kritériem.</div>
+</section>
+
+<!-- 3c -->
+<section class="slide">
+  <div class="kicker">Úvod · cesta B: projekt, prezentace, skupinová práce</div>
+  <h2>Transparentní kritéria v rubrice</h2>
+  <p class="lead">Žáci dostanou hodnoticí tabulku spolu se zadáním. Vědí předem, jak vypadá výborný i nedostatečný výstup.</p>
+  <table>
+    <tr><th style="width:22%">Kritérium</th><th>3 b</th><th>2 b</th><th>1 b</th><th>0 b</th></tr>
+    <tr><td><b>Odborná správnost</b></td><td>vše správně, vzorce s indexy</td><td>drobné nepřesnosti</td><td>závažná chyba</td><td>převážně chybně</td></tr>
+    <tr><td><b>Práce se zdroji</b></td><td>2+ ověřené zdroje, citované</td><td>zdroje uvedené, necitované</td><td>jeden neověřený zdroj</td><td>bez zdrojů</td></tr>
+    <tr><td><b>Prezentace</b></td><td>srozumitelně, v čase, odpoví na dotaz</td><td>srozumitelně, mimo čas</td><td>čte z podkladů</td><td>nesrozumitelně</td></tr>
+    <tr><td><b>Podíl jednotlivce</b></td><td>vlastní část zřetelná a vysvětlená</td><td>část zřetelná</td><td>podíl nejasný</td><td>bez podílu</td></tr>
+  </table>
+  <div class="grid3" style="margin-top:20px">
+    <div class="card"><p>3–4 popsané úrovně u každého kritéria.</p></div>
+    <div class="card"><p>Skupinová práce: kritéria za skupinu a za jednotlivce zvlášť.</p></div>
+    <div class="card"><p>Stejná rubrika slouží i k sebehodnocení a vzájemnému hodnocení.</p></div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-top:10px">Ilustrační příklad rubriky.</p>
+</section>
+
+<!-- 3d -->
+<section class="slide">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+    <div><div class="kicker">Úvod · prompty</div><h2>Kritéria, specifikace písemky, rubrika</h2></div>
+    <div style="display:flex;gap:8px"><button class="btn" data-copy="p0a">Kopírovat: kritéria</button><button class="btn" data-copy="p0b">Kopírovat: rubrika</button></div>
+  </div>
+  <div class="grid2" style="flex:1;min-height:0">
+    <pre id="p0a" style="font-size:15px">Jsi zkušený učitel chemie na střední škole. Připravuji výukový celek [téma], [ročník, typ školy], [počet hodin].
+Očekávané výstupy z ŠVP: [vložit].
+
+1. Navrhni 4–6 hodnoticích kritérií formulovaných jako pozorovatelné dovednosti žáka („žák pojmenuje…“, „žák vysvětlí…“). Ke každému uveď, jak poznám, že ho žák splňuje.
+2. Ke každému kritériu navrhni, co musí obsahovat studijní materiály (výklad, ukázkový příklad, procvičení).
+3. Vytvoř specifikační tabulku písemky: kritérium | typ úlohy (uzavřená / otevřená) | počet bodů | odkaz na místo ve studijních materiálech. Celkem [X] bodů, bonusy [Y].
+Pokud vložím své studijní materiály, nepoužívej nic, co v nich není, a upozorni, které kritérium materiály nepokrývají.</pre>
+    <pre id="p0b" style="font-size:15px">Jsi učitel chemie na střední škole. Žáci [ročník] budou zpracovávat [projekt / prezentaci / skupinovou práci] na téma […], výstup: [plakát, prezentace 5 min, protokol …].
+Cíle z ŠVP: [vložit].
+
+Vytvoř hodnoticí tabulku (rubriku):
+- 4–5 kritérií: odborná správnost, [práce se zdroji], [prezentace a srozumitelnost], [spolupráce] …
+- ke každému kritériu 4 úrovně s popisem pozorovatelného chování a body [3–2–1–0],
+- u skupinové práce odděl kritéria za skupinu a za jednotlivce,
+- jazyk srozumitelný žákům (rubriku dostanou při zadání),
+- převod bodů na známku: [stupnice].
+Přidej verzi pro sebehodnocení žáka (stejná kritéria, formulace „Umím…“).</pre>
+  </div>
+  <p style="font-size:15px;margin-top:10px">Dál pracujeme s hotovými, ve výuce vyzkoušenými zadáními, která máte k dispozici.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Pravidla hry</div>
+  <h2>AI navrhuje, hodnotí učitel</h2>
+  <p class="lead">Výstup AI je vždy návrh ke kontrole. Známku a slovní hodnocení potvrzuje a podepisuje učitel.</p>
+  <div class="grid2">
+    <div class="card"><h3>Anonymizace před nahráním</h3>
+      <ul class="b">
+        <li>Jméno zakrýt nebo odstřihnout, práce očíslovat (Práce 1, 2, …).</li>
+        <li>Párovací seznam číslo → žák držet u sebe, mimo AI.</li>
+        <li>Zkontrolovat podpisy a poznámky na okrajích.</li>
+        <li>Školní účet s ochranou dat, u osobních účtů vypnout trénování na datech.</li>
+      </ul></div>
+    <div class="card"><h3>Handicapy bez diagnóz</h3>
+      <p style="margin-bottom:10px">Do promptu patří jen potřebná úprava, ne diagnóza.</p>
+      <div class="ex" style="margin-bottom:10px"><small>Ne</small><span class="quote-bad">„Dysgrafie, Petr Novák“</span></div>
+      <div class="ex"><small>Ano</small>„Práce 7: nehodnoť pravopis a úpravu, pokud je odpověď chemicky jednoznačná.“</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">Kritické ověřování</div>
+  <h2>Kde AI typicky chybuje</h2>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card"><h3>Čtení rukopisu</h3><p>Tužka, škrtance, dvojí zakroužkování, malé indexy: H<sub>2</sub>SO<sub>4</sub> vs. H<sub>2</sub>SO<sub>3</sub>. Ke každé srážce chtějte přepis odpovědi.</p></div>
+    <div class="card"><h3>Klíč</h3><p>AI si klíč může „opravit“ po svém. Dodejte hotový klíč, nebo ho nechte vypsat a schvalte před hodnocením.</p></div>
+    <div class="card"><h3>Konzistence</h3><p>Stejná chyba = stejná srážka u všech prací. Kontrolujte namátkou 2–3 práce a všechny hraniční známky.</p></div>
+    <div class="card"><h3>Výpočty a texty</h3><p>Součty a procenta počítat kódem nebo tabulkou. Ve slovním hodnocení hlídat pochvalu za něco, co žák nenapsal.</p></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide dark">
+  <div style="margin:auto 0">
+    <div class="section-num title-xl">01</div>
+    <h1 class="title-xl" style="font-size:52px">Sumativní hodnocení</h1>
+    <p class="lead" style="margin-top:18px">Co je správně a špatně, statistika po úlohách a žácích, slabá místa a návrh přepočtu na známky.</p>
+  </div>
+  <div class="footer"><img src="https://navratdobudoucnosti.cz/_media/logo-main.svg" alt="" onerror="this.remove()"><span>Část 1 · 20 min</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Část 1 · vstupy</div>
+  <h2>Nejdřív klíč a pravidla, pak hodnocení</h2>
+  <p class="lead">Chybný klíč se promítne do všech prací. Schválení klíče ušetří nejvíc oprav.</p>
+  <div class="grid3">
+    <div class="card"><h3>Zadání</h3><p>Text i obrázky vzorců a reakčních schémat, všechny varianty (A/B).</p></div>
+    <div class="card"><h3>Skeny</h3><p>Očíslované práce, správně otočené, dostatečné rozlišení. Slabou tužku zesílit kontrastem.</p></div>
+    <div class="card"><h3>Pravidla bodování</h3><p>Základ, bonusy nad základ, dílčí body, půlbody, co se neboduje.</p></div>
+  </div>
+  <div class="ex" style="margin-top:24px"><small>Dílčí body u reakce (příklad)</small>katalyzátor 0,5 b · odštěpená látka 0,5 b · struktura produktu 1 b · název produktu 1 b<br>Půlbod: špatný lokant, neúplný název, správná myšlenka bez odborného pojmu.</div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Část 1 · výstupy</div>
+  <h2>Co od AI chceme dostat</h2>
+  <div class="grid2" style="margin-top:14px">
+    <ul class="b">
+      <li><b>Tabulka</b> práce × úlohy, základ, bonusy, celkem, %, návrh známky, průměr třídy.</li>
+      <li><b>Přepis odpovědi</b> u každé srážky a stručný důvod.</li>
+      <li><b>Statistika po úlohách</b>: průměr a úspěšnost v %, od nejslabší.</li>
+      <li><b>Slabá místa</b>: 3–5 typických chyb s čísly prací a co zopakovat.</li>
+      <li><b>Seznam [OVĚŘIT]</b>: nečitelná a sporná místa.</li>
+    </ul>
+    <div class="card"><h3>Převod na známky</h3>
+      <p style="margin-bottom:12px">úspěšnost = (základ + bonusy) / základ</p>
+      <table><tr><th>Úspěšnost</th><th>Známka</th></tr>
+        <tr><td>90–100 %</td><td>1</td></tr><tr><td>75–89 %</td><td>2</td></tr><tr><td>55–74 %</td><td>3</td></tr><tr><td>40–54 %</td><td>4</td></tr><tr><td>0–39 %</td><td>5</td></tr></table>
+      <p style="font-size:14px;margin-top:10px;color:var(--muted)">Moje výchozí stupnice. Dosaďte svou školní. Rozložení známek s bonusy i bez.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">Část 1 · prompt</div>
+  <h2>Univerzální prompt v 6 krocích</h2>
+  <p class="lead">Funguje v ChatGPT, Gemini, Claude i Copilotu. Hranaté závorky doplníte pro svou třídu.</p>
+  <div class="grid3">
+    <div class="card"><div class="num">1</div><h3>Klíč</h3><p>Vložím hotový, nebo ho AI sestaví a čeká na schválení.</p></div>
+    <div class="card"><div class="num">2</div><h3>Pravidla bodování</h3><p>Základ, bonusy, dílčí body, půlbody, co se neboduje.</p></div>
+    <div class="card"><div class="num">3</div><h3>Specifika třídy</h3><p>Co ještě neprobírali, co se uznává, trivální názvy.</p></div>
+    <div class="card"><div class="num">4</div><h3>Nezaviněné handicapy</h3><p>Úpravy po číslech prací, bez diagnóz.</p></div>
+    <div class="card"><div class="num">5</div><h3>Přísnost</h3><p>Tolerance formy, jedna chyba jedna srážka, pochybnost ve prospěch žáka.</p></div>
+    <div class="card"><div class="num">6</div><h3>Výstup</h3><p>Tabulka, přepisy, statistika, slabá místa, známky, [OVĚŘIT].</p></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">Část 1 · kroky 3 a 4</div>
+  <h2>Specifika třídy a nezaviněné handicapy</h2>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h3>Specifika třídy</h3>
+      <ul class="b">
+        <li>„Komplexní sloučeniny jsme ještě neprobírali, úloha 8 je jen bonusová.“</li>
+        <li>„Triviální názvy (kyselina octová, toluen) uznávej stejně jako systematické.“</li>
+        <li>„Stručnou odpověď u otevřených úloh uznej, pokud obsahuje správnou myšlenku.“</li>
+      </ul></div>
+    <div class="card"><h3>Handicapy (jen úpravy)</h3>
+      <ul class="b">
+        <li><b>SPU:</b> nehodnoť pravopis, přehozená písmena a úpravu, pokud je odpověď chemicky jednoznačná.</li>
+        <li><b>OMJ:</b> hodnoť chemický obsah, ne jazyk; odpověď vzorcem místo slov uznej.</li>
+        <li><b>Úprava rozsahu:</b> hodnoť jen úlohy …, základ je … b.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">Část 1 · krok 5</div>
+  <h2>AI je přísnější než učitel</h2>
+  <p class="lead">Hodnotí doslovně a strhává body za formální drobnosti, které by učitel toleroval. Pravidla tolerance proto patří přímo do promptu.</p>
+  <div class="grid2">
+    <ul class="b">
+      <li>Neodebírej body za drobnosti, které nemění chemický význam (velikost písmen, chybějící závorka u jednoznačného vzorce, zkratky).</li>
+      <li>Za jednu chybu strhni body jen jednou; navazující chybu neboduj znovu.</li>
+      <li>Při pochybnosti rozhodni ve prospěch žáka a označ místo <b>[OVĚŘIT]</b> s přepisem.</li>
+    </ul>
+    <div class="card"><h3>Moje kalibrace</h3><p>O kolik body AI před korekcí a po ní odpovídaly mému hodnocení a u kterých typů úloh:</p>
+      <p style="margin-top:12px;color:var(--muted)">[doplnit vlastní data]</p></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px">
+    <div><div class="kicker">Část 1 · celý prompt</div><h2>Prompt pro sumativní hodnocení</h2></div>
+    <button class="btn" data-copy="p1">Kopírovat prompt</button>
+  </div>
+  <pre id="p1" style="flex:1;font-size:13.5px">Jsi zkušený učitel chemie na střední škole. Pomáháš mi vyhodnotit ostrou (klasifikovanou) písemnou práci. Konečné hodnocení dělám já, tvůj výstup je návrh ke kontrole.
+
+PODKLADY
+- Zadání: [přiložený soubor / vložený text], varianty: [A, B]
+- Skeny prací: [přiložené PDF]. Práce jsou anonymní, čísluj je podle pořadí ve skenu (Práce 1, 2, …) a u každé uveď variantu.
+- Téma a ročník: [např. anorganické názvosloví, 1. ročník gymnázia]
+
+KROK 1: KLÍČ
+[Vložím hotový klíč: …]
+NEBO: Nejdřív sestav klíč ke všem variantám a počkej na moje schválení. Teprve potom hodnoť.
+
+KROK 2: PRAVIDLA BODOVÁNÍ
+- Základ = body uvedené v zadání u nebonusových úloh: [celkem X b].
+- Bonusové úlohy: [čísla], body se přičítají nad základ (úspěšnost může přesáhnout 100 %).
+- Dílčí body u složených úloh: [např. reakce: katalyzátor 0,5 / odštěpená látka 0,5 / struktura produktu 1 / název produktu 1].
+- Půlbody za částečně správnou odpověď: [např. špatný lokant, neúplný název, správná myšlenka bez odborného pojmu].
+- Neboduje se: [např. odštěpené látky], zmiň to jen ve slovním hodnocení.
+
+KROK 3: SPECIFIKA TŘÍDY
+- [např. Nepojmenovávali jsme ještě komplexní sloučeniny, úloha 8 je jen bonusová.]
+- [např. Triviální názvy (kyselina octová, toluen) uznávej stejně jako systematické.]
+- [např. Stručnou formu u otevřených úloh uznávej, pokud obsahuje správnou myšlenku.]
+
+KROK 4: NEZAVINĚNÉ HANDICAPY (bez diagnóz, jen úpravy)
+- Práce [číslo]: nehodnoť pravopis, přehozená písmena a úpravu, pokud je odpověď chemicky jednoznačná.
+- Práce [číslo]: čeština není mateřský jazyk. Hodnoť chemický obsah, ne jazykovou správnost; odpověď ve vzorci místo slov uznej.
+- Práce [číslo]: [prodloužený čas / kratší verze testu: hodnoť jen úlohy …, základ je … b].
+
+KROK 5: PŘÍSNOST
+AI bývá přísnější než učitel. Dodržuj:
+- Neodebírej body za formální drobnosti, které nemění chemický význam (velikost písmen, chybějící závorka u jednoznačného vzorce, zkratky).
+- Za jednu chybu strhni body jen jednou; navazující chybu (správný postup se špatným výchozím vzorcem) neboduj znovu.
+- Při pochybnosti nebo nečitelné odpovědi rozhodni ve prospěch žáka a označ místo „[OVĚŘIT]“ s přepisem toho, co vidíš.
+- [Moje kalibrace: např. Pokud máš sklon dávat 0 b, zvaž půlbod.]
+
+KROK 6: VÝSTUP
+1. Tabulka: Práce | varianta | body po úlohách | základ | bonusy | celkem | % | návrh známky. Poslední řádek: průměr třídy.
+2. Ke každé srážce přepis žákovy odpovědi a stručný důvod.
+3. Statistika po úlohách: průměrný počet bodů a úspěšnost v %, seřazeno od nejslabší.
+4. Slabá místa třídy: 3–5 typických chyb s čísly prací, kde se vyskytly, a návrh, co zopakovat.
+5. Převod na známky: úspěšnost = (základ + bonusy) / základ. Stupnice: [90–100 % = 1, 75–89 % = 2, 55–74 % = 3, 40–54 % = 4, 0–39 % = 5]. Rozložení známek s bonusy i bez nich.
+6. Seznam míst [OVĚŘIT] na konci.
+Součty a procenta počítej kódem nebo tabulkou, ne odhadem.</pre>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="kicker">Praxe A · 15 min</div>
+  <h2>Vyhodnoťte svou sadu</h2>
+  <div class="grid2" style="margin-top:16px">
+    <ol style="padding-left:24px;display:grid;gap:12px">
+      <li>Stáhněte svou sadu: zadání, skeny a klíč ze <a href="/ai/hodnoceni-pisemnych-praci-s-ai/#materiály" >složky s materiály</a>.</li>
+      <li>V novém okně přiděleného modelu vložte prompt, doplňte závorky, přiložte soubory.</li>
+      <li>Zkontrolujte klíč, který AI vrátila. Chyby si zapište.</li>
+      <li>Body po úlohách a návrh známky zapište do srovnávací tabulky.</li>
+      <li>Zbude-li čas: změňte krok 5 a sledujte, jak se změní body.</li>
+    </ol>
+    <div class="card"><h3>Sady skenů</h3>
+      <table><tr><th>Sada</th><th>Zadání</th></tr>
+        <tr><td>1</td><td>Anorganické názvosloví</td></tr>
+        <tr><td>2</td><td>Názvosloví komplexních sloučenin (A, B)</td></tr>
+        <tr><td>3</td><td>Halogenderiváty (A, B)</td></tr>
+        <tr><td>4</td><td>Metabolismus sacharidů a fotosyntéza</td></tr>
+        <tr><td>5</td><td>Chemie a struktura látek</td></tr></table>
+      <p style="font-size:15px;margin-top:10px">Vyzkoušená zadání, uzavřené i otevřené úlohy. Každou sadu hodnotí aspoň dva různé modely.</p></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide dark">
+  <div style="margin:auto 0">
+    <div class="section-num title-xl">02</div>
+    <h1 class="title-xl" style="font-size:52px">Formativní a<br>slovní hodnocení</h1>
+    <p class="lead" style="margin-top:18px">Jak to napromptovat: po oblastech, nebo nejdřív pozitiva a pak návrhy na zlepšení.</p>
+  </div>
+  <div class="footer"><img src="https://navratdobudoucnosti.cz/_media/logo-main.svg" alt="" onerror="this.remove()"><span>Část 2 · 20 min</span></div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="kicker">Část 2 · společná pravidla</div>
+  <h2>Konkrétně, ne „úloha 3 je správně“</h2>
+  <div class="grid2" style="margin-top:18px">
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="ex"><small>Ne</small><span class="quote-bad">„Úloha 3 je správně, úloha 5 má chyby.“</span></div>
+      <div class="ex"><small>Ano</small>„Správně jsi napsal(a) vzorce kyseliny sírové H<sub>2</sub>SO<sub>4</sub> a hydroxidu vápenatého Ca(OH)<sub>2</sub>.“</div>
+      <div class="ex"><small>Ano, i se správnou odpovědí</small>„U nitrace toluenu se odštěpuje voda, ne NO<sub>2</sub>.“</div>
+    </div>
+    <ul class="b">
+      <li>U chyby stručně správná odpověď, ať si ji žák opraví.</li>
+      <li>Rodově neutrálně: napsal(a), určil(a).</li>
+      <li>Chemické vzorce s dolními indexy.</li>
+      <li>Prázdné části věcně: „zůstaly prázdné, tuto oblast je potřeba zopakovat“.</li>
+      <li>Chválit jen to, co žák skutečně napsal.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+    <div><div class="kicker">Část 2 · varianta A</div><h2>Slovní hodnocení po oblastech</h2></div>
+    <button class="btn" data-copy="p2">Kopírovat prompt</button>
+  </div>
+  <p class="lead" style="margin-bottom:14px">Doplňuje známku. Navazuje na body z části 1. Oblasti podle obsahu úloh, ne podle pořadí.</p>
+  <div class="grid2" style="flex:1;min-height:0">
+    <pre id="p2" style="font-size:13px">Na základě hodnocení výše napiš ke každé práci slovní hodnocení.
+
+Forma
+- Nadpis: Práce N (varianta) – X b (základ + bonus), Y %, známka Z.
+- Pod ním odrážky po tematických oblastech: [názvosloví / vlastnosti / reakce / zástupci a jejich význam]. Úlohu, která do žádné oblasti nepatří, přiřaď k nejbližší.
+- V každé oblasti 1–2 věty: co je správně (jmenuj konkrétní látky), co chybí a jaká je správná odpověď.
+
+Pravidla
+- Neříkej „úloha 3 je správně“, ale o čem úloha byla a o kterých látkách.
+- U reakcí jmenuj reakci a přesně, co chybí (katalyzátor, odštěpená látka, produkt, název, zdůvodnění polohy).
+- Rodově neutrálně, [tykání / vykání], chemické vzorce s dolními indexy.
+- Práce s úpravou kvůli handicapu [čísla] hodnoť obsahově, nekomentuj pravopis ani úpravu.
+- Chval jen to, co žák skutečně napsal. Nejistá místa označ [OVĚŘIT].</pre>
+    <div class="ex" style="align-self:start"><small>Ilustrační ukázka výstupu</small>
+      <b>Práce 4 (A) – 21 b (19 + 2), 84 %, známka 2</b>
+      <ul style="margin:8px 0 0 18px;font-size:16px">
+        <li><b>Názvosloví:</b> správně jsi pojmenoval(a) toluen a styren; u 1,3-dinitrobenzenu chybí lokanty.</li>
+        <li><b>Vlastnosti:</b> fyzikální vlastnosti benzenu a naftalenu popsány správně.</li>
+        <li><b>Reakce:</b> nitraci toluenu máš správně, jen se odštěpuje voda, ne NO<sub>2</sub>.</li>
+        <li><b>Zástupci a význam:</b> využití styrenu (polystyren) jsi uvedl(a) správně.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+    <div><div class="kicker">Část 2 · varianta B</div><h2>Pozitiva a návrhy zlepšení</h2></div>
+    <button class="btn" data-copy="p3">Kopírovat prompt</button>
+  </div>
+  <p class="lead" style="margin-bottom:14px">Pro diagnostické testy a opakování bez známky. Přímo žákovi, tykání, na konci souhrn třídy pro učitele.</p>
+  <div class="grid2" style="flex:1;min-height:0">
+    <pre id="p3" style="font-size:13px">Jsi učitel chemie na střední škole. Přikládám skeny anonymních prací z [diagnostického testu / opakování] na téma […], [ročník]. Nejde o klasifikovanou práci.
+
+1. Nejdřív sestav klíč správných odpovědí z odborných znalostí a uveď ho jako tabulku. Rozlišuj jednoznačné odpovědi od dvojitého zakroužkování, přeškrtnutí a prázdných políček.
+2. Ke každé práci (čísluj podle pořadí ve skenu) napiš jeden odstavec zpětné vazby:
+   - piš přímo žákovi, tykej, ve 2. osobě („zvládáš…“, „příště se zaměř na…“),
+   - začni tím, co je dobře, konkrétně (které látky, která dovednost),
+   - pak 1–2 věci, na které si dát pozor, se správnou odpovědí nebo návodem, jak ji najít,
+   - žádné body ani známky.
+3. Na konec napiš souhrn pro učitele: co třída zvládá, kde je největší prostor k růstu, formální problémy (např. více zakroužkovaných odpovědí) a doporučení pro další hodiny.
+[Specifika třídy a úpravy pro jednotlivé práce jako v části 1.]</pre>
+    <div class="ex" style="align-self:start"><small>Ilustrační ukázka výstupu</small>
+      „Názvy jednoduchých oxidů a kyselin zvládáš jistě, třeba oxid siřičitý SO<sub>2</sub> nebo kyselinu dusičnou HNO<sub>3</sub> jsi napsal(a) bez chyby. Příště se zaměř na hydroxidy: u Fe(OH)<sub>3</sub> určuj oxidační číslo železa podle počtu skupin OH, vychází III, tedy hydroxid železitý.“</div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <div class="kicker">Část 2 · srovnání</div>
+  <h2>Výhody a nevýhody obou variant</h2>
+  <table style="margin-top:16px">
+    <tr><th style="width:18%"></th><th>A: po oblastech</th><th>B: pozitiva + návrhy zlepšení</th></tr>
+    <tr><th>Kdy použít</th><td>ostrá písemka, doplněk ke známce, podklad pro rodiče</td><td>diagnostický test, opakování, sledování pokroku</td></tr>
+    <tr><th>Výhody</th><td>úplný obraz po oblastech učiva; žák vidí, co zopakovat; srovnatelné mezi žáky a v čase; sedí na ŠVP</td><td>motivuje, začíná úspěchem; krátké a čitelné; 1–2 jasné kroky místo seznamu chyb; vhodné pro slabší a úzkostné žáky</td></tr>
+    <tr><th>Nevýhody</th><td>delší text, slabší žák ho nedočte; působí jako seznam chyb; AI sklouzává k šablonovitým větám</td><td>nedá úplný obraz, některé mezery zůstanou nezmíněné; těžko se spojuje se známkou; AI chválí příliš obecně</td></tr>
+    <tr><th>Pozor v promptu</th><td>vyjmenovat oblasti, zakázat „úloha 3“, chtít správnou odpověď u chyby</td><td>chtít konkrétní pochvalu (látky, dovednost), omezit návrhy na 1–2</td></tr>
+  </table>
+  <p class="lead" style="margin-top:20px">Diskuse: kterou variantu by vaši žáci skutečně četli a co z ní by si opravili?</p>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <div class="kicker">Praxe B · 15 min</div>
+  <h2>Totéž dvakrát, jinak</h2>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card"><div class="num">1</div><p>Ve stejné konverzaci vložte prompt varianty A. Pak v nové konverzaci prompt varianty B.</p></div>
+    <div class="card"><div class="num">2</div><p>U 2 vybraných prací porovnejte obě varianty s mým slovním hodnocením.</p></div>
+    <div class="card"><div class="num">3</div><p>Zapište, kde AI chválila nebo vytkla něco, co v práci není, a která varianta sedí vašim žákům.</p></div>
+  </div>
+  <div class="ex" style="margin-top:26px"><small>Tip</small>Máte-li čas, pusťte stejný prompt i v druhém modelu. Rozdíly mezi modely jsou u slovního hodnocení často větší než u bodů.</div>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <div class="kicker">Srovnání s učitelem · 10 min</div>
+  <h2>Jak si vedly modely?</h2>
+  <table style="margin-top:12px">
+    <tr><th>Sada</th><th>Model</th><th>Práce</th><th>Body AI</th><th>Body učitel</th><th>Rozdíl</th><th>Známka AI / učitel</th><th>Chyby čtení skenu</th><th>Chyby klíče, vymyšlené údaje</th><th>Slovní hodnocení (1–5)</th></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="grid2" style="margin-top:22px">
+    <ul class="b">
+      <li>U kterého typu úloh se AI nejvíc odchylovala: uzavřené, otevřené, reakční schémata, vzorce?</li>
+      <li>Byla AI přísnější, mírnější, nebo nekonzistentní? Pomohl krok 5?</li>
+    </ul>
+    <ul class="b">
+      <li>Který model nejlépe četl rukopis a který dodržel pravidla bodování?</li>
+      <li>Kolik času by vám postup ušetřil a kolik zabere kontrola?</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <div class="kicker">Můj workflow</div>
+  <h2>Od skenu k hotovému hodnocení</h2>
+  <p class="lead" style="margin-bottom:18px">Hodnotím v Claude s uloženými postupy pro sumativní a formativní hodnocení. Kroky jsou přenositelné do kteréhokoli modelu.</p>
+  <div class="flow">
+    <div class="card"><div class="num">1</div><h3>Sken</h3><p>Anonymizace, číslování, otočení, rozdělení dvou A4, kontrast.</p></div>
+    <div class="card"><div class="num">2</div><h3>Klíč</h3><p>Ke všem variantám, včetně katalyzátorů a zdůvodnění polohy.</p></div>
+    <div class="card"><div class="num">3</div><h3>Bodování</h3><p>Základ, bonusy, dílčí body u reakcí, půlbody.</p></div>
+    <div class="card"><div class="num">4</div><h3>Paralelka</h3><p>Stejná pravidla a stupnice jako u jiné třídy.</p></div>
+    <div class="card"><div class="num">5</div><h3>Body + důvody</h3><p>Ke každé srážce krátký důvod, podklad pro slovní hodnocení.</p></div>
+    <div class="card"><div class="num">6</div><h3>Výpočty</h3><p>Součty, %, známky, průměry po úlohách skriptem.</p></div>
+    <div class="card"><div class="num">7</div><h3>Dokument</h3><p>Pravidla, tabulka, zjištění, slovní hodnocení k revizi.</p></div>
+    <div class="card"><div class="num">8</div><h3>Moje kontrola</h3><p>Opravy přímo v textu, přepočet dotčených prací.</p></div>
+    <div class="card"><div class="num">9</div><h3>Formativně</h3><p>U diagnostiky odstavec na práci a souhrn třídy.</p></div>
+    <div class="card"><div class="num">10</div><h3>Záznam</h3><p>Pravidla a zjištění pro další třídu nebo rok.</p></div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide dark">
+  <div style="margin:auto 0">
+    <div class="kicker">Shrnutí</div>
+    <h1 class="title-xl" style="font-size:46px;margin-bottom:24px">AI navrhuje,<br>učitel hodnotí</h1>
+    <ul class="b" style="max-width:900px">
+      <li>Kritéria před výukou, z nich materiály, písemka i hodnocení.</li>
+      <li>Klíč a pravidla bodování schválit před hodnocením.</li>
+      <li>Specifika třídy, handicapy bez diagnóz a korekce přísnosti patří do promptu.</li>
+      <li>Varianta slovního hodnocení podle účelu: po oblastech ke známce, pozitiva a návrhy pro formativní hodnocení.</li>
+      <li>Vždy ověřit: čtení skenu, klíč, konzistenci, výpočty.</li>
+    </ul>
+    <p class="lead" style="margin-top:26px">Děkuji. Prompty, zadání, klíče a skeny najdete ve <a href="/ai/hodnoceni-pisemnych-praci-s-ai/#materiály" target="_blank" rel="noopener">složce s materiály</a>.</p>
+  </div>
+  <p class="disclaimer">Tento materiál byl připraven s využitím generativní AI. Odbornou a pedagogickou kontrolu provedl Jaroslav Peřka, který odpovídá za jeho konečnou podobu.</p>
+  <div class="logos" style="margin-top:14px"><img src="https://navratdobudoucnosti.cz/_media/logo-main.svg" alt="Návrat do budoucnosti" onerror="this.remove()"><img src="https://navratdobudoucnosti.cz/_media/uk_logo.svg" alt="Ústecký kraj" onerror="this.remove()"></div>
+</section>
+
+</div>
+<div id="spacer"></div>
+<div id="ui"><button id="zout" aria-label="Zmenšit" title="Zmenšit (−)">A&minus;</button><button id="zoomlbl" aria-label="Původní velikost" title="Původní velikost (0)">100 %</button><button id="zin" aria-label="Zvětšit" title="Zvětšit (+)">A+</button><button id="prev" aria-label="Předchozí">&#8592;</button><span id="count"></span><button id="next" aria-label="Další">&#8594;</button><button id="fs" aria-label="Celá obrazovka">&#x26F6;</button></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+try{const h=parseInt(location.hash.slice(1));if(h>0&&h<=slides.length)i=h-1}catch(e){}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  document.getElementById('count').textContent=(i+1)+' / '+slides.length;
+  document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+  try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function toggleFs(){try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
+let z=1;try{const v=parseFloat(localStorage.getItem('pres-zoom'));if(v>=0.5&&v<=3)z=v}catch(e){}
+function fit(){const base=Math.min(innerWidth/1280,innerHeight/720),s=base*z,w=1280*s,h=720*s,st=document.getElementById('stage');
+  st.style.transform='scale('+s+')';st.style.left=Math.max(0,(innerWidth-w)/2)+'px';st.style.top=Math.max(0,(innerHeight-h)/2)+'px';
+  const sp=document.getElementById('spacer');sp.style.width=w+'px';sp.style.height=h+'px';
+  document.body.classList.toggle('zoomed',z>1);document.getElementById('zoomlbl').textContent=Math.round(z*100)+' %';}
+function setZoom(v){z=Math.min(3,Math.max(0.5,Math.round(v*100)/100));try{localStorage.setItem('pres-zoom',z)}catch(e){}fit();if(z<=1)scrollTo(0,0);}
+addEventListener('resize',fit);fit();show(i);
+addEventListener('keydown',e=>{if(e.target.tagName==='PRE')return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){toggleFs()}
+  else if(e.key==='+'||e.key==='='){setZoom(z+0.1)}else if(e.key==='-'){setZoom(z-0.1)}else if(e.key==='0'){setZoom(1)}});
+document.getElementById('zin').onclick=()=>setZoom(z+0.1);document.getElementById('zout').onclick=()=>setZoom(z-0.1);document.getElementById('zoomlbl').onclick=()=>setZoom(1);
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('fs').onclick=()=>toggleFs();
+document.querySelectorAll('[data-copy]').forEach(b=>{const lbl=b.textContent;b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).innerText;
+  try{await navigator.clipboard.writeText(t);b.textContent='Zkopírováno'}catch(e){b.textContent='Označte text a zkopírujte ručně'}
+  setTimeout(()=>b.textContent=lbl,2000)}});
+</script>
+</body>
+</html>

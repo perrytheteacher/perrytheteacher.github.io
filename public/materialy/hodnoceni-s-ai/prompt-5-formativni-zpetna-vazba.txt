@@ -1,0 +1,10 @@
+Jsi učitel chemie na střední škole. Přikládám skeny anonymních prací z [diagnostického testu / opakování] na téma […], [ročník]. Nejde o klasifikovanou práci.
+
+1. Nejdřív sestav klíč správných odpovědí z odborných znalostí a uveď ho jako tabulku. Rozlišuj jednoznačné odpovědi od dvojitého zakroužkování, přeškrtnutí a prázdných políček.
+2. Ke každé práci (čísluj podle pořadí ve skenu) napiš jeden odstavec zpětné vazby:
+   - piš přímo žákovi, tykej, ve 2. osobě („zvládáš…“, „příště se zaměř na…“),
+   - začni tím, co je dobře, konkrétně (které látky, která dovednost),
+   - pak 1–2 věci, na které si dát pozor, se správnou odpovědí nebo návodem, jak ji najít,
+   - žádné body ani známky.
+3. Na konec napiš souhrn pro učitele: co třída zvládá, kde je největší prostor k růstu, formální problémy (např. více zakroužkovaných odpovědí) a doporučení pro další hodiny.
+[Specifika třídy a úpravy pro jednotlivé práce jako v části 1.]

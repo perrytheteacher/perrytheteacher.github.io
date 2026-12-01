@@ -1,0 +1,13 @@
+Na základě hodnocení výše napiš ke každé práci slovní hodnocení.
+
+Forma
+- Nadpis: Práce N (varianta) – X b (základ + bonus), Y %, známka Z.
+- Pod ním odrážky po tematických oblastech: [názvosloví / vlastnosti / reakce / zástupci a jejich význam]. Úlohu, která do žádné oblasti nepatří, přiřaď k nejbližší.
+- V každé oblasti 1–2 věty: co je správně (jmenuj konkrétní látky), co chybí a jaká je správná odpověď.
+
+Pravidla
+- Neříkej „úloha 3 je správně“, ale o čem úloha byla a o kterých látkách.
+- U reakcí jmenuj reakci a přesně, co chybí (katalyzátor, odštěpená látka, produkt, název, zdůvodnění polohy).
+- Rodově neutrálně, [tykání / vykání], chemické vzorce s dolními indexy.
+- Práce s úpravou kvůli handicapu [čísla] hodnoť obsahově, nekomentuj pravopis ani úpravu.
+- Chval jen to, co žák skutečně napsal. Nejistá místa označ [OVĚŘIT].

@@ -1,0 +1,255 @@
+---
+title: Hodnocení písemných prací s pomocí AI
+description: Jak s generativní AI připravit hodnoticí kritéria, opravit písemku, spočítat statistiku po úlohách a napsat slovní a formativní zpětnou vazbu. Postup, prompty a zkušenosti z výuky chemie.
+prezentace: webinar-hodnoceni-s-ai
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Oprava jedné sady písemek zabere učiteli večer. Jazykové modely dnes umí přečíst naskenovanou práci, porovnat ji s klíčem, sečíst body a navrhnout slovní hodnocení. Dá se jim tedy hodnocení svěřit? Podle mé zkušenosti ano, ale jen jako **asistentovi**: AI připraví návrh, učitel ho zkontroluje a za výsledek odpovídá. Článek shrnuje postup, který jsem si vyzkoušel s vlastními písemkami z chemie a který představuji na webináři AI kabinetu Chemie.
+
+:::note[Co v článku najdete]
+- proč hodnocení začíná už před výukou a jak s AI připravit hodnoticí kritéria nebo rubriku,
+- univerzální prompt pro sumativní hodnocení písemky (body, statistika, slabá místa, známky),
+- jak do promptu doplnit specifika třídy, nezaviněné handicapy a zmírnit přísnost AI,
+- dvě varianty slovního a formativního hodnocení a jejich srovnání,
+- můj pracovní postup a pravidla bezpečného použití.
+:::
+
+## 1 Hodnocení začíná před výukou
+
+AI dokáže dobře hodnotit jen tehdy, když ví, **podle čeho**. Nejlepší okamžik pro stanovení kritérií proto není večer nad hromádkou písemek, ale plánování tematického celku. Osvědčily se mi dvě cesty.
+
+### Cesta A: kritéria, materiály, písemka, hodnocení
+
+<Steps>
+1. **Hodnoticí kritéria** formuluji před celkem jako pozorovatelné dovednosti („žák pojmenuje oxid podle vzorce“, „žák vysvětlí, proč…“).
+2. **Studijní materiály** (učebnice, podklady, prezentace) vytvářím tak, aby ke každému kritériu obsahovaly výklad, řešený příklad a procvičení.
+3. **Písemku** sestavím podle kritérií a materiálů pomocí specifikační tabulky: každá úloha ověřuje konkrétní kritérium a odkazuje na místo v materiálech.
+4. **Hodnocení** pak vychází ze stejných kritérií, takže výsledek přímo říká, které dovednosti žák zvládá.
+</Steps>
+
+<details>
+<summary>Prompt 1: Hodnoticí kritéria a specifikační tabulka písemky</summary>
+
+```text wrap
+Jsi zkušený učitel chemie na střední škole. Připravuji výukový celek [téma], [ročník, typ školy], [počet hodin].
+Očekávané výstupy z ŠVP: [vložit].
+
+1. Navrhni 4–6 hodnoticích kritérií formulovaných jako pozorovatelné dovednosti žáka („žák pojmenuje…“, „žák vysvětlí…“). Ke každému uveď, jak poznám, že ho žák splňuje.
+2. Ke každému kritériu navrhni, co musí obsahovat studijní materiály (výklad, ukázkový příklad, procvičení).
+3. Vytvoř specifikační tabulku písemky: kritérium | typ úlohy (uzavřená / otevřená) | počet bodů | odkaz na místo ve studijních materiálech. Celkem [X] bodů, bonusy [Y].
+Pokud vložím své studijní materiály, nepoužívej nic, co v nich není, a upozorni, které kritérium materiály nepokrývají.
+```
+
+<a href="/materialy/hodnoceni-s-ai/prompt-1-hodnotici-kriteria.txt" download>⬇ Stáhnout jako TXT</a>
+</details>
+
+
+### Cesta B: rubrika pro projekt, prezentaci nebo skupinovou práci
+
+U projektů a skupinové práce nahrazuje klíč **rubrika** s transparentními kritérii a popsanými úrovněmi. Žáci ji dostanou hned při zadání, takže vědí, co se od nich čeká, a mohou se podle ní sami ohodnotit. U skupinové práce je dobré oddělit kritéria za skupinu a za jednotlivce.
+
+<details>
+<summary>Prompt 2: Rubrika pro projekt, prezentaci nebo skupinovou práci</summary>
+
+```text wrap
+Jsi učitel chemie na střední škole. Žáci [ročník] budou zpracovávat [projekt / prezentaci / skupinovou práci] na téma […], výstup: [plakát, prezentace 5 min, protokol …].
+Cíle z ŠVP: [vložit].
+
+Vytvoř hodnoticí tabulku (rubriku):
+- 4–5 kritérií: odborná správnost, [práce se zdroji], [prezentace a srozumitelnost], [spolupráce] …
+- ke každému kritériu 4 úrovně s popisem pozorovatelného chování a body [3–2–1–0],
+- u skupinové práce odděl kritéria za skupinu a za jednotlivce,
+- jazyk srozumitelný žákům (rubriku dostanou při zadání),
+- převod bodů na známku: [stupnice].
+Přidej verzi pro sebehodnocení žáka (stejná kritéria, formulace „Umím…“).
+```
+
+<a href="/materialy/hodnoceni-s-ai/prompt-2-rubrika.txt" download>⬇ Stáhnout jako TXT</a>
+</details>
+
+
+## 2 Pravidla hry: ochrana dat a ověřování
+
+<Aside type="caution" title="Než nahrajete první sken">
+- **Anonymizace:** před skenováním zakryjte jména, práce číslujte. Do běžných (zejména bezplatných) nástrojů nevkládejte osobní údaje žáků ani informace o jejich zdravotním stavu či podpůrných opatřeních. Handicapy popisujte jen jako úpravu hodnocení u čísla práce, bez diagnóz.
+- **Nástroj:** používejte účet, který škola schválila, a ověřte si, zda poskytovatel data nepoužívá k trénování.
+- **Odpovědnost:** AI navrhuje, učitel rozhoduje. Známku, kterou nemáte zkontrolovanou, žákovi neříkejte.
+</Aside>
+
+Co ověřovat vždy:
+
+- **čtení rukopisu** – modely občas „domyslí“ odpověď, kterou žák nenapsal, nebo naopak nepřečtou indexy a náboje,
+- **klíč** – nechte AI klíč nejdřív sestavit a před hodnocením ho schvalte; chyby v klíči se jinak propíší do všech prací,
+- **součty a procenta** – chtějte výpočet kódem nebo tabulkou, ne odhadem,
+- **místa označená [OVĚŘIT]** – prompt AI vede k tomu, aby nejistotu přiznala místo tipování.
+
+## 3 Sumativní hodnocení písemky
+
+Do modelu vkládám zadání (případně všech variant), klíč nebo pokyn klíč sestavit, skeny anonymních prací a pravidla bodování. Na výstupu chci:
+
+| Výstup | K čemu slouží |
+|---|---|
+| tabulka bodů po úlohách a návrh známky | rychlá kontrola a zápis známek |
+| přepis odpovědi u každé srážky | ověřím, zda AI rukopis přečetla správně |
+| statistika po úlohách, od nejslabší | vidím, kterou úlohu (a které kritérium) třída nezvládla |
+| slabá místa třídy s čísly prací | podklad pro opakování |
+| rozložení známek s bonusy i bez nich | kalibrace stupnice |
+
+Prompt má šest kroků: **klíč → pravidla bodování → specifika třídy → nezaviněné handicapy → přísnost → výstup**.
+
+### Specifika třídy a nezaviněné handicapy
+
+Model nezná vaši třídu. Neví, že komplexní sloučeniny jste ještě neprobírali, že triviální názvy uznáváte nebo že stručná odpověď se správnou myšlenkou vám stačí. To vše patří do kroku 3. V kroku 4 popisujete **úpravy hodnocení** u konkrétních prací (nehodnotit pravopis, uznat vzorec místo slovní odpovědi u žáka s jiným mateřským jazykem, kratší verze testu), nikdy diagnózy.
+
+### AI je přísnější než učitel
+
+V mých srovnáních AI strhávala body častěji než já: za velké písmeno, chybějící závorku u jednoznačného vzorce nebo za navazující chybu, kterou už jednou potrestala. Pomáhají tři pravidla v promptu: neodebírat body za formální drobnosti, které nemění chemický význam; za jednu chybu strhnout body jen jednou; při pochybnosti rozhodnout ve prospěch žáka a místo označit. Přidat lze i vlastní kalibraci („pokud máš sklon dávat 0 b, zvaž půlbod“).
+
+<details>
+<summary>Prompt 3: Sumativní hodnocení písemné práce</summary>
+
+```text wrap
+Jsi zkušený učitel chemie na střední škole. Pomáháš mi vyhodnotit ostrou (klasifikovanou) písemnou práci. Konečné hodnocení dělám já, tvůj výstup je návrh ke kontrole.
+
+PODKLADY
+- Zadání: [přiložený soubor / vložený text], varianty: [A, B]
+- Skeny prací: [přiložené PDF]. Práce jsou anonymní, čísluj je podle pořadí ve skenu (Práce 1, 2, …) a u každé uveď variantu.
+- Téma a ročník: [např. anorganické názvosloví, 1. ročník gymnázia]
+
+KROK 1: KLÍČ
+[Vložím hotový klíč: …]
+NEBO: Nejdřív sestav klíč ke všem variantám a počkej na moje schválení. Teprve potom hodnoť.
+
+KROK 2: PRAVIDLA BODOVÁNÍ
+- Základ = body uvedené v zadání u nebonusových úloh: [celkem X b].
+- Bonusové úlohy: [čísla], body se přičítají nad základ (úspěšnost může přesáhnout 100 %).
+- Dílčí body u složených úloh: [např. reakce: katalyzátor 0,5 / odštěpená látka 0,5 / struktura produktu 1 / název produktu 1].
+- Půlbody za částečně správnou odpověď: [např. špatný lokant, neúplný název, správná myšlenka bez odborného pojmu].
+- Neboduje se: [např. odštěpené látky], zmiň to jen ve slovním hodnocení.
+
+KROK 3: SPECIFIKA TŘÍDY
+- [např. Nepojmenovávali jsme ještě komplexní sloučeniny, úloha 8 je jen bonusová.]
+- [např. Triviální názvy (kyselina octová, toluen) uznávej stejně jako systematické.]
+- [např. Stručnou formu u otevřených úloh uznávej, pokud obsahuje správnou myšlenku.]
+
+KROK 4: NEZAVINĚNÉ HANDICAPY (bez diagnóz, jen úpravy)
+- Práce [číslo]: nehodnoť pravopis, přehozená písmena a úpravu, pokud je odpověď chemicky jednoznačná.
+- Práce [číslo]: čeština není mateřský jazyk. Hodnoť chemický obsah, ne jazykovou správnost; odpověď ve vzorci místo slov uznej.
+- Práce [číslo]: [prodloužený čas / kratší verze testu: hodnoť jen úlohy …, základ je … b].
+
+KROK 5: PŘÍSNOST
+AI bývá přísnější než učitel. Dodržuj:
+- Neodebírej body za formální drobnosti, které nemění chemický význam (velikost písmen, chybějící závorka u jednoznačného vzorce, zkratky).
+- Za jednu chybu strhni body jen jednou; navazující chybu (správný postup se špatným výchozím vzorcem) neboduj znovu.
+- Při pochybnosti nebo nečitelné odpovědi rozhodni ve prospěch žáka a označ místo „[OVĚŘIT]“ s přepisem toho, co vidíš.
+- [Moje kalibrace: např. Pokud máš sklon dávat 0 b, zvaž půlbod.]
+
+KROK 6: VÝSTUP
+1. Tabulka: Práce | varianta | body po úlohách | základ | bonusy | celkem | % | návrh známky. Poslední řádek: průměr třídy.
+2. Ke každé srážce přepis žákovy odpovědi a stručný důvod.
+3. Statistika po úlohách: průměrný počet bodů a úspěšnost v %, seřazeno od nejslabší.
+4. Slabá místa třídy: 3–5 typických chyb s čísly prací, kde se vyskytly, a návrh, co zopakovat.
+5. Převod na známky: úspěšnost = (základ + bonusy) / základ. Stupnice: [90–100 % = 1, 75–89 % = 2, 55–74 % = 3, 40–54 % = 4, 0–39 % = 5]. Rozložení známek s bonusy i bez nich.
+6. Seznam míst [OVĚŘIT] na konci.
+Součty a procenta počítej kódem nebo tabulkou, ne odhadem.
+```
+
+<a href="/materialy/hodnoceni-s-ai/prompt-3-sumativni-hodnoceni.txt" download>⬇ Stáhnout jako TXT</a>
+</details>
+
+
+## 4 Slovní a formativní hodnocení
+
+Body žákovi neřeknou, co má zlepšit. Slovní hodnocení ano, pokud je konkrétní. Vyzkoušel jsem dvě varianty.
+
+**Varianta A: po tematických oblastech** (názvosloví, vlastnosti, reakce, zástupci a jejich význam). Navazuje na sumativní hodnocení ve stejné konverzaci a ke každé oblasti uvede, co je správně a co chybí.
+
+<details>
+<summary>Prompt 4: Slovní hodnocení po oblastech (varianta A)</summary>
+
+```text wrap
+Na základě hodnocení výše napiš ke každé práci slovní hodnocení.
+
+Forma
+- Nadpis: Práce N (varianta) – X b (základ + bonus), Y %, známka Z.
+- Pod ním odrážky po tematických oblastech: [názvosloví / vlastnosti / reakce / zástupci a jejich význam]. Úlohu, která do žádné oblasti nepatří, přiřaď k nejbližší.
+- V každé oblasti 1–2 věty: co je správně (jmenuj konkrétní látky), co chybí a jaká je správná odpověď.
+
+Pravidla
+- Neříkej „úloha 3 je správně“, ale o čem úloha byla a o kterých látkách.
+- U reakcí jmenuj reakci a přesně, co chybí (katalyzátor, odštěpená látka, produkt, název, zdůvodnění polohy).
+- Rodově neutrálně, [tykání / vykání], chemické vzorce s dolními indexy.
+- Práce s úpravou kvůli handicapu [čísla] hodnoť obsahově, nekomentuj pravopis ani úpravu.
+- Chval jen to, co žák skutečně napsal. Nejistá místa označ [OVĚŘIT].
+```
+
+<a href="/materialy/hodnoceni-s-ai/prompt-4-slovni-hodnoceni-po-oblastech.txt" download>⬇ Stáhnout jako TXT</a>
+</details>
+
+
+**Varianta B: nejdřív pozitiva, pak návrhy.** Hodí se pro neklasifikované práce (diagnostický test, opakování). Je psaná přímo žákovi, bez bodů a známek, a končí souhrnem pro učitele.
+
+<details>
+<summary>Prompt 5: Formativní zpětná vazba, pozitiva a návrhy (varianta B)</summary>
+
+```text wrap
+Jsi učitel chemie na střední škole. Přikládám skeny anonymních prací z [diagnostického testu / opakování] na téma […], [ročník]. Nejde o klasifikovanou práci.
+
+1. Nejdřív sestav klíč správných odpovědí z odborných znalostí a uveď ho jako tabulku. Rozlišuj jednoznačné odpovědi od dvojitého zakroužkování, přeškrtnutí a prázdných políček.
+2. Ke každé práci (čísluj podle pořadí ve skenu) napiš jeden odstavec zpětné vazby:
+   - piš přímo žákovi, tykej, ve 2. osobě („zvládáš…“, „příště se zaměř na…“),
+   - začni tím, co je dobře, konkrétně (které látky, která dovednost),
+   - pak 1–2 věci, na které si dát pozor, se správnou odpovědí nebo návodem, jak ji najít,
+   - žádné body ani známky.
+3. Na konec napiš souhrn pro učitele: co třída zvládá, kde je největší prostor k růstu, formální problémy (např. více zakroužkovaných odpovědí) a doporučení pro další hodiny.
+[Specifika třídy a úpravy pro jednotlivé práce jako v části 1.]
+```
+
+<a href="/materialy/hodnoceni-s-ai/prompt-5-formativni-zpetna-vazba.txt" download>⬇ Stáhnout jako TXT</a>
+</details>
+
+
+| | Varianta A: po oblastech | Varianta B: pozitiva + návrhy |
+|---|---|---|
+| **výhody** | systematická, pokryje celý test; žák i rodič vidí, ve které oblasti je problém; dobře navazuje na kritéria | motivuje, čte se snadno; nutí vybrat to podstatné; vhodná pro formativní hodnocení |
+| **nevýhody** | delší, u slabší práce může působit jako výčet chyb | nepokryje vše; riziko obecných frází („dobrá práce“), pokud prompt nevyžaduje konkrétní látky |
+| **kdy použít** | klasifikovaná písemka, podklad pro konzultaci | diagnostický test, průběžná zpětná vazba |
+
+Obě varianty fungují, jen když AI jmenuje **konkrétní látky a dovednosti**. Proto prompty zakazují věty typu „úloha 3 je správně“ a chválu něčeho, co žák nenapsal.
+
+## 5 Můj pracovní postup
+
+<Steps>
+1. Před celkem stanovím kritéria a podle nich písemku (prompt 1).
+2. Písemky naskenuji se zakrytými jmény a práce očísluji.
+3. Do modelu nahraji zadání a nechám sestavit klíč, nebo vložím vlastní.
+4. Klíč zkontroluji a schválím, teprve potom spustím hodnocení (prompt 3) se specifiky třídy.
+5. Zkontroluji přepisy u srážek a všechna místa [OVĚŘIT], opravím body.
+6. Ze statistiky po úlohách si vypíšu slabá místa a naplánuji opakování.
+7. Nechám napsat slovní hodnocení (prompt 4 nebo 5), projdu ho a upravím tón.
+8. Známky a hodnocení zapíšu sám; do evidence přiřazuji čísla prací ke jménům až mimo AI.
+</Steps>
+
+## 6 Vyzkoušejte si to
+
+Na webináři účastníci hodnotí pět vyzkoušených sad z výuky (anorganické názvosloví, komplexní sloučeniny, halogenderiváty, metabolismus sacharidů, chemie a struktura látek) v různých modelech a srovnávají výsledek s mým hodnocením. Sledujeme hlavně:
+
+- jak se liší body a známky mezi modely a oproti učiteli,
+- které odpovědi model přečetl špatně,
+- kde byl přísnější nebo mírnější a jestli pomohla pravidla z kroku 5,
+- zda je slovní hodnocení konkrétní a pravdivé.
+
+### Materiály
+
+Zadání, klíče a anonymizované skeny prací dostávají účastníci webináře AI kabinetu Chemie. Prompty si můžete stáhnout výše. Celou prezentaci z webináře otevřete tlačítkem nahoře nebo [zde](/prezentace/webinar-hodnoceni-s-ai/).
+
+## Shrnutí
+
+- Hodnocení začíná kritérii před výukou; podle nich vznikají materiály, písemka i hodnocení.
+- AI je užitečný asistent pro opravu, statistiku a slovní hodnocení, ale potřebuje klíč, pravidla a kontext třídy.
+- AI bývá přísnější než učitel; přísnost se dá zmírnit pravidly v promptu.
+- Data žáků anonymizujte, klíč schvalujte předem a každý výstup zkontrolujte. Konečné slovo má učitel.

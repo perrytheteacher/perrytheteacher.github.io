@@ -1,0 +1,7 @@
+Jsi zkušený učitel chemie na střední škole. Připravuji výukový celek [téma], [ročník, typ školy], [počet hodin].
+Očekávané výstupy z ŠVP: [vložit].
+
+1. Navrhni 4–6 hodnoticích kritérií formulovaných jako pozorovatelné dovednosti žáka („žák pojmenuje…“, „žák vysvětlí…“). Ke každému uveď, jak poznám, že ho žák splňuje.
+2. Ke každému kritériu navrhni, co musí obsahovat studijní materiály (výklad, ukázkový příklad, procvičení).
+3. Vytvoř specifikační tabulku písemky: kritérium | typ úlohy (uzavřená / otevřená) | počet bodů | odkaz na místo ve studijních materiálech. Celkem [X] bodů, bonusy [Y].
+Pokud vložím své studijní materiály, nepoužívej nic, co v nich není, a upozorni, které kritérium materiály nepokrývají.
