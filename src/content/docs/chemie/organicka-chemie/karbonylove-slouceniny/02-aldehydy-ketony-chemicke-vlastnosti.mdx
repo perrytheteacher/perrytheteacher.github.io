@@ -1,0 +1,335 @@
+---
+title: 2. Aldehydy a ketony – chemické vlastnosti
+description: Nukleofilní adice, keto-enol tautomerie, oxidace na karboxylové kyseliny, redukce na alkoholy, důkazy Tollensovým a Fehlingovým činidlem, aldolizace, poloacetaly a acetaly (struktura sacharidů) a polymerace aldehydů.
+sidebar:
+  order: 2
+prezentace: karbonyly-chemicke-vlastnosti
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Aplikace from '../../../../../components/Aplikace.astro';
+import Otazka from '../../../../../components/Otazka.astro';
+
+Dvě bezbarvé kapaliny, propanal a aceton, mají stejný sumární vzorec C<sub>3</sub>H<sub>6</sub>O. Kápneme je do zkumavky s amoniakálním roztokem stříbra a mírně zahřejeme: v jedné se stěna pokryje lesklým **stříbrným zrcátkem**, ve druhé se nestane nic. Proč se aldehyd a keton, tak podobné molekuly, chovají tak odlišně – a co mají společného se stavbou cukrů nebo s mutacemi v DNA?
+
+Navazuje na kapitolu [Aldehydy a ketony – struktura, názvosloví a vlastnosti](/chemie/organicka-chemie/karbonylove-slouceniny/01-aldehydy-ketony-struktura-nazvoslovi/) a na [Alkoholy – chemické vlastnosti](/chemie/organicka-chemie/hydroxysloucheniny/03-alkoholy-chemicke-vlastnosti/).
+
+:::note[Co se v této kapitole naučíte]
+- vysvětlit reaktivitu karbonylové skupiny (nukleofilní adice, kyselé α-vodíky) a keto-enol tautomerii,
+- zapsat oxidaci aldehydů na karboxylové kyseliny a redukci aldehydů a ketonů na alkoholy,
+- popsat složení Tollensova a Fehlingova činidla a podstatu důkazů aldehydů,
+- zapsat aldolizaci acetaldehydu a vznik poloacetalu a acetalu a vysvětlit jejich význam (sacharidy),
+- uvést příklady polymerace aldehydů a jejich využití.
+:::
+
+## 1 Proč je karbonylová skupina reaktivní
+
+Reaktivitu aldehydů a ketonů určují dvě místa molekuly:
+
+<Steps>
+
+1. **Kladně polarizovaný karbonylový uhlík (δ+).** Napadají ho **nukleofily** – částice s volným elektronovým párem (H<sub>2</sub>O, alkoholy, OH<sup>−</sup>, CN<sup>−</sup>, aminy). Typickou reakcí je proto **nukleofilní adice (A<sub>N</sub>)** na dvojnou vazbu C=O.
+
+2. **Vodíky na α-uhlíku** (uhlík hned vedle karbonylu) jsou mírně kyselé. Proto karbonylové sloučeniny tvoří **enoly** (tautomerie, oddíl 2) a mohou se spojovat aldolizací (oddíl 6).
+
+</Steps>
+
+**Aldehydy jsou reaktivnější než ketony:** na karbonylovém uhlíku mají jen jeden uhlovodíkový zbytek – uhlík je méně stericky stíněný a jeho kladný náboj méně kompenzovaný.
+
+## 2 Keto-enol tautomerie
+
+**Tautomerie** je zvláštní druh izomerie: dva izomery (**tautomery**) se liší **polohou atomu vodíku a dvojné vazby** a samovolně se na sebe přeměňují – jsou v **dynamické rovnováze**. U karbonylových sloučenin vodík z α-uhlíku přejde na kyslík a dvojná vazba se přesune mezi uhlíky. Vznikne **enol** (**en** = dvojná vazba C=C, **ol** = skupina OH na uhlíku s dvojnou vazbou).
+
+<p class="schema"><img src="/obrazky/karbonyly/z_taut_obec.png" alt="Obecné schéma: keto forma v rovnováze s enol formou" width="476" /></p>
+
+<Steps>
+
+1. **Podmínka:** sloučenina musí mít **vodík na α-uhlíku**. Formaldehyd a benzaldehyd enoly netvoří.
+
+2. **Rovnováha** se ustavuje pomalu sama, rychle za katalýzy kyselinou nebo zásadou.
+
+3. **Poloha rovnováhy:** u běžných aldehydů a ketonů je silně posunutá ke **keto formě** – vazba C=O je pevnější než C=C. Delší šipka ve schématu ukazuje převládající formu.
+
+</Steps>
+
+<p class="schema"><img src="/obrazky/karbonyly/z_taut_aceton.png" alt="Aceton v rovnováze s propen-2-olem, rovnováha silně na straně acetonu" width="434" /></p>
+
+<figure class="obrazek"><img src="/obrazky/karbonyly/podil-enolu.svg" alt="Graf s logaritmickou osou: podíl enolu u acetonu, cyklohexanonu, acetaldehydu, pentan-2,4-dionu a fenolu" style="max-width:820px" /><figcaption>V acetonu je enolem asi jedna molekula z miliardy, v acetaldehydu zhruba jedna z milionu. Když enol něco stabilizuje, může převládnout: u pentan-2,4-dionu konjugace a vnitromolekulární vodíková vazba, u fenolu aromatický charakter jádra. Pozor na logaritmickou osu.</figcaption></figure>
+
+<p class="schema"><img src="/obrazky/karbonyly/z_taut_acac.png" alt="Pentan-2,4-dion: keto forma a stabilizovaný enol" width="618" /></p>
+<p class="schema"><img src="/obrazky/karbonyly/z_taut_fenol.png" alt="Cyklohexadienon a fenol: rovnováha na straně fenolu" width="297" /></p>
+
+:::caution[Tautomery nejsou rezonanční struktury]
+Rezonanční (mezní) struktury jsou jen různé zápisy **jedné** molekuly, liší se rozložením elektronů. Tautomery jsou **dvě různé molekuly** s jinak umístěným atomem vodíku – mají jiné vlastnosti a v rovnovážné směsi existují obě.
+:::
+
+**Kde se s tautomerií setkáme:**
+
+- **Kučerovova reakce** – adicí vody na alkyn vzniká enol, který se okamžitě přesmykne na karbonylovou sloučeninu. „Vinylalkohol“ proto v lahvi nekoupíme.
+
+<p class="schema"><img src="/obrazky/karbonyly/z_kucerov.png" alt="Ethyn přes vinylalkohol na acetaldehyd" width="704" /></p>
+
+- **Endioly v metabolismu cukrů.** Glyceraldehyd (aldóza) a dihydroxyaceton (ketóza) se na sebe přeměňují přes společný **endiol**. V glykolýze to s jejich fosfáty dělá enzym **triosafosfátizomeráza**, jeden z nejrychlejších enzymů vůbec; stejně se přeměňuje glukóza-6-fosfát na fruktóza-6-fosfát.
+
+<p class="schema"><img src="/obrazky/karbonyly/z_endiol.png" alt="Glyceraldehyd, endiol a dihydroxyaceton v rovnováze" width="955" /></p>
+
+- Proto dává pozitivní Fehlingovu zkoušku i **fruktóza** (ketóza): v zásaditém roztoku se přes endiol částečně přemění na aldózy. Skupinu endiolu má i **vitamin C** – je díky ní silné redukční činidlo.
+- **Báze DNA** existují převážně v keto (guanin, thymin) a aminové formě (adenin, cytosin). Vzácné tautomery se párují jinak (enol-guanin s thyminem) – J. Watson a F. Crick už v roce 1953 navrhli, že to může vést k **bodovým mutacím** při replikaci.
+
+## 3 Oxidace aldehydů
+
+Aldehydy se oxidují velmi snadno – mírnými oxidačními činidly i pomalu vzdušným kyslíkem – na **karboxylové kyseliny** se stejným počtem uhlíků. **Ketony se mírně neoxidují**; silná oxidační činidla je štěpí na menší molekuly.
+
+<p class="schema"><img src="/obrazky/karbonyly/z_ox_ald1.png" alt="Formaldehyd se oxiduje na kyselinu mravenčí" width="358" /></p>
+<p class="schema"><img src="/obrazky/karbonyly/z_ox_ald3.png" alt="Benzaldehyd se oxiduje na kyselinu benzoovou" width="326" /></p>
+
+Láhev benzaldehydu, která byla delší dobu otevřená, obsahuje krystalky kyseliny benzoové. Pravidlo „**-al → kyselina -ová**“ propojuje tuto kapitolu s karboxylovými kyselinami: acetaldehyd → kyselina octová, formaldehyd → kyselina mravenčí.
+
+Protože se aldehydy samy snadno oxidují, jsou **redukčními činidly**.
+
+## 4 Redukce
+
+Adicí vodíku na C=O vzniká z **aldehydu primární alkohol**, z **ketonu sekundární alkohol**. Redukčními činidly jsou vodík s katalyzátorem (Ni, Pt, Pd) nebo hydridy NaBH<sub>4</sub> a LiAlH<sub>4</sub>.
+
+<p class="schema"><img src="/obrazky/karbonyly/z_red_ald.png" alt="Acetaldehyd se redukuje na ethanol" width="393" /></p>
+<p class="schema"><img src="/obrazky/karbonyly/z_red_ket.png" alt="Aceton se redukuje na propan-2-ol" width="434" /></p>
+
+:::note[Biologický přesah]
+V buňce redukuje karbonylové skupiny koenzym **NADH**. Kvasinky při **alkoholovém kvašení** redukují acetaldehyd na ethanol; **sval** při nedostatku kyslíku redukuje ketoskupinu kyseliny pyrohroznové na kyselinu mléčnou. Obě reakce obnovují NAD<sup>+</sup>, bez kterého by se zastavila glykolýza.
+:::
+
+## 5 Důkazy aldehydů
+
+Podstatou je **redukční účinek aldehydů**: aldehyd se oxiduje (v zásaditém prostředí na aniont karboxylové kyseliny) a kationt kovu se redukuje. **Ketony nereagují** – důkazy proto aldehydy a ketony rozliší.
+
+<figure class="obrazek"><img src="/obrazky/karbonyly/dukazy-aldehydu.svg" alt="Schéma Tollensova a Fehlingova důkazu ve zkumavkách" style="max-width:820px" /><figcaption>Tollensovo činidlo: Ag<sup>+</sup> → Ag (stříbrné zrcátko). Fehlingovo činidlo: Cu<sup>2+</sup> → Cu<sup>+</sup> (cihlově červený Cu<sub>2</sub>O). Schéma, barvy přibližné.</figcaption></figure>
+
+| | Tollensovo činidlo | Fehlingovo činidlo |
+|---|---|---|
+| složení | amoniakální roztok **[Ag(NH<sub>3</sub>)<sub>2</sub>]OH** (hydroxid diamminstříbrný); připraví se z AgNO<sub>3</sub>, NaOH a NH<sub>3</sub> těsně před použitím | **Fehling I:** modrý roztok CuSO<sub>4</sub>; **Fehling II:** vinan sodno-draselný + NaOH; smísí se těsně před použitím (tmavomodrý komplex Cu<sup>2+</sup>) |
+| podmínky | mírné zahřátí ve vodní lázni | zahřátí |
+| redukce | Ag<sup>+</sup> → Ag | Cu<sup>2+</sup> → Cu<sup>+</sup> |
+| pozorování | **stříbrné zrcátko** na čistém skle (jinak černá sraženina Ag) | zelenání, žlutooranžový zákal (CuOH), **cihlově červená sraženina Cu<sub>2</sub>O**; u formaldehydu až **měděné zrcátko** (Cu) |
+
+<p class="rovnice">R–CHO + 2 [Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup> + 3 OH<sup>−</sup> → R–COO<sup>−</sup> + 2 Ag + 4 NH<sub>3</sub> + 2 H<sub>2</sub>O</p>
+<p class="rovnice">R–CHO + 2 Cu<sup>2+</sup> + 5 OH<sup>−</sup> → R–COO<sup>−</sup> + Cu<sub>2</sub>O + 3 H<sub>2</sub>O</p>
+
+**Další důkazy:** **Schiffovo činidlo** (fuchsin odbarvený SO<sub>2</sub>) – s aldehydy fialově červené zbarvení. **Jodoformová reakce** – důkaz methylketonů (acetonu) a ethanolu, žlutá sraženina CHI<sub>3</sub>:
+
+<p class="schema"><img src="/obrazky/karbonyly/z_jodoform.png" alt="Jodoformová reakce acetonu" width="352" /></p>
+
+:::caution[Bezpečnost]
+Tollensovo činidlo se nikdy neskladuje – stáním může vzniknout výbušný nitrid stříbra. Zbytky ihned okyselit a zlikvidovat. Fehlingovo činidlo je žíravé (NaOH).
+:::
+
+Vyzkoušejte si důkazy ve virtuální laboratoři – a určete neznámé vzorky:
+
+<Aplikace src="/aplikace/karbonyly-laborator/" title="Laboratoř: důkazy aldehydů a ketonů" vyska={940} />
+
+## 6 Aldolizace
+
+V mírně zásaditém prostředí a za nižší teploty se spojí dvě molekuly aldehydu: **α-uhlík** jedné molekuly se naváže na **karbonylový uhlík** druhé. Vzniká **aldol** – hydroxyaldehyd (**ald**ehyd + alkoh**ol**). Ze dvou molekul acetaldehydu vzniká **3-hydroxybutanal**.
+
+<p class="schema"><img src="/obrazky/karbonyly/z_aldol.png" alt="Dvě molekuly acetaldehydu dávají 3-hydroxybutanal" width="645" /></p>
+<p class="schema"><img src="/obrazky/karbonyly/z_aldol_obec.png" alt="Obecné schéma aldolizace" width="633" /></p>
+
+Zahřátím se z aldolu odštěpí voda a vznikne nenasycený aldehyd – tomuto dvoukrokovému ději říkáme **aldolová kondenzace**:
+
+<p class="schema"><img src="/obrazky/karbonyly/z_krotonal.png" alt="3-hydroxybutanal se dehydratuje na but-2-enal" width="556" /></p>
+
+**Význam:** vzniká nová **vazba C–C** – aldolizace je jedna z nejdůležitějších reakcí pro stavbu uhlíkatých řetězců (léčiva, vonné látky). V buňce enzym **aldoláza** v glykolýze štěpí fruktóza-1,6-bisfosfát na dva tříuhlíkaté fosfáty (zpětná aldolová reakce) a v Calvinově cyklu nebo glukoneogenezi naopak cukry z tříuhlíkatých jednotek staví. Ketony aldolizují obtížněji.
+
+## 7 Poloacetaly a acetaly
+
+**Adicí alkoholu** na karbonylovou skupinu vzniká **poloacetal** (hemiacetal) – na jednom uhlíku je skupina –OH i –OR. Reakci katalyzují kyseliny.
+
+<p class="schema"><img src="/obrazky/karbonyly/z_poloacetal_obec.png" alt="Obecně: karbonylová sloučenina a alkohol dávají poloacetal" width="557" /></p>
+
+Poloacetal reaguje s další molekulou alkoholu: skupina –OH se nahradí –OR a odštěpí se voda – vznikne **acetal** (dvě skupiny –OR na jednom uhlíku).
+
+<p class="schema"><img src="/obrazky/karbonyly/z_poloacetal.png" alt="Acetaldehyd a ethanol dávají 1-ethoxyethan-1-ol" width="680" /></p>
+<p class="schema"><img src="/obrazky/karbonyly/z_acetal.png" alt="Poloacetal a ethanol dávají 1,1-diethoxyethan" width="897" /></p>
+
+| fáze | sloučenina | název |
+|---|---|---|
+| aldehyd | CH<sub>3</sub>–CHO | ethanal (acetaldehyd) |
+| poloacetal | CH<sub>3</sub>–CH(OH)–O–CH<sub>2</sub>–CH<sub>3</sub> | 1-ethoxyethan-1-ol |
+| acetal | CH<sub>3</sub>–CH(O–CH<sub>2</sub>–CH<sub>3</sub>)<sub>2</sub> | 1,1-diethoxyethan |
+
+**Cyklické poloacetaly a sacharidy.** Glukóza má v jedné molekule skupinu CHO i hydroxylové skupiny. Skupina OH na 5. uhlíku se adičně připojí na vlastní CHO a vznikne šestičlenný kruh – **cyklický poloacetal** (glukopyranóza). V roztoku je tak přes 99 % glukózy.
+
+<p class="schema"><img src="/obrazky/karbonyly/z_glukoza.png" alt="Otevřená forma glukózy cyklizuje na beta-D-glukopyranózu" width="674" /></p>
+
+Na bývalém karbonylovém uhlíku vznikne **poloacetalový (glykosidový) hydroxyl**; podle jeho polohy rozlišujeme anomery α a β. Spojí-li se tento hydroxyl s OH skupinou další molekuly cukru, vznikne **glykosidová vazba** – chemicky **acetal**. Na acetalových vazbách stojí disacharidy (sacharóza, laktóza) i polysacharidy (škrob, glykogen, celulóza). Ketózy (fruktóza) tvoří obdobně **poloketaly**.
+
+## 8 Polymerace aldehydů
+
+Nižší aldehydy snadno polymerují – karbonylové skupiny se spojují přes atomy kyslíku do cyklů nebo řetězců.
+
+<p class="schema"><img src="/obrazky/karbonyly/z_trioxan.png" alt="Tři molekuly formaldehydu dávají 1,3,5-trioxan" width="314" /></p>
+<p class="schema"><img src="/obrazky/karbonyly/z_pom.png" alt="Polymerace formaldehydu na polyoxymethylen" width="343" /></p>
+<p class="schema"><img src="/obrazky/karbonyly/z_paraldehyd.png" alt="Tři molekuly acetaldehydu dávají paraldehyd" width="438" /></p>
+<p class="schema"><img src="/obrazky/karbonyly/z_metaldehyd.png" alt="Čtyři molekuly acetaldehydu dávají metaldehyd" width="482" /></p>
+
+| produkt | využití |
+|---|---|
+| **paraformaldehyd** (krátké řetězce HCHO) | pevná, skladovatelná forma formaldehydu; dezinfekce |
+| **polyoxymethylen** (POM, „polyacetal“) | pevný kluzný konstrukční plast: ozubená kolečka, zipy, klipy |
+| **paraldehyd** (trimer CH<sub>3</sub>CHO) | dříve lék na spaní |
+| **metaldehyd** (tetramer CH<sub>3</sub>CHO) | pevný líh (palivové tablety), přípravek proti slimákům |
+
+S polymerací souvisí **polykondenzace** formaldehydu s fenolem (**fenoplasty, bakelit**, 1907) a s močovinou nebo melaminem (**aminoplasty** – lepidla dřevotřísek).
+
+## Shrnutí
+
+- Karbonylový uhlík δ+ → **nukleofilní adice A<sub>N</sub>**; α-vodíky → **enoly** a **aldolizace**. Aldehydy jsou reaktivnější než ketony.
+- **Keto-enol tautomerie:** rovnováha izomerů lišících se polohou H a dvojné vazby; obvykle převládá keto forma, enol převládá u fenolu a stabilizovaných dionů; endioly v metabolismu cukrů.
+- **Oxidace:** aldehyd → karboxylová kyselina; ketony se mírně neoxidují.
+- **Redukce:** aldehyd → primární alkohol, keton → sekundární alkohol.
+- **Důkazy aldehydů:** Tollens (Ag, stříbrné zrcátko), Fehling (Cu<sub>2</sub>O, cihlově červená sraženina); ketony nereagují.
+- **Aldolizace:** 2 CH<sub>3</sub>CHO → 3-hydroxybutanal (aldol), nová vazba C–C.
+- **Aldehyd + alkohol → poloacetal → acetal**; cyklické poloacetaly = sacharidy, glykosidová vazba = acetal.
+- **Polymerace:** trioxan, polyoxymethylen, paraldehyd, metaldehyd.
+
+## Procvičování
+
+### C Doplň reakci
+
+**C1**
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c1.png" alt="" width="432" /></p>
+
+**C2**
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c2.png" alt="" width="464" /></p>
+
+**C3 – doplň výchozí látku**
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c3.png" alt="" width="512" /></p>
+
+**C4**
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c4.png" alt="" width="670" /></p>
+
+**C5**
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c5.png" alt="" width="572" /></p>
+
+**C6 – doplň enol**
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c6.png" alt="" width="509" /></p>
+
+**C7**
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c7.png" alt="" width="430" /></p>
+
+<details>
+<summary>Řešení C</summary>
+
+**C1:** kyselina propanová
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c1_res.png" alt="" width="486" /></p>
+
+**C2:** butan-2-ol
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c2_res.png" alt="" width="525" /></p>
+
+**C3:** butan-1-ol
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c3_res.png" alt="" width="610" /></p>
+
+**C4:** 3-hydroxy-2-methylpentanal (aldol)
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c4_res.png" alt="" width="763" /></p>
+
+**C5:** 1-methoxypropan-1-ol (poloacetal)
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c5_res.png" alt="" width="680" /></p>
+
+**C6:** but-1-en-2-ol nebo but-2-en-2-ol – vodík může odejít z obou α-uhlíků
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c6_res.png" alt="" width="787" /></p>
+
+**C7:** aceton – přes enol propen-2-ol
+
+<p class="schema"><img src="/obrazky/karbonyly/q_c7_res.png" alt="" width="445" /></p>
+
+</details>
+
+### E Rozliš látky
+
+E1 propanal a aceton · E2 glukóza a sacharóza · E3 ethanal a ethanol · E4 butanon a butan-2-ol
+
+<details>
+<summary>Řešení E</summary>
+
+- **E1:** Tollens nebo Fehling – propanal pozitivní (stříbrné zrcátko / Cu<sub>2</sub>O), aceton nereaguje.
+- **E2:** Fehling – glukóza (redukující cukr, volný poloacetalový hydroxyl) pozitivní, sacharóza ne (oba poloacetalové hydroxyly jsou spotřebované v glykosidové vazbě).
+- **E3:** Tollens nebo Fehling – ethanal pozitivní, ethanol ne. (Jodoformovou reakci dávají oba.)
+- **E4:** mírná oxidace (dichroman) – butan-2-ol se oxiduje (oranžová → zelená), butanon ne. Tollens ani Fehling nedají pozitivní reakci ani jedna látka.
+
+</details>
+
+### D Rychlé otázky
+
+<Otazka
+	zadani="Která látka NETVOŘÍ enol?"
+	moznosti={["aceton", "acetaldehyd", "benzaldehyd", "cyklohexanon"]}
+	spravne={2}
+	vysvetleni="Benzaldehyd nemá vodík na α-uhlíku – CHO je přímo na benzenovém jádře."
+/>
+
+<Otazka
+	zadani="Co je podstatou Fehlingovy zkoušky?"
+	moznosti={["aldehyd se redukuje, Cu<sup>2+</sup> se oxiduje", "aldehyd se oxiduje, Cu<sup>2+</sup> se redukuje na Cu<sup>+</sup>", "aldehyd se sráží s mědí", "keton se oxiduje na kyselinu"]}
+	spravne={1}
+	vysvetleni="Aldehyd je redukční činidlo – sám se oxiduje na karboxylát a měď redukuje na oxid měďný Cu<sub>2</sub>O."
+/>
+
+<Otazka
+	zadani="Co vznikne aldolizací dvou molekul acetaldehydu?"
+	moznosti={["butan-1,3-diol", "3-hydroxybutanal", "kyselina octová", "1,1-diethoxyethan"]}
+	spravne={1}
+	vysvetleni="α-uhlík jedné molekuly se naváže na karbonylový uhlík druhé: CH<sub>3</sub>–CH(OH)–CH<sub>2</sub>–CHO."
+/>
+
+<Otazka
+	zadani="Glykosidová vazba ve škrobu je chemicky…"
+	moznosti={["ester", "poloacetal", "acetal", "ether vzniklý dehydratací dvou alkoholů"]}
+	spravne={2}
+	vysvetleni="Poloacetalový hydroxyl jedné glukózy se spojí s OH druhé molekuly a odštěpí se voda – vzniká acetal."
+/>
+
+<Otazka
+	zadani="Proč je fenol „trvalý enol“?"
+	moznosti={["fenol nemá α-vodík", "keto forma by ztratila aromatický charakter jádra", "fenol tvoří vodíkové vazby", "fenol je kyselina"]}
+	spravne={1}
+	vysvetleni="Aromatický systém benzenového jádra je velmi stabilní; v cyklohexadienonu by zanikl, proto rovnováha leží na straně fenolu."
+/>
+
+## Kritické myšlení
+
+<details>
+<summary>Fruktóza je keton, a přesto dává pozitivní Fehlingovu zkoušku. Znamená to, že Fehlingova zkouška „nefunguje“?</summary>
+
+Zkouška funguje – prokazuje **redukující látku v zásaditém prostředí**, ne přímo skupinu CHO. V zásaditém Fehlingově činidle se fruktóza přes endiol (keto-enol tautomerie) částečně mění na aldózy, které Cu<sup>2+</sup> redukují. Výsledek testu je potřeba vykládat podle toho, **co test skutečně měří a za jakých podmínek**, ne podle toho, jak se mu zjednodušeně říká.
+
+</details>
+
+<details>
+<summary>Enolu je v acetonu jen asi jedna molekula z miliardy. Může mít tak malé množství vůbec nějaký význam?</summary>
+
+Ano. Rovnováha se neustále obnovuje: jakmile enol zreaguje (např. s halogenem nebo s jinou molekulou při aldolizaci), vzniká nový. Reakce tak může proběhnout úplně, i když je reaktivní forma v každém okamžiku vzácná. Pokus s těžkou vodou to dokazuje: v D<sub>2</sub>O s kapkou zásady se postupně vymění všech šest vodíků acetonu za deuterium – přes enol. Malá rovnovážná koncentrace neznamená malý význam.
+
+</details>
+
+<details>
+<summary>Tollensovo činidlo se dřív používalo k výrobě zrcadel. Proč se dnes zrcadla stříbří stále podobným způsobem, ale v obchodě činidlo hotové nekoupíte?</summary>
+
+Princip (redukce stříbrných iontů na kovové stříbro aldehydem nebo cukrem) je spolehlivý a dává tenkou rovnoměrnou vrstvu. Amoniakální roztok stříbra ale stáním tvoří výbušné sloučeniny, proto se vždy míchá těsně před použitím a ze složek, které jsou samy stálé. Bezpečnost tu určuje ne jen to, *co* se používá, ale i *kdy a jak* se to připravuje.
+
+</details>
+
+<Aside type="tip" title="Pro učitele">
+Doporučený postup, prezentaci na hodinu, návod na pokusy a typické chyby najdete v metodice [Aldehydy a ketony – chemické vlastnosti](/pro-ucitele/metodika-karbonyly-chemicke-vlastnosti/). Navazující kapitola: [Významní zástupci a chinony](/chemie/organicka-chemie/karbonylove-slouceniny/03-vyznamni-zastupci-chinony/).
+</Aside>

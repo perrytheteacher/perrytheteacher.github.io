@@ -23,4 +23,10 @@ Uhlovodíky, deriváty uhlovodíků, reakce organických sloučenin.
 1. [Ethery](/chemie/organicka-chemie/ethery-sirne-slouceniny/01-ethery/)
 2. [Thioly, sulfidy a sulfonové kyseliny](/chemie/organicka-chemie/ethery-sirne-slouceniny/02-thioly-sulfidy-sulfonove-kyseliny/)
 
+**Karbonylové sloučeniny**
+
+1. [Aldehydy a ketony – struktura, názvosloví a vlastnosti](/chemie/organicka-chemie/karbonylove-slouceniny/01-aldehydy-ketony-struktura-nazvoslovi/)
+2. [Aldehydy a ketony – chemické vlastnosti](/chemie/organicka-chemie/karbonylove-slouceniny/02-aldehydy-ketony-chemicke-vlastnosti/)
+3. [Významní zástupci a chinony](/chemie/organicka-chemie/karbonylove-slouceniny/03-vyznamni-zastupci-chinony/)
+
 Další kapitoly postupně doplňujeme.

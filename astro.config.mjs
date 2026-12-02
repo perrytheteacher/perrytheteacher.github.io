@@ -78,7 +78,7 @@ export default defineConfig({
 							],
 						},
 						{
-							// Organická chemie má podskupiny Hydroxysloučeniny (složka hydroxysloucheniny/) a Ethery a sirné sloučeniny (složka ethery-sirne-slouceniny/).
+							// Organická chemie má podskupiny Hydroxysloučeniny (hydroxysloucheniny/), Ethery a sirné sloučeniny (ethery-sirne-slouceniny/) a Karbonylové sloučeniny (karbonylove-slouceniny/).
 							// Další podskupiny (např. uhlovodíky, karbonylové sloučeniny) přidejte stejně jako Hydroxysloučeniny.
 							label: 'Organická chemie',
 							collapsed: true,
@@ -93,6 +93,11 @@ export default defineConfig({
 									label: 'Ethery a sirné sloučeniny',
 									collapsed: true,
 									items: [{ autogenerate: { directory: 'chemie/organicka-chemie/ethery-sirne-slouceniny' } }],
+								},
+								{
+									label: 'Karbonylové sloučeniny',
+									collapsed: true,
+									items: [{ autogenerate: { directory: 'chemie/organicka-chemie/karbonylove-slouceniny' } }],
 								},
 							],
 						},

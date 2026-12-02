@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratoř: důkazy aldehydů a ketonů</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1180px;padding:12px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#111;background:#fff;font-size:15px}
+h1{font-size:19px;margin:0 0 4px}
+.sub{color:#4b5563;font-size:13px;margin:0 0 10px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;padding:7px 12px;font-size:14px;cursor:pointer}
+.tabs button.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:560px){.grid{grid-template-columns:230px 1fr}}
+.panel{border:1px solid #e2e8f0;border-radius:10px;padding:10px}
+.panel h2{font-size:14px;margin:0 0 6px;color:#374151;text-transform:uppercase;letter-spacing:.03em}
+.list{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.list button{text-align:left;border:1px solid #e2e8f0;background:#fff;border-radius:7px;padding:5px 8px;font-size:14px;cursor:pointer}
+.list button:hover{background:#f1f5f9}
+.list button.on{background:#dbeafe;border-color:#3b82f6;font-weight:600}
+.list button small{color:#6b7280;font-weight:400}
+.go{width:100%;padding:9px;border:0;border-radius:8px;background:#ea580c;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.go:disabled{background:#cbd5e1;cursor:default}
+.stage{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.stage svg{flex:0 0 auto;max-width:100%;height:auto;max-height:calc(100vh - 140px)}
+.info{flex:1 1 240px;min-width:0}
+.obs{font-size:16px;font-weight:700;margin:4px 0 6px}
+.expl{font-size:14px;line-height:1.45;color:#1f2937}
+.eq{font-size:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 8px;margin-top:6px;overflow-x:auto}
+.hist{margin-top:10px;font-size:13px;width:100%;border-collapse:collapse}
+.hist td,.hist th{border:1px solid #e2e8f0;padding:4px 6px;text-align:left;vertical-align:top}
+.hist th{background:#f8fafc}
+.plus{color:#15803d;font-weight:700}.minus{color:#b91c1c;font-weight:700}
+.guess{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.guess button{border:1px solid #cbd5e1;background:#fff;border-radius:7px;padding:5px 9px;font-size:13px;cursor:pointer}
+.fb{margin-top:8px;font-weight:700}
+.ok{color:#15803d}.bad{color:#b91c1c}
+.small{font-size:12px;color:#6b7280}
+.tabulka{overflow-x:auto}
+.tabulka table{border-collapse:collapse;font-size:13px;width:100%}
+.tabulka td,.tabulka th{border:1px solid #e2e8f0;padding:4px 6px;text-align:center}
+.tabulka th:first-child,.tabulka td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<h1>Laboratoř: důkazy aldehydů a ketonů</h1>
+<p class="sub">Vyber vzorek a činidlo a proveď zkoušku. V režimu <b>Neznámý vzorek</b> urči látku podle výsledků.</p>
+<div class="tabs"><button id="t1" class="on">Zkoušky</button><button id="t2">Neznámý vzorek</button><button id="t3">Přehledová tabulka</button></div>
+<div id="main" class="grid">
+ <div class="panel">
+  <h2>Vzorek</h2><div class="list" id="vzorky"></div>
+  <h2>Činidlo</h2><div class="list" id="cinidla"></div>
+  <button class="go" id="go" disabled>Provést zkoušku</button>
+ </div>
+ <div class="panel">
+  <div class="stage">
+   <svg id="tube" viewBox="0 0 200 300" width="200" height="300" aria-label="zkumavka"></svg>
+   <div class="info">
+    <div id="title" class="small">Vyber vzorek a činidlo.</div>
+    <div id="obs" class="obs"></div>
+    <div id="expl" class="expl"></div>
+    <div id="guessbox"></div>
+   </div>
+  </div>
+  <table class="hist" id="hist" hidden><thead><tr><th>vzorek</th><th>činidlo</th><th>výsledek</th></tr></thead><tbody></tbody></table>
+ </div>
+</div>
+<div id="tab" class="panel tabulka" hidden></div>
+<script>
+const V=[
+ {id:'formaldehyd',n:'formaldehyd',f:'HCHO',typ:'aldehyd'},
+ {id:'acetaldehyd',n:'acetaldehyd',f:'CH<sub>3</sub>CHO',typ:'aldehyd'},
+ {id:'propanal',n:'propanal',f:'CH<sub>3</sub>CH<sub>2</sub>CHO',typ:'aldehyd'},
+ {id:'benzaldehyd',n:'benzaldehyd',f:'C<sub>6</sub>H<sub>5</sub>CHO',typ:'aromatický aldehyd'},
+ {id:'aceton',n:'aceton',f:'CH<sub>3</sub>COCH<sub>3</sub>',typ:'keton'},
+ {id:'cyklohexanon',n:'cyklohexanon',f:'C<sub>6</sub>H<sub>10</sub>O',typ:'keton'},
+ {id:'ethanol',n:'ethanol',f:'CH<sub>3</sub>CH<sub>2</sub>OH',typ:'primární alkohol'},
+ {id:'propan2ol',n:'propan-2-ol',f:'CH<sub>3</sub>CH(OH)CH<sub>3</sub>',typ:'sekundární alkohol'},
+ {id:'glukoza',n:'glukóza',f:'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>',typ:'aldóza'},
+ {id:'fruktoza',n:'fruktóza',f:'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>',typ:'ketóza'},
+ {id:'sacharoza',n:'sacharóza',f:'C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>',typ:'neredukující disacharid'},
+];
+const C=[
+ {id:'tollens',n:'Tollensovo činidlo',d:'[Ag(NH<sub>3</sub>)<sub>2</sub>]OH, vodní lázeň',col:'#eef2f7'},
+ {id:'fehling',n:'Fehlingovo činidlo',d:'Fehling I + II, zahřátí',col:'#1d4ed8'},
+ {id:'schiff',n:'Schiffovo činidlo',d:'fuchsin odbarvený SO<sub>2</sub>',col:'#f8fafc'},
+ {id:'dnfh',n:'2,4-dinitrofenylhydrazin',d:'obecný důkaz C=O',col:'#fde68a'},
+ {id:'jodoform',n:'jodoformová reakce',d:'I<sub>2</sub> + NaOH, mírné zahřátí',col:'#fbbf24'},
+ {id:'dichroman',n:'K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> / H<sub>2</sub>SO<sub>4</sub>',d:'oxidace, zahřátí',col:'#f97316'},
+];
+// výsledky: {p:true/false, liq:barva roztoku po, ppt:barva sraženiny|null, mir:'ag'|'cu'|null, o:pozorování, e:vysvětlení, q:rovnice}
+const ALD=['formaldehyd','acetaldehyd','propanal','benzaldehyd'];
+function R(v,c){
+ const a=ALD.includes(v);
+ if(c==='tollens'){
+  if(a||v==='glukoza'||v==='fruktoza') return {p:true,liq:'#d1d5db',mir:'ag',o:'Na stěně zkumavky se vyloučilo lesklé stříbrné zrcátko.',
+   e:(v==='fruktoza'?'Fruktóza je ketóza, ale v zásaditém roztoku se přes endiol (keto-enol tautomerie) částečně mění na aldózy, které Ag<sup>+</sup> redukují.':v==='glukoza'?'Glukóza je aldóza: s cyklickou formou je v rovnováze otevřená forma s volnou skupinou CHO, která se oxiduje.':'Aldehyd je redukční činidlo: sám se oxiduje na karboxylát a kationty stříbra redukuje na kovové stříbro.'),
+   q:'R–CHO + 2 [Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup> + 3 OH<sup>−</sup> → R–COO<sup>−</sup> + 2 Ag + 4 NH<sub>3</sub> + 2 H<sub>2</sub>O'};
+  return {p:false,liq:'#eef2f7',o:'Beze změny, roztok zůstal čirý.',e:(v==='sacharoza'?'Sacharóza nemá volný poloacetalový hydroxyl – oba jsou spotřebované v glykosidové vazbě, proto neredukuje.':'Látka nemá skupinu CHO a v podmínkách zkoušky neredukuje stříbrné ionty.'+(v==='ethanol'||v==='propan2ol'?' Alkoholy se Tollensovým činidlem neoxidují.':''))};
+ }
+ if(c==='fehling'){
+  if(v==='formaldehyd') return {p:true,liq:'#60a5fa',ppt:'#b5452d',mir:'cu',o:'Cihlově červená sraženina Cu<sub>2</sub>O a na stěně měděné zrcátko.',e:'Formaldehyd je tak silné redukční činidlo, že redukce může pokročit až ke kovové mědi.',q:'R–CHO + 2 Cu<sup>2+</sup> + 5 OH<sup>−</sup> → R–COO<sup>−</sup> + Cu<sub>2</sub>O + 3 H<sub>2</sub>O'};
+  if(['acetaldehyd','propanal','glukoza','fruktoza'].includes(v)) return {p:true,liq:'#7c9fd6',ppt:'#b5452d',o:'Roztok zezelenal, vznikl žlutooranžový zákal a pak cihlově červená sraženina Cu<sub>2</sub>O.',
+   e:(v==='fruktoza'?'Fruktóza (ketóza) reaguje díky přeměně na aldózy přes endiol v zásaditém prostředí.':v==='glukoza'?'Glukóza je redukující cukr – takto se dříve prokazoval cukr v moči.':'Aldehyd se oxiduje na karboxylát, Cu<sup>2+</sup> se redukuje na Cu<sup>+</sup>.'),
+   q:'R–CHO + 2 Cu<sup>2+</sup> + 5 OH<sup>−</sup> → R–COO<sup>−</sup> + Cu<sub>2</sub>O + 3 H<sub>2</sub>O'};
+  if(v==='benzaldehyd') return {p:false,liq:'#1d4ed8',o:'Roztok zůstal tmavě modrý, sraženina nevznikla.',e:'Aromatické aldehydy (benzaldehyd) Fehlingovo činidlo zpravidla neredukují, i když Tollensovo ano. Tak lze odlišit alifatický aldehyd od aromatického.'};
+  return {p:false,liq:'#1d4ed8',o:'Roztok zůstal tmavě modrý.',e:(v==='sacharoza'?'Sacharóza je neredukující cukr.':'Ketony a alkoholy Fehlingovo činidlo neredukují.')};
+ }
+ if(c==='schiff'){
+  if(a) return {p:true,liq:'#c026d3',o:'Roztok se zbarvil fialově červeně.',e:'Aldehydy reagují se Schiffovým činidlem a obnoví barevnou formu barviva.'};
+  return {p:false,liq:'#f8fafc',o:'Bez zbarvení.',e:(v==='glukoza'||v==='fruktoza'?'Cukry jsou téměř úplně v cyklické formě – volného CHO je málo, Schiffova zkouška je negativní.':'Ketony a alkoholy se Schiffovým činidlem nezbarví.')};
+ }
+ if(c==='dnfh'){
+  if(a||v==='aceton'||v==='cyklohexanon') return {p:true,liq:'#fde68a',ppt:'#ea7a0c',o:'Vznikla žlutooranžová krystalická sraženina.',e:'2,4-dinitrofenylhydrazin reaguje s karbonylovou skupinou aldehydů <b>i ketonů</b> (adice a odštěpení vody) – je to obecný důkaz skupiny C=O. Aldehyd od ketonu ale nerozliší.'};
+  return {p:false,liq:'#fde68a',o:'Sraženina nevznikla.',e:(v==='ethanol'||v==='propan2ol'?'Alkoholy nemají karbonylovou skupinu.':'Cukry jsou převážně v cyklické (poloacetalové) formě, volné skupiny C=O je málo – sraženina za běžných podmínek nevznikne.')};
+ }
+ if(c==='jodoform'){
+  if(['acetaldehyd','aceton','ethanol','propan2ol'].includes(v)) return {p:true,liq:'#fef3c7',ppt:'#facc15',o:'Žlutá krystalická sraženina jodoformu CHI<sub>3</sub>, „nemocniční“ zápach.',
+   e:(v==='ethanol'||v==='propan2ol'?'Alkohol se nejprve jodem oxiduje na acetaldehyd, resp. aceton, a ten pak reaguje.':'Reagují látky se skupinou CH<sub>3</sub>–CO– (methylketony a acetaldehyd).'),q:'CH<sub>3</sub>COCH<sub>3</sub> + 3 I<sub>2</sub> + 4 NaOH → CHI<sub>3</sub> + CH<sub>3</sub>COONa + 3 NaI + 3 H<sub>2</sub>O'};
+  return {p:false,liq:'#fef3c7',o:'Hnědé zbarvení jodu se v zásadě odbarvilo, sraženina nevznikla.',e:'Látka nemá skupinu CH<sub>3</sub>–CO– ani CH<sub>3</sub>–CH(OH)–.'};
+ }
+ if(c==='dichroman'){
+  if(a||v==='ethanol'||v==='propan2ol'||v==='glukoza'||v==='fruktoza'||v==='sacharoza') return {p:true,liq:'#16a34a',o:'Oranžový roztok zezelenal (Cr<sup>3+</sup>).',
+   e:(a?'Aldehyd se oxiduje na karboxylovou kyselinu.':v==='ethanol'?'Primární alkohol se oxiduje na aldehyd a dále na kyselinu.':v==='propan2ol'?'Sekundární alkohol se oxiduje na keton (aceton).':'Cukry se silným oxidačním činidlem v kyselém prostředí oxidují (sacharóza se nejprve hydrolyzuje). Zkouška je málo specifická.'),
+   q:'Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> (oranžový) → Cr<sup>3+</sup> (zelený)'};
+  return {p:false,liq:'#f97316',o:'Roztok zůstal oranžový.',e:'Ketony se mírnou oxidací nemění – karbonylový uhlík nenese vodík.'};
+ }
+}
+let sv=null, sc=null, mode=1, unknown=null, hist=[];
+const $=id=>document.getElementById(id);
+function btns(){
+ const L=$('vzorky'); L.innerHTML='';
+ if(mode===2){ const b=document.createElement('button'); b.className='on'; b.innerHTML='<b>Vzorek X</b> <small>(neznámý)</small>'; L.appendChild(b); sv=unknown; }
+ else V.forEach(v=>{const b=document.createElement('button'); b.innerHTML=v.n+' <small>'+v.f+'</small>'; b.className=v.id===sv?'on':''; b.onclick=()=>{sv=v.id;btns();upd();}; L.appendChild(b);});
+ const K=$('cinidla'); K.innerHTML='';
+ C.forEach(c=>{const b=document.createElement('button'); b.innerHTML=c.n+'<br><small>'+c.d+'</small>'; b.className=c.id===sc?'on':''; b.onclick=()=>{sc=c.id;btns();upd();}; K.appendChild(b);});
+}
+function upd(){ $('go').disabled=!(sv&&sc); if(sv&&sc){draw(C.find(c=>c.id===sc).col,null,null,0);$('obs').innerHTML='';$('expl').innerHTML='';$('title').innerHTML=(mode===2?'Vzorek X':V.find(v=>v.id===sv).n)+' + '+C.find(c=>c.id===sc).n;} }
+function draw(liq,ppt,mir,t){
+ const s=$('tube');
+ let h='<defs><linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#6b7280"/><stop offset=".5" stop-color="#f9fafb"/><stop offset="1" stop-color="#9ca3af"/></linearGradient>'+
+ '<linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#7c2d12"/><stop offset=".5" stop-color="#fb923c"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs>';
+ const x=70,w=60,y=20,H=230,lt=110;
+ h+=`<path d="M ${x} ${y+lt} L ${x} ${y+H-30} A 30 30 0 0 0 ${x+w} ${y+H-30} L ${x+w} ${y+lt} Z" fill="${liq}" style="transition:fill 1.2s"/>`;
+ if(ppt){ h+=`<path d="M ${x} ${y+H-44} L ${x} ${y+H-30} A 30 30 0 0 0 ${x+w} ${y+H-30} L ${x+w} ${y+H-44} Z" fill="${ppt}" opacity="${t}" style="transition:opacity 1.2s"/>`;
+  for(let i=0;i<14;i++) h+=`<circle cx="${x+8+(i*17)%46}" cy="${y+H-34-(i*11)%40}" r="2.3" fill="${ppt}" opacity="${t*0.8}" style="transition:opacity 1.2s"/>`; }
+ if(mir){ const g=mir==='ag'?'url(#m)':'url(#cu)'; h+=`<rect x="${x+1}" y="${y+lt-4}" width="9" height="${H-lt-26}" fill="${g}" opacity="${t}" style="transition:opacity 1.2s"/><rect x="${x+w-10}" y="${y+lt-4}" width="9" height="${H-lt-26}" fill="${g}" opacity="${t}" style="transition:opacity 1.2s"/>`; }
+ h+=`<path d="M ${x} ${y} L ${x} ${y+H-30} A 30 30 0 0 0 ${x+w} ${y+H-30} L ${x+w} ${y}" fill="none" stroke="#374151" stroke-width="3"/><line x1="${x-7}" y1="${y}" x2="${x+w+7}" y2="${y}" stroke="#374151" stroke-width="3"/>`;
+ h+=`<text x="100" y="292" font-size="11" text-anchor="middle" fill="#6b7280">schéma, barvy přibližné</text>`;
+ s.innerHTML=h;
+}
+function run(){
+ const c=C.find(c=>c.id===sc), r=R(sv,sc);
+ draw(c.col,r.ppt,r.mir,0);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>draw(r.liq,r.ppt,r.mir,1)));
+ $('obs').innerHTML=(r.p?'<span class="plus">＋ pozitivní</span> · ':'<span class="minus">− negativní</span> · ')+r.o;
+ $('expl').innerHTML=mode===2?'':(r.e+(r.q?'<div class="eq">'+r.q+'</div>':''));
+ hist.push([mode===2?'Vzorek X':V.find(v=>v.id===sv).n,c.n,(r.p?'<span class="plus">＋</span> ':'<span class="minus">−</span> ')+r.o]);
+ const tb=$('hist'); tb.hidden=false; tb.querySelector('tbody').innerHTML=hist.slice(-8).reverse().map(x=>'<tr><td>'+x.join('</td><td>')+'</td></tr>').join('');
+ if(mode===2) guessUI();
+}
+function guessUI(){
+ const g=$('guessbox'); if(g.dataset.done) return;
+ g.innerHTML='<div class="small" style="margin-top:8px">Až budeš mít dost výsledků, urči vzorek X:</div><div class="guess">'+V.map(v=>`<button data-id="${v.id}">${v.n}</button>`).join('')+'</div><div class="fb" id="fb"></div>';
+ g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.id===unknown, u=V.find(v=>v.id===unknown);
+  const same=V.filter(v=>C.every(c=>{const a=R(v.id,c.id),z=R(unknown,c.id);return a.p===z.p&&!!a.mir===!!z.mir&&a.mir===z.mir;}));
+  if(ok) $('fb').innerHTML='<span class="ok">Správně! Vzorek X je '+u.n+' ('+u.typ+').</span> <button id="nv">Nový vzorek</button>';
+  else { const alt=same.length>1&&same.some(v=>v.id===b.dataset.id);
+   $('fb').innerHTML=alt?'<span class="bad">Výsledky všech zkoušek by byly stejné, ale vzorek byl '+u.n+'. Tyto látky zkouškami v laboratoři nerozlišíš.</span> <button id="nv">Nový vzorek</button>'
+   :'<span class="bad">Ne. Ověř, který výsledek by tato látka dala jinak.</span>'; }
+  const nv=document.getElementById('nv'); if(nv) nv.onclick=newUnknown;
+ });
+}
+function newUnknown(){ unknown=V[Math.floor(Math.random()*V.length)].id; sv=unknown; sc=null; hist=[]; $('hist').hidden=true; $('guessbox').innerHTML=''; delete $('guessbox').dataset.done; $('obs').innerHTML=''; $('expl').innerHTML=''; $('title').innerHTML='Neznámý vzorek X – vyber činidlo a proveď zkoušku.'; btns(); draw('#fff',null,null,0); $('go').disabled=true; }
+function tabulka(){
+ let h='<h2>Výsledky zkoušek (+ pozitivní, − negativní)</h2><table><tr><th>látka</th>'+C.map(c=>'<th>'+c.n+'</th>').join('')+'</tr>';
+ V.forEach(v=>{h+='<tr><td><b>'+v.n+'</b><br><span class="small">'+v.typ+'</span></td>'+C.map(c=>{const r=R(v.id,c.id);return '<td>'+(r.p?'<span class="plus">＋</span>':'<span class="minus">−</span>')+'</td>';}).join('')+'</tr>';});
+ h+='</table><p class="small">Tollens a Fehling: redukující látky (aldehydy, redukující cukry). Schiff: aldehydy. 2,4-dinitrofenylhydrazin: aldehydy i ketony. Jodoform: CH<sub>3</sub>–CO– a CH<sub>3</sub>–CH(OH)–. Dichroman: oxidovatelné látky (aldehydy, primární a sekundární alkoholy).</p>';
+ $('tab').innerHTML=h;
+}
+$('go').onclick=run;
+function setMode(m){ mode=m; ['t1','t2','t3'].forEach((t,i)=>$(t).className=(i+1===m)?'on':''); $('main').hidden=m===3; $('tab').hidden=m!==3;
+ if(m===3){tabulka();return;} hist=[]; $('hist').hidden=true; $('guessbox').innerHTML='';
+ if(m===2) newUnknown(); else { sv=null; sc=null; btns(); draw('#fff',null,null,0); $('obs').innerHTML=''; $('expl').innerHTML=''; $('title').innerHTML='Vyber vzorek a činidlo.'; $('go').disabled=true; } }
+$('t1').onclick=()=>setMode(1); $('t2').onclick=()=>setMode(2); $('t3').onclick=()=>setMode(3);
+btns(); draw('#fff',null,null,0);
+</script>
+</body>
+</html>
