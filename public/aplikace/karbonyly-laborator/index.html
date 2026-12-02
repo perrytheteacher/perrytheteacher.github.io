@@ -74,7 +74,7 @@ const V=[
  {id:'acetaldehyd',n:'acetaldehyd',f:'CH<sub>3</sub>CHO',typ:'aldehyd'},
  {id:'propanal',n:'propanal',f:'CH<sub>3</sub>CH<sub>2</sub>CHO',typ:'aldehyd'},
  {id:'benzaldehyd',n:'benzaldehyd',f:'C<sub>6</sub>H<sub>5</sub>CHO',typ:'aromatický aldehyd'},
- {id:'aceton',n:'aceton',f:'CH<sub>3</sub>COCH<sub>3</sub>',typ:'keton'},
+ {id:'aceton',n:'aceton',f:'CH<sub>3</sub>–C(=O)–CH<sub>3</sub>',typ:'keton'},
  {id:'cyklohexanon',n:'cyklohexanon',f:'C<sub>6</sub>H<sub>10</sub>O',typ:'keton'},
  {id:'ethanol',n:'ethanol',f:'CH<sub>3</sub>CH<sub>2</sub>OH',typ:'primární alkohol'},
  {id:'propan2ol',n:'propan-2-ol',f:'CH<sub>3</sub>CH(OH)CH<sub>3</sub>',typ:'sekundární alkohol'},
@@ -118,8 +118,8 @@ function R(v,c){
  }
  if(c==='jodoform'){
   if(['acetaldehyd','aceton','ethanol','propan2ol'].includes(v)) return {p:true,liq:'#fef3c7',ppt:'#facc15',o:'Žlutá krystalická sraženina jodoformu CHI<sub>3</sub>, „nemocniční“ zápach.',
-   e:(v==='ethanol'||v==='propan2ol'?'Alkohol se nejprve jodem oxiduje na acetaldehyd, resp. aceton, a ten pak reaguje.':'Reagují látky se skupinou CH<sub>3</sub>–CO– (methylketony a acetaldehyd).'),q:'CH<sub>3</sub>COCH<sub>3</sub> + 3 I<sub>2</sub> + 4 NaOH → CHI<sub>3</sub> + CH<sub>3</sub>COONa + 3 NaI + 3 H<sub>2</sub>O'};
-  return {p:false,liq:'#fef3c7',o:'Hnědé zbarvení jodu se v zásadě odbarvilo, sraženina nevznikla.',e:'Látka nemá skupinu CH<sub>3</sub>–CO– ani CH<sub>3</sub>–CH(OH)–.'};
+   e:(v==='ethanol'||v==='propan2ol'?'Alkohol se nejprve jodem oxiduje na acetaldehyd, resp. aceton, a ten pak reaguje.':'Reagují látky se skupinou CH<sub>3</sub>–C(=O)– (methylketony a acetaldehyd).'),q:'CH<sub>3</sub>–C(=O)–CH<sub>3</sub> + 3 I<sub>2</sub> + 4 NaOH → CHI<sub>3</sub> + CH<sub>3</sub>COONa + 3 NaI + 3 H<sub>2</sub>O'};
+  return {p:false,liq:'#fef3c7',o:'Hnědé zbarvení jodu se v zásadě odbarvilo, sraženina nevznikla.',e:'Látka nemá skupinu CH<sub>3</sub>–C(=O)– ani CH<sub>3</sub>–CH(OH)–.'};
  }
  if(c==='dichroman'){
   if(a||v==='ethanol'||v==='propan2ol'||v==='glukoza'||v==='fruktoza'||v==='sacharoza') return {p:true,liq:'#16a34a',o:'Oranžový roztok zezelenal (Cr<sup>3+</sup>).',
@@ -178,7 +178,7 @@ function newUnknown(){ unknown=V[Math.floor(Math.random()*V.length)].id; sv=unkn
 function tabulka(){
  let h='<h2>Výsledky zkoušek (+ pozitivní, − negativní)</h2><table><tr><th>látka</th>'+C.map(c=>'<th>'+c.n+'</th>').join('')+'</tr>';
  V.forEach(v=>{h+='<tr><td><b>'+v.n+'</b><br><span class="small">'+v.typ+'</span></td>'+C.map(c=>{const r=R(v.id,c.id);return '<td>'+(r.p?'<span class="plus">＋</span>':'<span class="minus">−</span>')+'</td>';}).join('')+'</tr>';});
- h+='</table><p class="small">Tollens a Fehling: redukující látky (aldehydy, redukující cukry). Schiff: aldehydy. 2,4-dinitrofenylhydrazin: aldehydy i ketony. Jodoform: CH<sub>3</sub>–CO– a CH<sub>3</sub>–CH(OH)–. Dichroman: oxidovatelné látky (aldehydy, primární a sekundární alkoholy).</p>';
+ h+='</table><p class="small">Tollens a Fehling: redukující látky (aldehydy, redukující cukry). Schiff: aldehydy. 2,4-dinitrofenylhydrazin: aldehydy i ketony. Jodoform: CH<sub>3</sub>–C(=O)– a CH<sub>3</sub>–CH(OH)–. Dichroman: oxidovatelné látky (aldehydy, primární a sekundární alkoholy).</p>';
  $('tab').innerHTML=h;
 }
 $('go').onclick=run;
