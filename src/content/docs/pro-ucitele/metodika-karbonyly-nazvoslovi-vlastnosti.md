@@ -8,7 +8,7 @@ sidebar:
 Kapitola [Aldehydy a ketony – struktura, názvosloví a vlastnosti](/chemie/organicka-chemie/karbonylove-slouceniny/01-aldehydy-ketony-struktura-nazvoslovi/) navazuje na alkoholy (vodíkové vazby, oxidace) a ethery (akceptor vodíkové vazby). Podkladem byla osnova *Karbonylové sloučeniny* a výuková prezentace s ručně psanými poznámkami; obsah je doplněný a opravený (viz Odborné poznámky).
 
 :::tip[Prezentace na hodinu]
-**[▶ Spustit prezentaci](/prezentace/karbonyly-nazvoslovi-vlastnosti/)** (22 snímků) – evokace (vonné látky a hormon se skupinou C=O), polarita karbonylu, oxidační řada, názvosloví s řešeným příkladem a hlasováním, úloha A, predikce teploty varu s grafem, záhada rozpustnosti acetonu, příprava oxidací alkoholů, výstupní lístek.
+**[▶ Spustit prezentaci](/prezentace/karbonyly-nazvoslovi-vlastnosti/)** (24 snímků) – fotografie (vanilka, skořice, citronová tráva, destilace), evokace (vonné látky a hormon se skupinou C=O), polarita karbonylu, oxidační řada, názvosloví s řešeným příkladem a hlasováním, úloha A, predikce teploty varu s grafem, záhada rozpustnosti acetonu, příprava oxidací alkoholů, výstupní lístek.
 
 Ovládání: **F** celá obrazovka · **→ / mezerník** další krok (funguje i prezentér) · **N** poznámky pro učitele · **T** časovač aktivity · **O** přehled snímků · **B** černá obrazovka · **H** nápověda.
 :::
@@ -17,13 +17,13 @@ Ovládání: **F** celá obrazovka · **→ / mezerník** další krok (funguje 
 
 | Fáze | Čas | Činnost |
 |---|---|---|
-| Evokace | 3 min | co mají společného vanilin, skořice, aceton, progesteron (snímek 3) |
-| Struktura | 6 min | polarita C=O, aldehyd/keton/chinon, oxidační řada (4–6) |
-| Názvosloví | 10 min | pravidla, řešený příklad, hlasování 1-fenylpropan-2-on (7–11) |
-| Úloha A | 6 min | dvojice, kontrola (12–13) |
-| Fyzikální vlastnosti | 10 min | predikce → graf, myslím–dvojice–sdílím o rozpustnosti (14–17) |
-| Příprava | 6 min | oxidace alkoholů, Kučerov a ozonolýza jen náhled (18–19) |
-| Výstupní lístek | 4 min | (20–22) |
+| Evokace | 4 min | co mají společného vanilin, skořice, aceton, progesteron; fotografie vonných rostlin (snímky 3–4) |
+| Struktura | 6 min | polarita C=O, aldehyd/keton/chinon, oxidační řada (5–7) |
+| Názvosloví | 10 min | pravidla, řešený příklad, hlasování 1-fenylpropan-2-on (8–12) |
+| Úloha A | 6 min | dvojice, kontrola (13–14) |
+| Fyzikální vlastnosti | 10 min | predikce → graf, myslím–dvojice–sdílím o rozpustnosti (15–18) |
+| Příprava | 6 min | oxidace alkoholů, proč aldehyd oddestilovat (fotka aparatury), Kučerov a ozonolýza jen náhled (19–21) |
+| Výstupní lístek | 3 min | (22–24) |
 
 Úlohy B a C z kapitoly zadejte jako domácí úkol.
 
@@ -61,3 +61,7 @@ Ovládání: **F** celá obrazovka · **→ / mezerník** další krok (funguje 
 - Vědecké obrázky (SVG): polarita karbonylové skupiny, oxidační řada s oxidačními čísly, graf teplot varu (data CRC), vodíkové vazby aceton × aceton a aceton × voda.
 - Vzorce a reakční schémata RDKit v české školní konvenci (aldehydová skupina rozepsaná, činidla nad šipkou, odštěpené molekuly pod šipkou).
 - <a href="/materialy/karbonylove-slouceniny/karbonylove-slouceniny-studijni-prirucka.docx" download>⬇ Studijní příručka Karbonylové sloučeniny (Word)</a> – pro žáky, pokrývá všechny tři kapitoly včetně tautomerie, s otázkami a řešením.
+
+## Zdroje fotografií
+
+Fotografie a video v kapitole i v prezentaci pocházejí z Wikimedia Commons; autor a licence jsou uvedeni u každého obrázku (odkaz vede na původní soubor). Ilustrace Schiffovy zkoušky je výukové schéma, ne fotografie.

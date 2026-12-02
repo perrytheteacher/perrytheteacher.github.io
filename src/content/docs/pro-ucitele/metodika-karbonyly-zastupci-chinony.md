@@ -8,7 +8,7 @@ sidebar:
 Kapitola [Významní zástupci a chinony](/chemie/organicka-chemie/karbonylove-slouceniny/03-vyznamni-zastupci-chinony/) uzavírá karbonylové sloučeniny. Má silné biologické přesahy (metabolismus alkoholu, ketolátky, glykace, dýchací řetězec, fotosyntéza) – hodí se i do biologického semináře.
 
 :::tip[Prezentace na hodinu]
-**[▶ Spustit prezentaci](/prezentace/karbonyly-zastupci-chinony/)** (18 snímků) – čtyři záhady jako evokace (methanol, zčervenání, acetonový dech, hnědnutí jablka), zástupci v tabulkách, vonné látky, řešení záhad s hlasováním, chinony jako přenašeče elektronů, úloha A, kritické myšlení o vanilinu, výstupní lístek.
+**[▶ Spustit prezentaci](/prezentace/karbonyly-zastupci-chinony/)** (22 snímků) – čtyři záhady jako evokace (methanol, zčervenání, acetonový dech, hnědnutí jablka), zástupci v tabulkách, vonné látky, řešení záhad s hlasováním, chinony jako přenašeče elektronů, úloha A, kritické myšlení o vanilinu, výstupní lístek.
 
 Ovládání: **F** celá obrazovka · **→ / mezerník** další krok · **N** poznámky pro učitele · **T** časovač · **O** přehled · **B** černá obrazovka · **H** nápověda.
 :::
@@ -18,12 +18,12 @@ Ovládání: **F** celá obrazovka · **→ / mezerník** další krok · **N** 
 | Fáze | Čas | Činnost |
 |---|---|---|
 | Evokace | 4 min | čtyři záhady, každá dvojice hypotéza (snímek 3) |
-| Zástupci | 10 min | formaldehyd, acetaldehyd, aceton, akrolein, vonné látky (4–6) |
-| Záhady 1–3 | 12 min | methanol, Antabus a hlasování, ketolátky (7–10) |
-| Chinony | 8 min | redoxní pár, buňka, záhada 4 (11–13) |
-| Úloha A | 4 min | (14–15) |
-| Kritické myšlení | 4 min | myslím–dvojice–sdílím (16) |
-| Výstupní lístek | 3 min | (17–18) |
+| Zástupci | 10 min | formaldehyd, acetaldehyd, aceton, akrolein, vonné látky + fotky (4–8) |
+| Záhady 1–3 | 12 min | methanol, Antabus a hlasování, ketolátky (9–12) |
+| Chinony | 9 min | redoxní pár, buňka (TEM snímky), záhada 4, video hnědnutí jablka (13–17) |
+| Úloha A | 4 min | (18–19) |
+| Kritické myšlení | 3 min | myslím–dvojice–sdílím (20) |
+| Výstupní lístek | 3 min | (21–22) |
 
 ## Typické chyby a miskoncepce
 
@@ -55,3 +55,7 @@ Ovládání: **F** celá obrazovka · **→ / mezerník** další krok · **N** 
 
 - Vzorce RDKit (zástupci, chinony, metabolické dráhy methanolu a ethanolu, redoxní pár hydrochinon/benzochinon).
 - <a href="/materialy/karbonylove-slouceniny/karbonylove-slouceniny-studijni-prirucka.docx" download>⬇ Studijní příručka Karbonylové sloučeniny (Word)</a> – pro žáky, pokrývá všechny tři kapitoly včetně tautomerie, s otázkami a řešením.
+
+## Zdroje fotografií
+
+Fotografie a video v kapitole i v prezentaci pocházejí z Wikimedia Commons; autor a licence jsou uvedeni u každého obrázku (odkaz vede na původní soubor). Ilustrace Schiffovy zkoušky je výukové schéma, ne fotografie.

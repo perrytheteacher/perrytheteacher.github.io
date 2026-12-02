@@ -8,7 +8,7 @@ sidebar:
 Kapitola [Aldehydy a ketony – chemické vlastnosti](/chemie/organicka-chemie/karbonylove-slouceniny/02-aldehydy-ketony-chemicke-vlastnosti/) navazuje na kapitolu 1 (polarita C=O) a na reakce alkoholů. Těžištěm jsou dvě reaktivní místa – uhlík δ+ a α-vodíky – a z nich odvozené reakce. Keto-enol tautomerie je zpracovaná samostatně, s přesahy do biochemie (endioly, báze DNA).
 
 :::tip[Prezentace na hodinu]
-**[▶ Spustit prezentaci](/prezentace/karbonyly-chemicke-vlastnosti/)** (23 snímků, 1–2 hodiny) – predikce propanal × aceton, dvě reaktivní místa, tautomerie s predikcí podílu enolu a grafem, tautomerie v buňce, oxidace a redukce, pokus a schéma důkazů, aplikace Laboratoř (neznámý vzorek), aldolizace, poloacetaly a glukóza, polymerace, úloha C, výstupní lístek.
+**[▶ Spustit prezentaci](/prezentace/karbonyly-chemicke-vlastnosti/)** (26 snímků, 1–2 hodiny) – predikce propanal × aceton, dvě reaktivní místa, tautomerie s predikcí podílu enolu a grafem, tautomerie v buňce, oxidace a redukce, pokus a schéma důkazů, aplikace Laboratoř (neznámý vzorek), aldolizace, poloacetaly a glukóza, polymerace, úloha C, výstupní lístek.
 
 Ovládání: **F** celá obrazovka · **→ / mezerník** další krok · **N** poznámky pro učitele · **T** časovač · **O** přehled · **B** černá obrazovka · **H** nápověda.
 :::
@@ -21,15 +21,15 @@ Ovládání: **F** celá obrazovka · **→ / mezerník** další krok · **N** 
 | Evokace a predikce | 4 min | propanal × aceton s Tollensovým činidlem (snímek 3) |
 | Reaktivita | 5 min | dvě reaktivní místa (4) |
 | Tautomerie | 14 min | obecně, predikce „kolik enolu“, graf, buňka (5–8) |
-| Oxidace a redukce | 7 min | (9) |
-| Důkazy – pokus | 12 min | demonstrace nebo skupiny, vysvětlení (10–11) |
+| Oxidace a redukce | 7 min | včetně fotky krystalů kyseliny benzoové (9–10) |
+| Důkazy – pokus | 12 min | demonstrace nebo skupiny, fotky skutečných výsledků, vysvětlení (11–13) |
 | Shrnutí | 3 min | |
 | **2. hodina** | | |
-| Aplikace | 8 min | neznámý vzorek ve dvojicích (12) |
-| Aldolizace, poloacetaly | 14 min | (13–15) |
-| Polymerace | 5 min | (16) |
-| Úloha C | 10 min | (17–20) |
-| Výstupní lístek a semafor | 8 min | (21–23) |
+| Aplikace | 8 min | neznámý vzorek ve dvojicích (14) |
+| Aldolizace, poloacetaly | 14 min | (15–17) |
+| Polymerace | 5 min | POM, bakelit, dřevotříska na fotkách (18–19) |
+| Úloha C | 10 min | (20–23) |
+| Výstupní lístek a semafor | 8 min | (24–26) |
 
 ## Pokusy
 
@@ -75,3 +75,7 @@ Ovládání: **F** celá obrazovka · **→ / mezerník** další krok · **N** 
 ## Materiály ke kapitole
 
 - <a href="/materialy/karbonylove-slouceniny/karbonylove-slouceniny-studijni-prirucka.docx" download>⬇ Studijní příručka Karbonylové sloučeniny (Word)</a> – pro žáky, pokrývá všechny tři kapitoly včetně tautomerie, s otázkami a řešením.
+
+## Zdroje fotografií
+
+Fotografie a video v kapitole i v prezentaci pocházejí z Wikimedia Commons; autor a licence jsou uvedeni u každého obrázku (odkaz vede na původní soubor). Ilustrace Schiffovy zkoušky je výukové schéma, ne fotografie.
