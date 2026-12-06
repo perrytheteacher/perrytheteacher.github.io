@@ -1,0 +1,25 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 340' role='img' aria-label='Harveyho pokus: vyprázdněný úsek žíly zůstane prázdný, protože chlopeň nepustí krev zpět' font-family='system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif'>
+<rect width='760' height='340' fill='#fff'/>
+<defs><marker id='ag' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#333'/></marker></defs>
+<text x='24' y='30' font-size='20.0' font-weight='600' text-anchor='start' fill='#000' >Chlopně pouštějí krev v žíle jen směrem k srdci</text>
+<text x='24' y='50' font-size='14.4' font-weight='400' text-anchor='start' fill='#444' >schéma žíly na předloktí, ne v měřítku</text>
+<rect x='40' y='140' width='122' height='36' fill='#2457a6' fill-opacity='0.75'/>
+<rect x='450' y='140' width='270' height='36' fill='#2457a6' fill-opacity='0.75'/>
+<rect x='162' y='148' width='288' height='20' fill='#f2f2f2'/>
+<path d='M40 140H720M40 176H720' stroke='#333' stroke-width='1.5'/>
+<path d='M162 140Q300 148 450 140M162 176Q300 168 450 176' fill='none' stroke='#333' stroke-width='1.5' stroke-dasharray='4 3'/>
+<path d='M428 140L450 155.0M428 176L450 161.0' stroke='#000' stroke-width='2.5' fill='none'/>
+<path d='M618 140L640 155.0M618 176L640 161.0' stroke='#000' stroke-width='2.5' fill='none'/>
+<rect x='136' y='96' width='34' height='48' rx='14' fill='#f3d7c4' stroke='#8a5a3c' stroke-width='1.25'/>
+<text x='40' y='84' font-size='15.6' font-weight='600' text-anchor='start' fill='#000' >prst 1 stále tiskne</text>
+<text x='306' y='206' font-size='15.6' font-weight='600' text-anchor='middle' fill='#000' >úsek zůstane prázdný</text>
+<text x='306' y='226' font-size='14.4' font-weight='400' text-anchor='middle' fill='#000' >(prst 2 ho vytlačil směrem k lokti)</text>
+<text x='470' y='108' font-size='15.6' font-weight='600' text-anchor='middle' fill='#000' >chlopeň se zavře</text>
+<text x='470' y='128' font-size='14.4' font-weight='400' text-anchor='middle' fill='#000' >a nepustí krev zpět</text>
+<text x='40' y='200' font-size='15.6' font-weight='600' text-anchor='start' fill='#000' >zápěstí</text>
+<text x='720' y='200' font-size='15.6' font-weight='600' text-anchor='end' fill='#000' >loket</text>
+<path d='M560 250H710' stroke='#333' stroke-width='1.5' marker-end='url(#ag)'/>
+<text x='560' y='270' font-size='15.6' font-weight='600' text-anchor='start' fill='#000' >tok krve k srdci</text>
+<text x='24' y='304' font-size='14.4' font-weight='400' text-anchor='start' fill='#000' >Po uvolnění prstu 1 se úsek okamžitě naplní zespodu (od zápěstí).</text>
+<text x='24' y='324' font-size='14.4' font-weight='400' text-anchor='start' fill='#000' >Shora se nenaplní: chlopeň krev zpět nepustí.</text>
+</svg>
