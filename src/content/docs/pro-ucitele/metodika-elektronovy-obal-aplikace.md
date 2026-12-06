@@ -5,7 +5,7 @@ sidebar:
   order: 8
 ---
 
-Aplikace: [Elektronový obal – aplikace](/chemie/obecna-chemie/atom/elektronovy-obal/aplikace/) · [otevřít na celou obrazovku](/aplikace/elektronovy-obal/)
+Aplikace: [Elektronový obal – aplikace](/chemie/obecna-chemie/atom/elektronovy-obal/aplikace/) · [otevřít na celou obrazovku](/aplikace/elektronovy-obal/) · výklad: [3. Elektronový obal](/chemie/obecna-chemie/atom/03-elektronovy-obal/)
 
 ## Cíl
 

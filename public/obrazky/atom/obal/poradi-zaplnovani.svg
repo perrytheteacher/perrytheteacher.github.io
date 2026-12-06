@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" role="img" aria-label="Pravidlo n + l: úhlopříčkové schéma pořadí zaplňování podslupek 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, 4d, 5p, 6s, 4f, 5d, 6p, 7s, 5f, 6d, 7p a kvalitativní energetický žebřík podslupek" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker><radialGradient id="jadro" cx="35%" cy="35%"><stop offset="0" stop-color="#f3a09c"/><stop offset="1" stop-color="#c0392b"/></radialGradient></defs>
+<rect width="980" height="520" fill="#fff"/>
+<text x="490.0" y="28.0" font-size="20" text-anchor="middle" fill="#1f2328" font-weight="bold" >Pořadí zaplňování podslupek (pravidlo n + l)</text>
+<text x="80.0" y="58.0" font-size="13" text-anchor="middle" fill="#1a6d97" font-weight="bold" >s (l = 0)</text>
+<text x="150.0" y="58.0" font-size="13" text-anchor="middle" fill="#d9692b" font-weight="bold" >p (l = 1)</text>
+<text x="220.0" y="58.0" font-size="13" text-anchor="middle" fill="#3d8b37" font-weight="bold" >d (l = 2)</text>
+<text x="290.0" y="58.0" font-size="13" text-anchor="middle" fill="#7c3aed" font-weight="bold" >f (l = 3)</text>
+<text x="34.0" y="85.0" font-size="13" text-anchor="middle" fill="#5b6370" font-weight="normal" >n = 1</text>
+<text x="34.0" y="137.0" font-size="13" text-anchor="middle" fill="#5b6370" font-weight="normal" >n = 2</text>
+<text x="34.0" y="189.0" font-size="13" text-anchor="middle" fill="#5b6370" font-weight="normal" >n = 3</text>
+<text x="34.0" y="241.0" font-size="13" text-anchor="middle" fill="#5b6370" font-weight="normal" >n = 4</text>
+<text x="34.0" y="293.0" font-size="13" text-anchor="middle" fill="#5b6370" font-weight="normal" >n = 5</text>
+<text x="34.0" y="345.0" font-size="13" text-anchor="middle" fill="#5b6370" font-weight="normal" >n = 6</text>
+<text x="34.0" y="397.0" font-size="13" text-anchor="middle" fill="#5b6370" font-weight="normal" >n = 7</text>
+<line x1="110.5" y1="57.3" x2="47.9" y2="103.9" stroke="#7b8794" stroke-width="1.6" marker-end="url(#ar)" />
+<text x="114.5" y="53.3" font-size="11" text-anchor="start" fill="#7b8794" font-weight="normal" >1</text>
+<line x1="110.5" y1="109.3" x2="47.9" y2="155.9" stroke="#7b8794" stroke-width="1.6" marker-end="url(#ar)" />
+<text x="114.5" y="105.3" font-size="11" text-anchor="start" fill="#7b8794" font-weight="normal" >2</text>
+<line x1="180.5" y1="109.3" x2="47.9" y2="207.9" stroke="#7b8794" stroke-width="1.6" marker-end="url(#ar)" />
+<text x="184.5" y="105.3" font-size="11" text-anchor="start" fill="#7b8794" font-weight="normal" >3</text>
+<line x1="180.5" y1="161.3" x2="47.9" y2="259.9" stroke="#7b8794" stroke-width="1.6" marker-end="url(#ar)" />
+<text x="184.5" y="157.3" font-size="11" text-anchor="start" fill="#7b8794" font-weight="normal" >4</text>
+<line x1="250.5" y1="161.3" x2="47.9" y2="311.9" stroke="#7b8794" stroke-width="1.6" marker-end="url(#ar)" />
+<text x="254.5" y="157.3" font-size="11" text-anchor="start" fill="#7b8794" font-weight="normal" >5</text>
+<line x1="250.5" y1="213.3" x2="47.9" y2="363.9" stroke="#7b8794" stroke-width="1.6" marker-end="url(#ar)" />
+<text x="254.5" y="209.3" font-size="11" text-anchor="start" fill="#7b8794" font-weight="normal" >6</text>
+<line x1="320.5" y1="213.3" x2="47.9" y2="415.9" stroke="#7b8794" stroke-width="1.6" marker-end="url(#ar)" />
+<text x="324.5" y="209.3" font-size="11" text-anchor="start" fill="#7b8794" font-weight="normal" >7</text>
+<line x1="320.5" y1="265.3" x2="117.9" y2="415.9" stroke="#7b8794" stroke-width="1.6" marker-end="url(#ar)" />
+<text x="324.5" y="261.3" font-size="11" text-anchor="start" fill="#7b8794" font-weight="normal" >8</text>
+<rect x="56.0" y="64.0" width="48.0" height="30.0" rx="6" fill="#d6ecf7" stroke="#1a6d97" stroke-width="1.5" />
+<text x="80.0" y="85.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >1s</text>
+<rect x="56.0" y="116.0" width="48.0" height="30.0" rx="6" fill="#d6ecf7" stroke="#1a6d97" stroke-width="1.5" />
+<text x="80.0" y="137.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >2s</text>
+<rect x="126.0" y="116.0" width="48.0" height="30.0" rx="6" fill="#fde2cf" stroke="#d9692b" stroke-width="1.5" />
+<text x="150.0" y="137.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >2p</text>
+<rect x="56.0" y="168.0" width="48.0" height="30.0" rx="6" fill="#d6ecf7" stroke="#1a6d97" stroke-width="1.5" />
+<text x="80.0" y="189.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >3s</text>
+<rect x="126.0" y="168.0" width="48.0" height="30.0" rx="6" fill="#fde2cf" stroke="#d9692b" stroke-width="1.5" />
+<text x="150.0" y="189.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >3p</text>
+<rect x="196.0" y="168.0" width="48.0" height="30.0" rx="6" fill="#e3f3df" stroke="#3d8b37" stroke-width="1.5" />
+<text x="220.0" y="189.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >3d</text>
+<rect x="56.0" y="220.0" width="48.0" height="30.0" rx="6" fill="#d6ecf7" stroke="#1a6d97" stroke-width="1.5" />
+<text x="80.0" y="241.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >4s</text>
+<rect x="126.0" y="220.0" width="48.0" height="30.0" rx="6" fill="#fde2cf" stroke="#d9692b" stroke-width="1.5" />
+<text x="150.0" y="241.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >4p</text>
+<rect x="196.0" y="220.0" width="48.0" height="30.0" rx="6" fill="#e3f3df" stroke="#3d8b37" stroke-width="1.5" />
+<text x="220.0" y="241.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >4d</text>
+<rect x="266.0" y="220.0" width="48.0" height="30.0" rx="6" fill="#ece3fb" stroke="#7c3aed" stroke-width="1.5" />
+<text x="290.0" y="241.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >4f</text>
+<rect x="56.0" y="272.0" width="48.0" height="30.0" rx="6" fill="#d6ecf7" stroke="#1a6d97" stroke-width="1.5" />
+<text x="80.0" y="293.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >5s</text>
+<rect x="126.0" y="272.0" width="48.0" height="30.0" rx="6" fill="#fde2cf" stroke="#d9692b" stroke-width="1.5" />
+<text x="150.0" y="293.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >5p</text>
+<rect x="196.0" y="272.0" width="48.0" height="30.0" rx="6" fill="#e3f3df" stroke="#3d8b37" stroke-width="1.5" />
+<text x="220.0" y="293.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >5d</text>
+<rect x="266.0" y="272.0" width="48.0" height="30.0" rx="6" fill="#ece3fb" stroke="#7c3aed" stroke-width="1.5" />
+<text x="290.0" y="293.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >5f</text>
+<rect x="56.0" y="324.0" width="48.0" height="30.0" rx="6" fill="#d6ecf7" stroke="#1a6d97" stroke-width="1.5" />
+<text x="80.0" y="345.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >6s</text>
+<rect x="126.0" y="324.0" width="48.0" height="30.0" rx="6" fill="#fde2cf" stroke="#d9692b" stroke-width="1.5" />
+<text x="150.0" y="345.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >6p</text>
+<rect x="196.0" y="324.0" width="48.0" height="30.0" rx="6" fill="#e3f3df" stroke="#3d8b37" stroke-width="1.5" />
+<text x="220.0" y="345.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >6d</text>
+<rect x="56.0" y="376.0" width="48.0" height="30.0" rx="6" fill="#d6ecf7" stroke="#1a6d97" stroke-width="1.5" />
+<text x="80.0" y="397.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >7s</text>
+<rect x="126.0" y="376.0" width="48.0" height="30.0" rx="6" fill="#fde2cf" stroke="#d9692b" stroke-width="1.5" />
+<text x="150.0" y="397.0" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="bold" >7p</text>
+<text x="200.0" y="452.0" font-size="12" text-anchor="middle" fill="#5b6370" font-weight="normal" >Postupuj po šipkách shora dolů: 1s, 2s, 2p, 3s, 3p, 4s, 3d …</text>
+<text x="200.0" y="470.0" font-size="12" text-anchor="middle" fill="#5b6370" font-weight="normal" >Nižší n + l dřív; při shodě n + l dřív nižší n.</text>
+<line x1="470.0" y1="490.0" x2="470.0" y2="60.0" stroke="#5b6370" stroke-width="1.5" marker-end="url(#ar)" />
+<text x="462.0" y="58.0" font-size="15" text-anchor="end" fill="#5b6370" font-weight="normal" font-style="italic" >E</text>
+<text x="720.0" y="512.0" font-size="11" text-anchor="middle" fill="#5b6370" font-weight="normal" >Kvalitativní pořadí pro neutrální atomy ve stavu zaplňování, ne měřítko.</text>
+<text x="512.0" y="483.0" font-size="14" text-anchor="end" fill="#1a6d97" font-weight="bold" >1s</text>
+<rect x="520.0" y="470.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#1a6d97" stroke-width="1.6" />
+<text x="548.0" y="483.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 1</text>
+<text x="512.0" y="449.0" font-size="14" text-anchor="end" fill="#1a6d97" font-weight="bold" >2s</text>
+<rect x="520.0" y="436.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#1a6d97" stroke-width="1.6" />
+<text x="548.0" y="449.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 2</text>
+<text x="512.0" y="415.0" font-size="14" text-anchor="end" fill="#d9692b" font-weight="bold" >2p</text>
+<rect x="520.0" y="402.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<rect x="538.0" y="402.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<rect x="556.0" y="402.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<text x="584.0" y="415.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 3</text>
+<text x="512.0" y="393.0" font-size="14" text-anchor="end" fill="#1a6d97" font-weight="bold" >3s</text>
+<rect x="520.0" y="380.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#1a6d97" stroke-width="1.6" />
+<text x="548.0" y="393.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 3</text>
+<text x="512.0" y="359.0" font-size="14" text-anchor="end" fill="#d9692b" font-weight="bold" >3p</text>
+<rect x="520.0" y="346.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<rect x="538.0" y="346.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<rect x="556.0" y="346.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<text x="584.0" y="359.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 4</text>
+<text x="512.0" y="337.0" font-size="14" text-anchor="end" fill="#1a6d97" font-weight="bold" >4s</text>
+<rect x="520.0" y="324.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#1a6d97" stroke-width="1.6" />
+<text x="548.0" y="337.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 4</text>
+<text x="512.0" y="303.0" font-size="14" text-anchor="end" fill="#3d8b37" font-weight="bold" >3d</text>
+<rect x="520.0" y="290.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<rect x="538.0" y="290.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<rect x="556.0" y="290.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<rect x="574.0" y="290.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<rect x="592.0" y="290.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<text x="620.0" y="303.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 5</text>
+<text x="512.0" y="281.0" font-size="14" text-anchor="end" fill="#d9692b" font-weight="bold" >4p</text>
+<rect x="520.0" y="268.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<rect x="538.0" y="268.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<rect x="556.0" y="268.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<text x="584.0" y="281.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 5</text>
+<text x="512.0" y="259.0" font-size="14" text-anchor="end" fill="#1a6d97" font-weight="bold" >5s</text>
+<rect x="520.0" y="246.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#1a6d97" stroke-width="1.6" />
+<text x="548.0" y="259.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 5</text>
+<text x="512.0" y="225.0" font-size="14" text-anchor="end" fill="#3d8b37" font-weight="bold" >4d</text>
+<rect x="520.0" y="212.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<rect x="538.0" y="212.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<rect x="556.0" y="212.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<rect x="574.0" y="212.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<rect x="592.0" y="212.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<text x="620.0" y="225.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 6</text>
+<text x="512.0" y="203.0" font-size="14" text-anchor="end" fill="#d9692b" font-weight="bold" >5p</text>
+<rect x="520.0" y="190.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<rect x="538.0" y="190.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<rect x="556.0" y="190.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<text x="584.0" y="203.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 6</text>
+<text x="512.0" y="181.0" font-size="14" text-anchor="end" fill="#1a6d97" font-weight="bold" >6s</text>
+<rect x="520.0" y="168.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#1a6d97" stroke-width="1.6" />
+<text x="548.0" y="181.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 6</text>
+<text x="512.0" y="147.0" font-size="14" text-anchor="end" fill="#7c3aed" font-weight="bold" >4f</text>
+<rect x="520.0" y="134.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+<rect x="538.0" y="134.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+<rect x="556.0" y="134.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+<rect x="574.0" y="134.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+<rect x="592.0" y="134.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+<rect x="610.0" y="134.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+<rect x="628.0" y="134.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+<text x="656.0" y="147.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 7</text>
+<text x="512.0" y="125.0" font-size="14" text-anchor="end" fill="#3d8b37" font-weight="bold" >5d</text>
+<rect x="520.0" y="112.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<rect x="538.0" y="112.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<rect x="556.0" y="112.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<rect x="574.0" y="112.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<rect x="592.0" y="112.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#3d8b37" stroke-width="1.6" />
+<text x="620.0" y="125.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 7</text>
+<text x="512.0" y="103.0" font-size="14" text-anchor="end" fill="#d9692b" font-weight="bold" >6p</text>
+<rect x="520.0" y="90.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<rect x="538.0" y="90.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<rect x="556.0" y="90.0" width="18.0" height="18.0" rx="0" fill="#fff" stroke="#d9692b" stroke-width="1.6" />
+<text x="584.0" y="103.0" font-size="11" text-anchor="start" fill="#5b6370" font-weight="normal" >n + l = 7</text>
+</svg>

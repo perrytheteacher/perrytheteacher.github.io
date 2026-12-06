@@ -1,0 +1,658 @@
+---
+title: "3. Elektronový obal"
+description: Elektron, Bohrův a kvantově mechanický model, orbital, kvantová čísla, tvary orbitalů s, p, d, f, výstavbový princip, Pauliho princip, Hundovo pravidlo, elektronová konfigurace a periodická tabulka, výjimky, excitace, ionizační energie, elektronová afinita a konfigurace iontů.
+sidebar:
+  label: "3. Elektronový obal"
+  order: 3
+prezentace: atom-elektronovy-obal
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Aplikace from '../../../../../components/Aplikace.astro';
+import Otazka from '../../../../../components/Otazka.astro';
+
+Jádro rozhoduje o tom, o jaký prvek jde. Jak se ale prvek chová v reakcích, o tom rozhoduje hlavně elektronový obal. Proč je sodík tak reaktivní a neon téměř vůbec? Proč chlor ochotně přijme elektron a sodík ho naopak ochotně odevzdá? A proč vodíková výbojka nesvítí bílým, ale jen několika barevnými čarami? Odpovědi najdeme v tom, jak jsou elektrony v obalu uspořádané. Kapitola navazuje na [Úvod: od atomu k částicím](/chemie/obecna-chemie/atom/01-uvod/) a [Atomové jádro](/chemie/obecna-chemie/atom/02-jadro/).
+
+:::note[Co se v této kapitole naučíte]
+- vysvětlit rozdíl mezi Bohrovou drahou a orbitalem a popsat orbital čtyřmi kvantovými čísly,
+- rozpoznat tvary orbitalů s, p, d a určit počet orbitalů a elektronů v podslupce i ve slupce,
+- zapsat úplnou i zkrácenou elektronovou konfiguraci atomu a nakreslit rámečkový diagram podle výstavbového principu, Pauliho principu a Hundova pravidla,
+- propojit elektronovou konfiguraci s polohou prvku v periodické tabulce a poznat výjimky (Cr, Cu),
+- vysvětlit excitaci a emisi, ionizační energii a elektronovou afinitu a zapsat konfiguraci iontů.
+:::
+
+:::tip[Jak s kapitolou pracovat]
+Základní text je určený všem. Oddíly **SEMINÁŘ – rozšíření** jsou pro chemický seminář a přípravu k maturitě. Řešení úloh je schované – nejdřív zkus odpovědět sám. Rozmisťování elektronů si vyzkoušíš v [aplikaci](#aplikace-stavba-elektronového-obalu) uprostřed kapitoly.
+:::
+
+## 1 Elektron a elektronový obal
+
+**Atom** je elektroneutrální částice složená z kladně nabitého **jádra** a záporně nabitého **elektronového obalu**. Počet elektronů v obalu neutrálního atomu je roven počtu protonů v jádře, tedy protonovému číslu Z. Atom sodíku (Z = 11) má 11 protonů a 11 elektronů.
+
+| Vlastnost elektronu | Hodnota |
+|---|---|
+| značka | e<sup>−</sup>, v jaderných rovnicích <span class='nuklid'><sup>0</sup><sub>−1</sub></span>e |
+| náboj | −1,602 · 10<sup>−19</sup> C (elementární náboj se záporným znaménkem) |
+| klidová hmotnost | 9,109 · 10<sup>−31</sup> kg |
+| poměr hmotností proton : elektron | asi 1836 : 1 |
+
+Elektron je tedy téměř dvoutisíckrát lehčí než proton, přesto určuje velikost atomu, tvoří chemické vazby a rozhoduje o barvě, vodivosti i reaktivitě látek. **Stavba elektronového obalu podmiňuje chemické vlastnosti prvku.**
+
+## 2 Od drah k orbitalům: modely elektronového obalu
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/modely-obalu.svg" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/modely-obalu.svg" alt="Tři modely elektronového obalu vedle sebe: Bohrovy kruhové dráhy s přeskokem elektronu a fotonem, Sommerfeldovy eliptické dráhy a oblak bodů vlnově mechanického modelu" style="max-width:860px" /></a>
+	<figcaption>Vývoj představ o obalu. Bohrův a Sommerfeldův model ještě pracují s drahami, vlnově mechanický model už jen s pravděpodobností výskytu elektronu.</figcaption>
+</figure>
+
+### Bohrův model (1913)
+
+Dánský fyzik **Niels Bohr** vysvětlil, proč atom vodíku vyzařuje jen světlo určitých vlnových délek. Vyslovil tři postuláty:
+
+<Steps>
+
+1. Elektron se v atomu může nacházet jen ve **stacionárních stavech** s určitou energií. V modelu jim odpovídají kruhové dráhy (**orbity**) označené číslem n = 1, 2, 3…
+
+2. Ve stacionárním stavu elektron **nevyzařuje** energii, i když se podle modelu pohybuje po kružnici.
+
+3. Při **přechodu** mezi stavy atom pohltí nebo vyzáří energii po jednom kvantu – **fotonu**. Energie fotonu se rovná rozdílu energií obou stavů: E<sub>foton</sub> = hν = E<sub>2</sub> − E<sub>1</sub>.
+
+</Steps>
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/vodik-spektrum.svg" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/vodik-spektrum.svg" alt="Energetické hladiny vodíku od −13,6 eV pro n = 1 po 0 eV pro n = ∞, přechody na hladinu n = 2 jako barevné šipky a čárové spektrum s čarami 410, 434, 486 a 656 nm" style="max-width:860px" /></a>
+	<figcaption>Čtyři barevné čáry ve viditelném spektru vodíku odpovídají přechodům elektronu z hladin n = 3 až 6 na hladinu n = 2. Čím větší rozdíl energií, tím kratší vlnová délka: přechod 3 → 2 dává červenou čáru 656 nm, přechod 6 → 2 fialovou 410 nm.</figcaption>
+</figure>
+
+Bohrův model přesně předpovídá spektrum vodíku a iontů s jediným elektronem (He<sup>+</sup>, Li<sup>2+</sup>). U atomů s více elektrony selhává a nevysvětluje, proč by elektron na kružnici neměl vyzařovat.
+
+### Sommerfeldův model (1916)
+
+**Arnold Sommerfeld** model rozšířil: kromě kruhových připustil i **eliptické dráhy** různě orientované v prostoru. Zpřesnil tím popis jemné struktury spektrálních čar. Myšlenka „různých tvarů a orientací“ se v kvantovém modelu vrací jako různé tvary a orientace orbitalů.
+
+### Vlnově mechanický (kvantový) model (1925–1927)
+
+Moderní model stojí na dvou objevech:
+
+- **Vlnově-částicový dualismus** (Louis de Broglie, 1924): elektron se v některých pokusech chová jako částice, v jiných jako vlnění – například při dopadu na krystal vytváří difrakční obrazce jako vlnění.
+- **Princip neurčitosti** (Werner Heisenberg, 1927): polohu a hybnost elektronu nelze současně určit libovolně přesně. Elektronu proto nelze přiřadit dráhu – můžeme jen spočítat, **s jakou pravděpodobností** se vyskytuje v určitém místě.
+
+Stav elektronu popisuje **vlnová funkce ψ** (psí), kterou získáme řešením **Schrödingerovy rovnice** (Erwin Schrödinger, 1926). Druhá mocnina vlnové funkce |ψ|<sup>2</sup> udává **hustotu pravděpodobnosti** výskytu elektronu.
+
+:::caution[Orbita × orbital]
+**Orbita** je dráha v Bohrově modelu (dnes už jen historický pojem). **Orbital** je oblast, ve které se elektron vyskytuje s vysokou pravděpodobností. Elektron v orbitalu po žádné čáře „neobíhá“.
+:::
+
+## 3 Orbital a elektronový oblak
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/panely/02_hustota_a_hranice_orbitalu.webp" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/panely/02_hustota_a_hranice_orbitalu.webp" alt="Orbital 1s vodíku: vlevo oblak bodů s vyznačenou kružnicí o poloměru 2,5 Bohrova poloměru, vpravo hladká koule jako hranice oblasti" style="max-width:860px" /></a>
+	<figcaption>Dvě zobrazení téhož orbitalu 1s. Vlevo každý bod představuje jedno možné „změření“ polohy elektronu – hustota bodů je největší u jádra. Vpravo je jen zvolená hranice: uvnitř koule o poloměru 2,5 a<sub>0</sub> je asi 88 % pravděpodobnosti.</figcaption>
+</figure>
+
+**Atomový orbital** je oblast prostoru kolem jádra, ve které se elektron vyskytuje s vysokou pravděpodobností. Hranici obvykle kreslíme tak, aby uzavírala **90–95 %** pravděpodobnosti výskytu. Orbital nemá ostrý povrch – pravděpodobnost s rostoucí vzdáleností od jádra klesá, ale nikdy není přesně nulová.
+
+Elektron si můžeme představit jako **neostře ohraničený oblak záporného náboje**, který má v různých místech různou hustotu. Nejde ale o „rozdrobený“ elektron – při měření vždy najdeme celý elektron v jednom místě.
+
+Orbitaly se liší **velikostí, tvarem a prostorovou orientací**. Tyto vlastnosti popisují **kvantová čísla**.
+
+## 4 Kvantová čísla
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/panely/08_kvantova_cisla.webp" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/panely/08_kvantova_cisla.webp" alt="Tabulka čtyř kvantových čísel n, l, m s indexem l a m s indexem s s významem a hodnotami pro elektron v podslupce 2p" style="max-width:860px" /></a>
+	<figcaption>Čtyři kvantová čísla na příkladu elektronu v podslupce 2p. První tři popisují orbital, čtvrté (spinové) doplňuje informaci o samotném elektronu.</figcaption>
+</figure>
+
+### Hlavní kvantové číslo n – slupka
+
+- nabývá hodnot **n = 1, 2, 3, …** (u známých prvků v základním stavu nejvýše 7),
+- určuje především **energii** elektronu a **velikost** orbitalu – s rostoucím n roste vzdálenost oblasti výskytu od jádra i energie,
+- elektrony se stejným n tvoří **slupku** (vrstvu); slupky se značí také písmeny **K, L, M, N, O, P, Q** (n = 1 až 7),
+- číslo nejvyšší obsazené slupky odpovídá **číslu periody**, ve které prvek leží.
+
+Elektrony nejvyšší obsazené slupky (u d- a f-prvků i elektrony neúplně obsazených vnitřních podslupek) jsou **valenční elektrony**. Mají nejvyšší energii, jsou nejslaběji poutané a právě ony se účastní chemických reakcí. U prvků hlavních skupin je jich nejvýše 8 – tzv. **elektronový oktet** (ns<sup>2</sup> np<sup>6</sup>).
+
+### Vedlejší kvantové číslo l – podslupka a tvar
+
+- nabývá hodnot **l = 0, 1, …, n − 1** (pro n = 2 tedy l = 0 a 1),
+- určuje **tvar orbitalu** a typ **podslupky** (podslupka = elektrony se stejným n i l),
+- v atomech s více elektrony spolu s n určuje **energii** orbitalu.
+
+| l | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| typ orbitalu | **s** | **p** | **d** | **f** | g |
+| původ značky | *sharp* (ostrá) | *principal* (hlavní) | *diffuse* (rozmazaná) | *fundamental* (základní) | dál abecedně |
+
+Písmena s, p, d, f pocházejí z označení sérií čar v atomových spektrech z 19. století. Orbitaly g a vyšší by teoreticky existovaly od n = 5, žádný známý atom je ale v základním stavu neobsazuje.
+
+### Magnetické kvantové číslo m<sub>l</sub> – orientace
+
+- nabývá hodnot **m<sub>l</sub> = −l, …, 0, …, +l**, tedy celkem **2l + 1** hodnot,
+- určuje **počet orbitalů** v podslupce a jejich **prostorovou orientaci**,
+- orbitaly jedné podslupky mají v izolovaném atomu stejnou energii – jsou **degenerované** (podslupka p je třikrát, d pětkrát, f sedmkrát degenerovaná).
+
+| podslupka | l | m<sub>l</sub> | počet orbitalů | max. počet elektronů |
+|---|---|---|---|---|
+| s | 0 | 0 | 1 | 2 |
+| p | 1 | −1, 0, +1 | 3 | 6 |
+| d | 2 | −2, −1, 0, +1, +2 | 5 | 10 |
+| f | 3 | −3, −2, −1, 0, +1, +2, +3 | 7 | 14 |
+
+### Spinové kvantové číslo m<sub>s</sub> – spin elektronu
+
+- nabývá jen dvou hodnot: **m<sub>s</sub> = +½** nebo **−½**; v rámečkových diagramech je značíme šipkami **↑** a **↓**,
+- **spin** je vnitřní vlastnost elektronu – jeho vlastní moment hybnosti, se kterým souvisí magnetický moment. Elektron se ve skutečnosti neotáčí jako kulička; „rotace“ je jen pomocná představa,
+- dva elektrony v jednom orbitalu s opačným spinem tvoří **elektronový pár**.
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/spin-stern-gerlach.svg" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/spin-stern-gerlach.svg" alt="Schéma Stern–Gerlachova pokusu: z pece vychází svazek atomů stříbra, v nehomogenním poli mezi póly magnetu se rozdělí na dvě větve, které na stínítku vytvoří dvě stopy" style="max-width:860px" /></a>
+	<figcaption>Přímý důkaz dvou hodnot spinu: svazek atomů stříbra se v magnetickém poli rozdělí na dvě stopy. Kdyby se magnetický moment mohl natočit libovolně, vznikl by spojitý pruh.</figcaption>
+</figure>
+
+### Slupky, podslupky a orbitaly – přehled
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/panely/03_slupky_podslupky_orbitaly.webp" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/panely/03_slupky_podslupky_orbitaly.webp" alt="Přehled slupek n = 1 až 4 s jejich podslupkami s, p, d, f, každý orbital jako čtvereček; kapacity 2, 8, 18 a 32 elektronů" style="max-width:860px" /></a>
+	<figcaption>Každý čtvereček je jeden orbital. Slupka n obsahuje n podslupek, n² orbitalů a nejvýše 2n² elektronů.</figcaption>
+</figure>
+
+| n | slupka | podslupky (l) | orbitaly | počet orbitalů = n<sup>2</sup> | max. elektronů = 2n<sup>2</sup> |
+|---|---|---|---|---|---|
+| 1 | K | 1s | 1 | 1 | 2 |
+| 2 | L | 2s, 2p | 1 + 3 | 4 | 8 |
+| 3 | M | 3s, 3p, 3d | 1 + 3 + 5 | 9 | 18 |
+| 4 | N | 4s, 4p, 4d, 4f | 1 + 3 + 5 + 7 | 16 | 32 |
+
+Od n = 5 by slupky obsahovaly i podslupky g, které ale u známých prvků v základním stavu zůstávají prázdné.
+
+## 5 Tvary orbitalů
+
+### Orbitaly s
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/panely/04_orbitaly_s_a_uzly.webp" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/panely/04_orbitaly_s_a_uzly.webp" alt="Řezy orbitaly 1s, 2s a 3s se střídajícími se oblastmi kladné a záporné vlnové funkce a 0, 1 a 2 radiálními uzly" style="max-width:860px" /></a>
+	<figcaption>Orbitaly s jsou kulově souměrné. S rostoucím n se zvětšují a uvnitř přibývají kulové uzlové plochy (bílé kružnice), kde je pravděpodobnost výskytu nulová. Barva udává znaménko vlnové funkce, ne náboj.</figcaption>
+</figure>
+
+### Orbitaly p, d a f
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/panely/05_atlas_2p.webp" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/panely/05_atlas_2p.webp" alt="Tři orbitaly 2p, každý se dvěma laloky podél osy x, y nebo z" style="max-width:860px" /></a>
+	<figcaption>Tři orbitaly p mají tvar „prostorové osmičky“ (dva laloky) podél os x, y a z. Mezi laloky je uzlová rovina procházející jádrem.</figcaption>
+</figure>
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/panely/06_atlas_3d.webp" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/panely/06_atlas_3d.webp" alt="Pět orbitalů 3d: čtyři se čtyřmi laloky a orbital 3d z na druhou se dvěma laloky a prstencem" style="max-width:860px" /></a>
+	<figcaption>Pět orbitalů d: čtyři mají čtyři laloky (dvojitá osmička), pátý (d<sub>z²</sub>) dva laloky a prstenec kolem osy z.</figcaption>
+</figure>
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/panely/07_atlas_4f.webp" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/panely/07_atlas_4f.webp" alt="Sedm orbitalů 4f se složitými tvary s šesti až osmi laloky" style="max-width:860px" /></a>
+	<figcaption>Sedm orbitalů f má ještě složitější tvary. Tvary si pamatovat nemusíš – důležité je, že podslupka f má 7 orbitalů.</figcaption>
+</figure>
+
+| orbital | l | tvar | počet orbitalů v podslupce |
+|---|---|---|---|
+| s | 0 | koule | 1 |
+| p | 1 | dvojlalok (prostorová osmička) podél osy x, y, z | 3 |
+| d | 2 | čtyřlalok, jeden dvojlalok s prstencem | 5 |
+| f | 3 | složité tvary | 7 |
+
+<div class="seminar">
+
+**SEMINÁŘ – rozšíření**
+
+Orbital má celkem **n − 1 uzlových ploch**, z toho **l úhlových** (roviny nebo kužely procházející jádrem) a **n − l − 1 radiálních** (kulové plochy). Například 3p má jednu uzlovou rovinu a jednu kulovou uzlovou plochu. Barvy laloků (tyrkysová, oranžová) ukazují znaménko vlnové funkce ψ; pro tvorbu chemických vazeb je důležité, zda se překrývají oblasti se stejným znaménkem. Obrázky jsou spočítané z vlnových funkcí atomu vodíku – u ostatních atomů mají orbitaly podobné tvary, ale jinou velikost a energii.
+
+</div>
+
+## 6 Jak zapisujeme orbitaly a elektrony
+
+Orbitaly a elektrony znázorňujeme třemi způsoby:
+
+1. **prostorovými tvary** (obrázky výše),
+2. **rámečky** – jeden rámeček = jeden orbital, šipka = elektron (↑ m<sub>s</sub> = +½, ↓ m<sub>s</sub> = −½),
+3. **zápisem pomocí n a typu podslupky** – například **2p<sup>3</sup>** znamená tři elektrony v podslupce p druhé slupky.
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/ramecky.svg" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/ramecky.svg" alt="Rozbor zápisu 2p na třetí: číslo slupky 2, typ podslupky p, horní index počet elektronů; vpravo rámečkové diagramy 1s², 2p³, 3d⁷ a 5f⁴" style="max-width:860px" /></a>
+	<figcaption>Horní index udává počet elektronů v celé podslupce, ne v jednom orbitalu. Rámečky ukazují, jak se tyto elektrony rozmístí.</figcaption>
+</figure>
+
+## 7 Pravidla pro zaplňování orbitalů
+
+**Elektronová konfigurace** je rozmístění elektronů do orbitalů. Konfigurace **základního stavu** (stavu s nejnižší energií) se řídí třemi pravidly.
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/panely/10_pravidla_obsazovani.webp" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/panely/10_pravidla_obsazovani.webp" alt="Tři pravidla: výstavbový princip s pořadím 1s, 2s, 2p, Pauliho princip s dvojicí opačných šipek a Hundovo pravidlo s postupným obsazováním 2p jedna až čtyři" style="max-width:860px" /></a>
+	<figcaption>Tři pravidla v jednom obrázku. U Hundova pravidla si všimni, že čtvrtý elektron v podslupce 2p vytvoří první pár teprve tehdy, když má každý orbital jeden elektron.</figcaption>
+</figure>
+
+<Steps>
+
+1. **Výstavbový princip** (princip minimální energie): elektrony obsazují orbitaly v pořadí **od nejnižší energie**. Pořadí určuje **pravidlo n + l**: dřív se zaplňuje podslupka s menším součtem n + l; při stejném součtu ta s menším n.
+
+2. **Pauliho vylučovací princip** (Wolfgang Pauli, 1925; Nobelova cena 1945): v atomu nemohou existovat dva elektrony se stejnou kombinací všech čtyř kvantových čísel. Proto jsou v jednom orbitalu **nejvýše dva elektrony** a ty mají **opačný spin**.
+
+3. **Hundovo pravidlo** (Friedrich Hund): v degenerovaných orbitalech (p, d, f) vznikají elektronové páry teprve **po obsazení každého orbitalu jedním elektronem**. Nespárované elektrony mají **stejný spin**.
+
+</Steps>
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/poradi-zaplnovani.svg" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/poradi-zaplnovani.svg" alt="Vlevo úhlopříčkové schéma podslupek uspořádaných do řádků podle n a sloupců s, p, d, f se šipkami pořadí zaplňování; vpravo žebřík energie podslupek 1s až 6p" style="max-width:860px" /></a>
+	<figcaption>Úhlopříčkové schéma je pomůcka k zapamatování pořadí. Každá šipka spojuje podslupky se stejným n + l. Vpravo je stejné pořadí jako žebřík energie.</figcaption>
+</figure>
+
+**Pořadí zaplňování podslupek:** 1s, 2s, 2p, 3s, 3p, **4s, 3d**, 4p, 5s, 4d, 5p, 6s, 4f, 5d, 6p, 7s, 5f, 6d, 7p.
+
+**Řešený příklad – seřaď podslupky 3s, 3p, 2p podle pořadí zaplňování.**
+Součty n + l: 3s = 3 + 0 = 3, 3p = 3 + 1 = 4, 2p = 2 + 1 = 3. Nejnižší součet 3 mají 2p a 3s; při shodě rozhoduje nižší n, proto 2p před 3s. Pořadí: **2p, 3s, 3p**.
+
+**Řešený příklad – proč 4s před 3d?** 4s: 4 + 0 = 4, 3d: 3 + 2 = 5. Podslupka 4s má nižší součet, proto se zaplňuje dřív. Draslík (Z = 19) má konfiguraci [Ar] 4s<sup>1</sup>, ne [Ar] 3d<sup>1</sup>.
+
+## 8 Elektronová konfigurace atomu
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/panely/09_cteni_konfigurace.webp" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/panely/09_cteni_konfigurace.webp" alt="Konfigurace kyslíku 1s² 2s² 2p⁴ s vysvětlením zápisu a rámečkovým diagramem se dvěma páry a dvěma nespárovanými elektrony v 2p" style="max-width:860px" /></a>
+	<figcaption>Kyslík (Z = 8): osm elektronů v pořadí 1s, 2s, 2p. V podslupce 2p jsou čtyři elektrony – jeden pár a dva nespárované.</figcaption>
+</figure>
+
+**Řešený příklad – konfigurace fosforu (Z = 15).**
+
+<Steps>
+
+1. Fosfor má 15 elektronů.
+2. Plníme podle pořadí a kapacit: 1s<sup>2</sup> (2) → 2s<sup>2</sup> (4) → 2p<sup>6</sup> (10) → 3s<sup>2</sup> (12) → 3p<sup>3</sup> (15).
+3. Úplný zápis: <sub>15</sub>P: **1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>3</sup>**. Kontrola: 2 + 2 + 6 + 2 + 3 = 15 ✓
+4. Valenční vrstva podle Hundova pravidla: <span class='orbitaly'><span class='ps'><span><i>↑↓</i></span><b>3s</b></span><span class='ps'><span><i>↑</i><i>↑</i><i>↑</i></span><b>3p</b></span></span> – tři nespárované elektrony.
+
+</Steps>
+
+### Zkrácený zápis pomocí vzácného plynu
+
+Vnitřní elektrony, které odpovídají konfiguraci **předchozího vzácného plynu**, nahradíme jeho značkou v hranaté závorce. Za ní píšeme jen elektrony navíc:
+
+- <sub>20</sub>Ca: 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup> = **[Ar] 4s<sup>2</sup>**
+- <sub>15</sub>P: **[Ne] 3s<sup>2</sup> 3p<sup>3</sup>**
+- <sub>26</sub>Fe: **[Ar] 3d<sup>6</sup> 4s<sup>2</sup>** (zapsat lze i v pořadí zaplňování: [Ar] 4s<sup>2</sup> 3d<sup>6</sup>)
+
+### Konfigurace a periodická tabulka
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/psp-podslupky.svg" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/psp-podslupky.svg" alt="Periodická tabulka rozdělená na bloky s, p, d a f, v každém řádku bloku je napsaná zaplňovaná podslupka, například 4s, 3d, 4p ve 4. periodě" style="max-width:860px" /></a>
+	<figcaption>Tabulku můžeš číst jako „mapu“ pořadí zaplňování. Projdi 4. periodu zleva doprava: 4s → 3d → 4p. Prvky ve stejné skupině mají stejnou konfiguraci valenční vrstvy, a proto podobné vlastnosti.</figcaption>
+</figure>
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/panely/12_bloky_periodicke_tabulky.webp" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/panely/12_bloky_periodicke_tabulky.webp" alt="Periodická tabulka se značkami prvků obarvenými podle bloků s, p, d a f" style="max-width:860px" /></a>
+	<figcaption>Totéž se značkami prvků. Blok udává typ podslupky, do které přichází poslední elektron.</figcaption>
+</figure>
+
+| blok | skupiny | valenční konfigurace | příklady |
+|---|---|---|---|
+| s | 1, 2 (a He) | ns<sup>1–2</sup> | Na [Ne] 3s<sup>1</sup>, Mg [Ne] 3s<sup>2</sup> |
+| p | 13–18 | ns<sup>2</sup> np<sup>1–6</sup> | Cl [Ne] 3s<sup>2</sup> 3p<sup>5</sup>, Ar [Ne] 3s<sup>2</sup> 3p<sup>6</sup> |
+| d | 3–12 | (n−1)d<sup>1–10</sup> ns<sup>2</sup> (výjimky) | Fe [Ar] 3d<sup>6</sup> 4s<sup>2</sup> |
+| f | lanthanoidy, aktinoidy | (n−2)f<sup>1–14</sup> … | Nd [Xe] 4f<sup>4</sup> 6s<sup>2</sup> |
+
+**Jak číst konfiguraci:** číslo nejvyšší slupky = **perioda**; typ poslední zaplňované podslupky = **blok**; u prvků hlavních skupin počet valenčních elektronů určuje **skupinu** (s-blok: 1 nebo 2; p-blok: 10 + počet valenčních elektronů, tedy např. Cl se 7 valenčními elektrony je ve skupině 17).
+
+## Aplikace: Stavba elektronového obalu
+
+Rozmísti elektrony sám. Aplikace hlídá výstavbový princip, Pauliho princip i Hundovo pravidlo a u každého zakázaného tahu napíše proč. Návod k ovládání najdeš na stránce [Aplikace: elektronový obal](/chemie/obecna-chemie/atom/elektronovy-obal/aplikace/).
+
+<Aplikace src="/aplikace/elektronovy-obal/" title="Stavba elektronového obalu" vyska={1720} stahnout="elektronovy-obal.html" />
+
+## 9 Nepravidelnosti v elektronové konfiguraci
+
+U některých prvků skutečná konfigurace základního stavu neodpovídá pořadí podle pravidla n + l. Nejznámější jsou chrom a měď:
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/vyjimky-cr-cu.svg" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/vyjimky-cr-cu.svg" alt="Chrom: očekávaná konfigurace 4s² 3d⁴ přeškrtnutá, skutečná 4s¹ 3d⁵; měď: očekávaná 4s² 3d⁹ přeškrtnutá, skutečná 4s¹ 3d¹⁰" style="max-width:860px" /></a>
+	<figcaption>Jeden elektron ze 4s „přejde“ do 3d. Vznikne napůl zaplněná (Cr) nebo zcela zaplněná (Cu) podslupka d.</figcaption>
+</figure>
+
+- <sub>24</sub>Cr: **[Ar] 3d<sup>5</sup> 4s<sup>1</sup>** (ne 3d<sup>4</sup> 4s<sup>2</sup>)
+- <sub>29</sub>Cu: **[Ar] 3d<sup>10</sup> 4s<sup>1</sup>** (ne 3d<sup>9</sup> 4s<sup>2</sup>)
+
+Energie podslupek 4s a 3d jsou u přechodných kovů velmi blízko. Napůl a zcela zaplněné podslupky d jsou výhodné díky symetrickému rozložení a menšímu odpuzování elektronů, a tak je konfigurace s jedním elektronem ve 4s celkově energeticky nižší. Podobně se chovají Mo a Ag (o periodu níž) a Au. Další výjimky (Nb, Ru, Rh, Pd, Pt, řada lanthanoidů a aktinoidů) už takto jednoduše vysvětlit nejdou.
+
+<div class="seminar">
+
+**SEMINÁŘ – rozšíření**
+
+Proč se 4s zaplňuje dřív než 3d, když ionty přechodných kovů ztrácejí elektrony právě ze 4s? Orbital 4s více **proniká** k jádru (má hustotu pravděpodobnosti i blízko jádra), a je proto u draslíku a vápníku slabě odstíněný a energeticky níž než 3d. Od skandia výš je ale 3d obsazený a jeho energie klesá pod 4s. Pořadí podle n + l tedy popisuje, v jakém pořadí elektrony **přibývají** při přechodu od prvku k prvku – ne pořadí energií v daném atomu. Proto se konfigurace d-prvků často zapisuje v pořadí slupek ([Ar] 3d<sup>6</sup> 4s<sup>2</sup>) a ionty Fe<sup>2+</sup> mají [Ar] 3d<sup>6</sup>, ne [Ar] 3d<sup>4</sup> 4s<sup>2</sup>.
+
+</div>
+
+## 10 Excitované stavy atomu
+
+Atom v **základním stavu** má nejnižší možnou energii. Pohltí-li atom energii (teplo, elektrický výboj, světlo), může se elektron dostat do orbitalu s vyšší energií – atom je v **excitovaném (vybuzeném) stavu**. Excitovaný stav je nestálý: elektron se vrací zpět a atom přitom vyzáří energii jako **foton** (luminiscence). Excitovaných stavů má každý atom velký počet.
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/panely/13_excitace_a_emise.webp" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/panely/13_excitace_a_emise.webp" alt="Dva energetické diagramy vodíku: vlevo absorpce fotonu a přechod elektronu z n = 1 na n = 2, vpravo emise fotonu při návratu z n = 2 na n = 1" style="max-width:860px" /></a>
+	<figcaption>Absorpce a emise jsou opačné děje. Pohlcený i vyzářený foton má energii rovnou rozdílu energií obou hladin.</figcaption>
+</figure>
+
+Protože rozdíly energií jsou pro každý prvek jiné, vyzařuje každý prvek **své vlastní čárové spektrum** – „otisk prstu“ prvku. Na tom stojí **plamenové zkoušky** (sodík barví plamen žlutě – čára 589 nm, lithium karmínově – 671 nm, draslík fialově) i spektrální analýza hvězd.
+
+### Excitované stavy síry (valenční stavy)
+
+V českých učebnicích se excitace používá také k vysvětlení, proč prvek tvoří sloučeniny s různým počtem vazeb (vazností). Síra má v základním stavu dva nespárované elektrony. Přechodem elektronu do prázdných orbitalů 3d vzniknou formálně čtyři nebo šest nespárovaných elektronů:
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/sira-excitace.svg" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/sira-excitace.svg" alt="Rámečkové diagramy síry: základní stav 3s² 3p⁴ se dvěma nespárovanými elektrony, první excitovaný stav 3s² 3p³ 3d¹ se čtyřmi a druhý 3s¹ 3p³ 3d² se šesti" style="max-width:860px" /></a>
+	<figcaption>Základní stav S a excitované stavy S* a S** se 2, 4 a 6 nespárovanými elektrony. Jde o formální školní model; skutečnou vazbu v SO<sub>2</sub> a SF<sub>6</sub> moderní chemie popisuje jinak.</figcaption>
+</figure>
+
+## 11 Vznik iontů: ionizační energie a elektronová afinita
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/panely/14_kation_a_anion.webp" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/panely/14_kation_a_anion.webp" alt="Sodík [Ne] 3s¹ odevzdá elektron a vznikne Na⁺ s konfigurací [Ne]; chlor [Ne] 3s² 3p⁵ přijme elektron a vznikne Cl⁻ s konfigurací [Ne] 3s² 3p⁶" style="max-width:860px" /></a>
+	<figcaption>Při vzniku iontu se mění jen počet elektronů, počet protonů zůstává. Na<sup>+</sup> má konfiguraci neonu, Cl<sup>−</sup> konfiguraci argonu.</figcaption>
+</figure>
+
+### Kation a ionizační energie
+
+Dodáme-li atomu dostatek energie, elektron se úplně odtrhne a vznikne **kation** (kladný ion): Na → Na<sup>+</sup> + e<sup>−</sup>.
+
+**Ionizační energie I** je energie potřebná k odtržení elektronu od atomu (nebo iontu) v plynném stavu. **První ionizační energie I<sub>1</sub>** odtrhuje první elektron, **druhá I<sub>2</sub>** druhý elektron z kationtu atd.; vždy platí I<sub>1</sub> &lt; I<sub>2</sub> &lt; I<sub>3</sub>. Jednotka je kJ·mol<sup>−1</sup> (pro 1 mol atomů) nebo eV (pro jeden atom).
+
+<figure class="obrazek">
+	<a href="/obrazky/atom/obal/ionizacni-energie.svg" target="_blank" rel="noopener" title="Otevřít obrázek ve větší velikosti"><img src="/obrazky/atom/obal/ionizacni-energie.svg" alt="Graf první ionizační energie pro prvky H až Kr: pilovitý průběh s maximy u He, Ne, Ar a Kr a minimy u Li, Na a K" style="max-width:860px" /></a>
+	<figcaption>Skutečná data: v každé periodě I<sub>1</sub> zhruba roste od alkalického kovu ke vzácnému plynu, pak prudce klesne – nová slupka je dál od jádra. Zakroužkované poklesy u B a O jsou „zuby“, které vysvětluje konfigurace.</figcaption>
+</figure>
+
+- **Ve skupině** I<sub>1</sub> shora dolů **klesá** – valenční elektrony jsou v slupce dál od jádra a vnitřní elektrony je stíní.
+- **V periodě** I<sub>1</sub> zleva doprava **obecně roste** – přibývá protonů v jádře, ale valenční elektrony zůstávají ve stejné slupce. Nejvyšší hodnotu v periodě mají **vzácné plyny**.
+- Trend má výjimky: **B &lt; Be** (elektron 2p je výš než 2s) a **O &lt; N** (v 2p<sup>4</sup> vzniká první elektronový pár, elektrony v něm se odpuzují).
+- Nízká ionizační energie znamená snadný vznik kationtu – prvky s-bloku (alkalické kovy, kovy alkalických zemin) jsou proto velmi reaktivní kovy.
+
+### Anion a elektronová afinita
+
+Přijme-li atom elektron, vznikne **anion** (záporný ion): Cl + e<sup>−</sup> → Cl<sup>−</sup>. U většiny nekovů se při tom energie **uvolňuje**.
+
+**Elektronová afinita A** je energie, která se uvolní, když atom v plynném stavu přijme elektron. Čím je vyšší, tím snadněji prvek tvoří anion.
+
+| prvek | F | Cl | Br | I | O | S | H | Na |
+|---|---|---|---|---|---|---|---|---|
+| A / kJ·mol<sup>−1</sup> | 328 | **349** | 325 | 295 | 141 | 200 | 73 | 53 |
+
+- Nejvyšší elektronové afinity mají **halogeny**; největší má **chlor**, ne fluor (malý atom fluoru má elektrony natěsnané, nový elektron je víc odpuzován).
+- Vzácné plyny a také Be, Mg nebo N stabilní anion netvoří – přidání elektronu by energii nevydalo (afinita je záporná nebo blízká nule).
+
+### Elektronové konfigurace iontů
+
+<Steps>
+
+1. Napiš konfiguraci neutrálního atomu.
+2. **Kation:** ubírej elektrony z **nejvyšší slupky** (z největšího n). U d-prvků se nejdřív odebírají elektrony **ns**, teprve potom (n−1)d.
+3. **Anion:** přidávej elektrony podle výstavbového principu.
+4. Zkontroluj počet elektronů: Z − náboj iontu.
+
+</Steps>
+
+| ion | počet e<sup>−</sup> | konfigurace | stejná konfigurace jako |
+|---|---|---|---|
+| H<sup>−</sup> | 2 | 1s<sup>2</sup> | He |
+| Li<sup>+</sup> | 2 | 1s<sup>2</sup> | He |
+| Na<sup>+</sup> | 10 | 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> = [Ne] | Ne |
+| O<sup>2−</sup> | 10 | [He] 2s<sup>2</sup> 2p<sup>6</sup> = [Ne] | Ne |
+| Cl<sup>−</sup> | 18 | [Ne] 3s<sup>2</sup> 3p<sup>6</sup> = [Ar] | Ar |
+| Fe<sup>2+</sup> | 24 | [Ar] 3d<sup>6</sup> | – |
+| Fe<sup>3+</sup> | 23 | [Ar] 3d<sup>5</sup> | – |
+
+Ionty prvků hlavních skupin mají často konfiguraci nejbližšího vzácného plynu – říkáme, že jsou s ním **izoelektronové**.
+
+## Shrnutí
+
+- Elektronový obal tvoří elektrony (náboj −e, hmotnost asi 1/1836 hmotnosti protonu); v neutrálním atomu je jich Z. Obal určuje chemické vlastnosti prvku.
+- Bohrův model zavedl dovolené energetické stavy a vysvětlil čárové spektrum vodíku. Kvantový model místo drah popisuje **orbitaly** – oblasti s vysokou pravděpodobností výskytu elektronu.
+- Orbital popisují kvantová čísla **n** (slupka, energie, velikost), **l** (podslupka a tvar: s, p, d, f), **m<sub>l</sub>** (orientace, počet orbitalů 2l + 1); elektron navíc **m<sub>s</sub>** = ±½ (spin).
+- Slupka n má n<sup>2</sup> orbitalů a nejvýše 2n<sup>2</sup> elektronů; podslupka s pojme 2, p 6, d 10, f 14 elektronů.
+- Konfiguraci základního stavu určuje **výstavbový princip** (pravidlo n + l), **Pauliho princip** (max. 2 elektrony s opačným spinem v orbitalu) a **Hundovo pravidlo** (páry až po obsazení všech degenerovaných orbitalů).
+- Zkrácený zápis používá předchozí vzácný plyn; bloky s, p, d, f periodické tabulky odpovídají zaplňovaným podslupkám. Výjimky: Cr [Ar] 3d<sup>5</sup> 4s<sup>1</sup>, Cu [Ar] 3d<sup>10</sup> 4s<sup>1</sup>.
+- Excitace = přechod elektronu do vyšší energie; při návratu atom vyzáří foton → čárové spektrum.
+- Ionizační energie: energie na odtržení elektronu (vznik kationtu), ve skupině klesá, v periodě obecně roste. Elektronová afinita: energie uvolněná při přijetí elektronu (vznik aniontu), nejvyšší u halogenů.
+
+## Procvičování
+
+<Otazka
+  zadani="Kolik orbitalů obsahuje podslupka 3d a kolik elektronů do ní maximálně vstoupí?"
+  moznosti={["3 orbitaly, 6 elektronů", "5 orbitalů, 10 elektronů", "5 orbitalů, 5 elektronů", "9 orbitalů, 18 elektronů"]}
+  spravne={1}
+  vysvetleni="Pro d je l = 2, m<sub>l</sub> = −2 … +2, tedy 5 orbitalů. V každém orbitalu mohou být dva elektrony → 10. Možnost 9 orbitalů / 18 elektronů platí pro celou slupku n = 3."
+/>
+
+<Otazka
+  zadani="Kolik elektronů může nejvýše obsahovat slupka M (n = 3)?"
+  moznosti={["8", "9", "18", "32"]}
+  spravne={2}
+  vysvetleni="Maximum je 2n<sup>2</sup> = 2 · 9 = 18 (3s<sup>2</sup> 3p<sup>6</sup> 3d<sup>10</sup>). Číslo 8 je oktet valenční vrstvy, 9 je počet orbitalů (n<sup>2</sup>)."
+/>
+
+<Otazka
+  zadani="Která kombinace kvantových čísel (n, l, m<sub>l</sub>, m<sub>s</sub>) <b>není</b> možná?"
+  moznosti={["3, 2, −2, +½", "2, 1, 0, −½", "2, 2, 1, +½", "4, 0, 0, −½"]}
+  spravne={2}
+  vysvetleni="Vedlejší kvantové číslo nabývá hodnot 0 až n − 1. Pro n = 2 tedy l může být jen 0 nebo 1 – orbital 2d neexistuje."
+/>
+
+<Otazka
+  zadani="Která podslupka se zaplňuje dřív?"
+  moznosti={["3d, protože má menší n", "4s, protože má menší součet n + l", "obě současně", "4p"]}
+  spravne={1}
+  vysvetleni="4s: 4 + 0 = 4, 3d: 3 + 2 = 5. Rozhoduje součet n + l, ne samotné n."
+/>
+
+<Otazka
+  zadani="Který rámečkový diagram valenční vrstvy dusíku (2s<sup>2</sup> 2p<sup>3</sup>) odpovídá základnímu stavu?"
+  moznosti={["<span class='orbitaly'><span class='ps'><span><i>↑↓</i></span><b>2s</b></span><span class='ps'><span><i>↑↓</i><i>↑</i><i></i></span><b>2p</b></span></span>", "<span class='orbitaly'><span class='ps'><span><i>↑↓</i></span><b>2s</b></span><span class='ps'><span><i>↑</i><i>↑</i><i>↑</i></span><b>2p</b></span></span>", "<span class='orbitaly'><span class='ps'><span><i>↑↓</i></span><b>2s</b></span><span class='ps'><span><i>↑</i><i>↓</i><i>↑</i></span><b>2p</b></span></span>", "<span class='orbitaly'><span class='ps'><span><i>↑</i></span><b>2s</b></span><span class='ps'><span><i>↑↓</i><i>↑</i><i>↑</i></span><b>2p</b></span></span>"]}
+  spravne={1}
+  vysvetleni="Podle Hundova pravidla dostane každý ze tří orbitalů 2p po jednom elektronu se stejným spinem. První možnost vytváří pár předčasně, třetí má nespárované elektrony s různým spinem, čtvrtá nemá zaplněnou podslupku 2s."
+/>
+
+<Otazka
+  zadani="Jaká je zkrácená elektronová konfigurace vápníku (Z = 20)?"
+  moznosti={["[Ne] 3s<sup>2</sup>", "[Ar] 3d<sup>2</sup>", "[Ar] 4s<sup>2</sup>", "[Kr] 4s<sup>2</sup>"]}
+  spravne={2}
+  vysvetleni="Předchozí vzácný plyn je argon (18 elektronů); zbývající 2 elektrony jdou do 4s, která má nižší n + l než 3d."
+/>
+
+<Otazka
+  zadani="Konfigurace [Ne] 3s<sup>2</sup> 3p<sup>5</sup> patří prvku:"
+  moznosti={["fluor", "chlor", "argon", "síra"]}
+  spravne={1}
+  vysvetleni="10 + 2 + 5 = 17 elektronů → Z = 17, chlor. Perioda 3 (nejvyšší n), skupina 17 (sedm valenčních elektronů v p-bloku)."
+/>
+
+<Otazka
+  zadani="Jakou konfiguraci má kation Fe<sup>2+</sup> (Fe: [Ar] 3d<sup>6</sup> 4s<sup>2</sup>)?"
+  moznosti={["[Ar] 3d<sup>4</sup> 4s<sup>2</sup>", "[Ar] 3d<sup>6</sup>", "[Ar] 3d<sup>8</sup>", "[Ar] 3d<sup>6</sup> 4s<sup>2</sup>"]}
+  spravne={1}
+  vysvetleni="Kationty d-prvků ztrácejí nejdřív elektrony z nejvyšší slupky, tedy 4s. Fe<sup>2+</sup> má 24 elektronů: [Ar] 3d<sup>6</sup>."
+/>
+
+<Otazka
+  zadani="Který prvek má nejvyšší první ionizační energii?"
+  moznosti={["lithium", "fluor", "helium", "cesium"]}
+  spravne={2}
+  vysvetleni="Helium má zcela zaplněnou slupku 1s<sup>2</sup> blízko jádra; jeho I<sub>1</sub> je 2372 kJ·mol<sup>−1</sup>, nejvíc ze všech prvků. Cesium má jednu z nejnižších."
+/>
+
+<Otazka
+  zadani="Který typ orbitalu je na obrázku?<br><img src='/obrazky/atom/obal/orbitaly/3dxy.webp' alt='orbital se čtyřmi laloky v rovině' width='150'>"
+  moznosti={["s", "p", "d", "f"]}
+  spravne={2}
+  vysvetleni="Čtyři laloky ve tvaru „dvojité osmičky“ má orbital d (zde 3d<sub>xy</sub>). Orbital p má dva laloky, s je koule."
+/>
+
+<Otazka
+  zadani="Kolik nespárovaných elektronů má atom kyslíku v základním stavu?"
+  moznosti={["0", "1", "2", "4"]}
+  spravne={2}
+  vysvetleni="O: 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>4</sup>. V 2p jsou čtyři elektrony ve třech orbitalech: ↑↓ ↑ ↑ – dva nespárované."
+/>
+
+<Otazka
+  zadani="Spin elektronu je:"
+  moznosti={["skutečné otáčení elektronu kolem vlastní osy", "vnitřní vlastnost elektronu s dvěma možnými hodnotami průmětu +½ a −½", "směr oběhu elektronu kolem jádra", "náboj elektronu"]}
+  spravne={1}
+  vysvetleni="Spin je vlastní moment hybnosti elektronu. Představa rotující kuličky je jen pomůcka – elektron nemá rozměr, který by se mohl otáčet. Dvě hodnoty spinu dokazuje Stern–Gerlachův pokus."
+/>
+
+### Úloha A – elektronové konfigurace
+
+Zapiš úplnou i zkrácenou konfiguraci a urči počet nespárovaných elektronů: a) <sub>8</sub>O, b) <sub>11</sub>Na, c) <sub>16</sub>S, d) <sub>18</sub>Ar, e) <sub>19</sub>K, f) <sub>25</sub>Mn, g) <sub>35</sub>Br.
+
+<details>
+<summary>Řešení A</summary>
+
+| prvek | úplná konfigurace | zkrácená | nespárované e<sup>−</sup> |
+|---|---|---|---|
+| O | 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>4</sup> | [He] 2s<sup>2</sup> 2p<sup>4</sup> | 2 |
+| Na | 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup> | [Ne] 3s<sup>1</sup> | 1 |
+| S | 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>4</sup> | [Ne] 3s<sup>2</sup> 3p<sup>4</sup> | 2 |
+| Ar | 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> | [Ne] 3s<sup>2</sup> 3p<sup>6</sup> | 0 |
+| K | 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>1</sup> | [Ar] 4s<sup>1</sup> | 1 |
+| Mn | 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup> 3d<sup>5</sup> | [Ar] 3d<sup>5</sup> 4s<sup>2</sup> | 5 |
+| Br | 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup> 3d<sup>10</sup> 4p<sup>5</sup> | [Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>5</sup> | 1 |
+
+Kontrola: součet horních indexů = Z. U manganu je pět elektronů 3d podle Hundova pravidla každý v jiném orbitalu: <span class='orbitaly'><span class='ps'><span><i>↑</i><i>↑</i><i>↑</i><i>↑</i><i>↑</i></span><b>3d</b></span><span class='ps'><span><i>↑↓</i></span><b>4s</b></span></span>
+
+</details>
+
+### Úloha B – kvantová čísla
+
+- a) Vypiš všechny možné hodnoty l a m<sub>l</sub> pro n = 3. Kolik orbitalů slupka M obsahuje?
+- b) Které sady (n, l, m<sub>l</sub>, m<sub>s</sub>) jsou nemožné a proč? (1) 2, 1, −1, +½ · (2) 3, 1, −2, −½ · (3) 1, 0, 0, 0 · (4) 4, 3, −3, +½ · (5) 3, 3, 0, −½
+- c) Kolik elektronů v atomu může mít n = 3 a l = 1?
+
+<details>
+<summary>Řešení B</summary>
+
+a) l = 0 (3s): m<sub>l</sub> = 0 · l = 1 (3p): m<sub>l</sub> = −1, 0, +1 · l = 2 (3d): m<sub>l</sub> = −2, −1, 0, +1, +2. Celkem 1 + 3 + 5 = **9 orbitalů** = n<sup>2</sup>.
+
+b) (1) možná (2p). **(2) nemožná** – pro l = 1 je m<sub>l</sub> jen −1, 0, +1. **(3) nemožná** – m<sub>s</sub> je jen +½ nebo −½. (4) možná (4f). **(5) nemožná** – pro n = 3 je l nejvýše 2.
+
+c) n = 3, l = 1 je podslupka 3p: 3 orbitaly × 2 = **6 elektronů**.
+
+</details>
+
+### Úloha C – konfigurace a periodická tabulka
+
+Urči prvek, periodu, skupinu a blok: a) 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>4</sup>, b) [Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>3</sup>, c) [Kr] 5s<sup>2</sup>, d) [Ar] 3d<sup>5</sup> 4s<sup>1</sup>, e) [Ne] 3s<sup>1</sup>.
+
+<details>
+<summary>Řešení C</summary>
+
+| zápis | Z | prvek | perioda | skupina | blok |
+|---|---|---|---|---|---|
+| a | 16 | S (síra) | 3 | 16 | p |
+| b | 33 | As (arsen) | 4 | 15 | p |
+| c | 38 | Sr (stroncium) | 5 | 2 | s |
+| d | 24 | Cr (chrom) – výjimka | 4 | 6 | d |
+| e | 11 | Na (sodík) | 3 | 1 | s |
+
+Postup: sečti elektrony (u zkráceného zápisu přičti elektrony vzácného plynu: Ne 10, Ar 18, Kr 36), perioda = nejvyšší n, blok = typ poslední zaplňované podslupky.
+
+</details>
+
+### Úloha D – ionty
+
+Zapiš zkrácenou konfiguraci a urči, se kterým vzácným plynem je ion izoelektronový: Mg<sup>2+</sup>, S<sup>2−</sup>, K<sup>+</sup>, F<sup>−</sup>, Al<sup>3+</sup>. U iontů Cu<sup>+</sup> a Zn<sup>2+</sup> zapiš konfiguraci a vysvětli, proč nejsou izoelektronové se vzácným plynem.
+
+<details>
+<summary>Řešení D</summary>
+
+- Mg<sup>2+</sup> (10 e<sup>−</sup>): [Ne] – izoelektronový s Ne
+- S<sup>2−</sup> (18 e<sup>−</sup>): [Ne] 3s<sup>2</sup> 3p<sup>6</sup> = [Ar] – s Ar
+- K<sup>+</sup> (18 e<sup>−</sup>): [Ar] – s Ar
+- F<sup>−</sup> (10 e<sup>−</sup>): [He] 2s<sup>2</sup> 2p<sup>6</sup> = [Ne] – s Ne
+- Al<sup>3+</sup> (10 e<sup>−</sup>): [Ne] – s Ne
+- Cu<sup>+</sup> (28 e<sup>−</sup>): Cu je [Ar] 3d<sup>10</sup> 4s<sup>1</sup>, odebereme 4s → **[Ar] 3d<sup>10</sup>**.
+- Zn<sup>2+</sup> (28 e<sup>−</sup>): Zn je [Ar] 3d<sup>10</sup> 4s<sup>2</sup>, odebereme oba 4s → **[Ar] 3d<sup>10</sup>**.
+
+Cu<sup>+</sup> a Zn<sup>2+</sup> mají za argonovým jádrem ještě deset elektronů 3d – zcela zaplněná podslupka d je stálá, ale konfiguraci vzácného plynu (Kr by měl navíc 4s<sup>2</sup> 4p<sup>6</sup>) nemají.
+
+</details>
+
+### Úloha E – pořadí zaplňování
+
+Seřaď podslupky podle pořadí zaplňování a u každé uveď součet n + l: 4p, 3d, 5s, 4s, 3p, 4d, 6s, 4f.
+
+<details>
+<summary>Řešení E</summary>
+
+3p (4) → 4s (4) → 3d (5) → 4p (5) → 5s (5) → 4d (6) → 6s (6) → 4f (7).
+
+Při shodném součtu rozhoduje nižší n: 3p před 4s, 3d před 4p před 5s, 4d před 6s.
+
+</details>
+
+### Úloha F – odkud se vzala písmena s, p, d, f?
+
+Vyhledej, jak vzniklo označení orbitalů písmeny s, p, d, f, a jak se značí další typy orbitalů.
+
+<details>
+<summary>Řešení F</summary>
+
+Písmena pocházejí z anglických názvů sérií čar v atomových spektrech alkalických kovů z konce 19. století: **s** – *sharp* (ostrá), **p** – *principal* (hlavní), **d** – *diffuse* (rozmazaná, difuzní), **f** – *fundamental* (základní). Série souvisely s přechody elektronů z orbitalů s danou hodnotou l. Další typy orbitalů se značí abecedně: **g, h, i, …** (pro l = 4, 5, 6).
+
+</details>
+
+### Úloha G – ionizační energie
+
+Pomocí grafu první ionizační energie vysvětli: a) proč má sodík (496 kJ·mol<sup>−1</sup>) mnohem nižší I<sub>1</sub> než neon (2081 kJ·mol<sup>−1</sup>), b) proč má hořčík vyšší I<sub>1</sub> (738 kJ·mol<sup>−1</sup>) než hliník (578 kJ·mol<sup>−1</sup>), c) proč u sodíku platí I<sub>2</sub> ≫ I<sub>1</sub> (4562 vs. 496 kJ·mol<sup>−1</sup>).
+
+<details>
+<summary>Řešení G</summary>
+
+a) Valenční elektron sodíku je sám v nové slupce 3s, dál od jádra a odstíněný deseti vnitřními elektrony. Neon má zcela zaplněnou slupku n = 2 a jeho elektrony jsou blízko jádra s 10 protony.
+
+b) Hořčík odevzdává elektron ze zaplněné podslupky 3s<sup>2</sup>, hliník elektron 3p<sup>1</sup>, který má vyšší energii a je částečně odstíněn elektrony 3s – odtrhne se snadněji.
+
+c) Druhý elektron se už odtrhává z iontu Na<sup>+</sup> s konfigurací neonu – z vnitřní, zcela zaplněné slupky blízko jádra. Proto sodík tvoří jen ion Na<sup>+</sup>, nikdy Na<sup>2+</sup>.
+
+</details>
+
+## Kritické myšlení
+
+<details>
+<summary>„Elektron v atomu vodíku obíhá jádro po kružnici o poloměru 53 pm.“ Co je na tom pravdivé a co ne?</summary>
+
+Číslo 53 pm je Bohrův poloměr a<sub>0</sub> – v Bohrově modelu poloměr první dráhy. V kvantovém modelu je to vzdálenost, ve které je **nejpravděpodobnější** najít elektron 1s (maximum radiálního rozložení). Elektron ale po žádné kružnici neobíhá: může se vyskytnout blíž i dál od jádra, jen s menší pravděpodobností. Výrok směšuje číselně správnou hodnotu s překonanou představou dráhy.
+
+</details>
+
+<details>
+<summary>Ve starší učebnici stojí: „Prvky s 1–3 valenčními elektrony jsou vodiče, se 4–5 polovodiče, se 6–7 nevodiče.“ Ověř to na příkladech.</summary>
+
+Poučka neplatí obecně. Dusík a fosfor mají 5 valenčních elektronů, ale nejsou polovodiče. Uhlík (4 valenční elektrony) tvoří vodivý grafit i nevodivý diamant – vodivost tedy závisí na **struktuře látky a typu vazby**, ne jen na počtu valenčních elektronů atomu. Vodík s jedním valenčním elektronem je plyn a nevodič. Platí jen hrubá tendence: prvky s málo valenčními elektrony (s-blok, d-blok) bývají kovy, prvky s mnoha valenčními elektrony (konec p-bloku) nekovy.
+
+</details>
+
+<details>
+<summary>Spolužák tvrdí: „Výjimky Cr a Cu jsou kvůli tomu, že napůl a zcela zaplněná podslupka je vždy nejstabilnější.“ Najdi protipříklad.</summary>
+
+Wolfram (pod chromem) má konfiguraci [Xe] 4f<sup>14</sup> 5d<sup>4</sup> 6s<sup>2</sup> – napůl zaplněnou podslupku „nevyužije“. Naopak niob má [Kr] 4d<sup>4</sup> 5s<sup>1</sup>, i když d<sup>4</sup> není ani napůl, ani zcela zaplněná. Pravidlo o stabilitě d<sup>5</sup> a d<sup>10</sup> je užitečná pomůcka pro Cr, Cu, Mo, Ag, Au, ale skutečné konfigurace určuje jemná rovnováha mnoha vlivů a zjišťují se měřením spekter.
+
+</details>
+
+<details>
+<summary>„Vodíková výbojka svítí růžově, proto vodík vyzařuje růžové světlo.“ Je to přesné?</summary>
+
+Vodík nevyzařuje žádné „růžové“ světlo. Vyzařuje několik ostrých čar – hlavně červenou (656 nm) a modrozelenou (486 nm), slaběji fialové. Naše oko tuto směs vnímá jako růžovou. Teprve hranolem nebo mřížkou světlo rozložíme a uvidíme čárové spektrum. Barva, kterou vidíme, je tedy vjem, ne jedna vlnová délka.
+
+</details>
+
+<details>
+<summary>Proč má fluor nižší elektronovou afinitu než chlor, ale je reaktivnější a elektronegativnější?</summary>
+
+Elektronová afinita měří jen energii jednoho kroku – přijetí elektronu izolovaným atomem v plynu. Malý atom fluoru má valenční elektrony natěsnané, a nový elektron je proto víc odpuzován (A = 328 vs. 349 kJ·mol<sup>−1</sup> u chloru). Reaktivitu ale ovlivňují i další kroky: velmi slabá vazba F–F v molekule F<sub>2</sub> a velmi pevné vazby fluoru s jinými atomy. Elektronegativita popisuje přitahování elektronů **ve vazbě**, a tam malý atom fluoru vede. Jedna veličina tedy nestačí k předpovědi reaktivity.
+
+</details>
+
+<Aside type="tip" title="Pro učitele">
+Postup na 4 hodiny, prezentaci na hodinu, typické miskoncepce a odborné poznámky najdete v oddílu [Pro učitele → Metodika: Elektronový obal](/pro-ucitele/metodika-atom-elektronovy-obal/).
+</Aside>

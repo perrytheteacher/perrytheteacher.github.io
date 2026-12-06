@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" width="980" height="330" role="img" aria-label="Rámečkové diagramy podslupek 1s², 2p³, 3d⁷ a 5f⁴: počet rámečků odpovídá počtu orbitalů, šipky elektronům" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker><radialGradient id="jadro" cx="35%" cy="35%"><stop offset="0" stop-color="#f3a09c"/><stop offset="1" stop-color="#c0392b"/></radialGradient></defs>
+<rect width="980" height="330" fill="#fff"/>
+<text x="490.0" y="28.0" font-size="20" text-anchor="middle" fill="#1f2328" font-weight="bold" >Rámeček = orbital, šipka = elektron</text>
+<text x="160.0" y="125.0" font-size="64" text-anchor="middle" fill="#1f2328" font-weight="bold" >2p<tspan baseline-shift="super" font-size="70%">3</tspan></text>
+<line x1="118.0" y1="140.0" x2="95.0" y2="190.0" stroke="#1a6d97" stroke-width="1.5" />
+<text x="95.0" y="207.0" font-size="14" text-anchor="middle" fill="#1a6d97" font-weight="bold" >n = 2</text>
+<text x="95.0" y="224.0" font-size="12" text-anchor="middle" fill="#5b6370" font-weight="normal" >(2. slupka)</text>
+<line x1="172.0" y1="140.0" x2="190.0" y2="190.0" stroke="#d97706" stroke-width="1.5" />
+<text x="200.0" y="207.0" font-size="14" text-anchor="middle" fill="#d97706" font-weight="bold" >typ podslupky p</text>
+<text x="200.0" y="224.0" font-size="12" text-anchor="middle" fill="#5b6370" font-weight="normal" >(l = 1)</text>
+<line x1="214.0" y1="75.0" x2="250.0" y2="60.0" stroke="#15803d" stroke-width="1.5" />
+<text x="254.0" y="58.0" font-size="14" text-anchor="start" fill="#15803d" font-weight="bold" >počet elektronů</text>
+<text x="254.0" y="75.0" font-size="12" text-anchor="start" fill="#5b6370" font-weight="normal" >v podslupce</text>
+<text x="440.0" y="84.0" font-size="20" text-anchor="end" fill="#1f2328" font-weight="bold" >1s<tspan baseline-shift="super" font-size="70%">2</tspan></text>
+<rect x="455.0" y="62.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="465.9" y1="88.2" x2="465.9" y2="71.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M461.4,74.8 L465.9,67.8 L470.4,74.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<line x1="476.1" y1="67.8" x2="476.1" y2="84.2" stroke="#1f2328" stroke-width="1.8" />
+<path d="M471.6,81.2 L476.1,88.2 L480.6,81.2" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<text x="700.0" y="83.0" font-size="14" text-anchor="start" fill="#5b6370" font-weight="normal" >1 orbital · max. 2 e⁻</text>
+<text x="440.0" y="142.0" font-size="20" text-anchor="end" fill="#1f2328" font-weight="bold" >2p<tspan baseline-shift="super" font-size="70%">3</tspan></text>
+<rect x="455.0" y="120.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="471.0" y1="146.2" x2="471.0" y2="129.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M466.5,132.8 L471.0,125.8 L475.5,132.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<rect x="487.0" y="120.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="503.0" y1="146.2" x2="503.0" y2="129.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M498.5,132.8 L503.0,125.8 L507.5,132.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<rect x="519.0" y="120.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="535.0" y1="146.2" x2="535.0" y2="129.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M530.5,132.8 L535.0,125.8 L539.5,132.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<text x="700.0" y="141.0" font-size="14" text-anchor="start" fill="#5b6370" font-weight="normal" >3 orbitaly · max. 6 e⁻</text>
+<text x="440.0" y="200.0" font-size="20" text-anchor="end" fill="#1f2328" font-weight="bold" >3d<tspan baseline-shift="super" font-size="70%">7</tspan></text>
+<rect x="455.0" y="178.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="465.9" y1="204.2" x2="465.9" y2="187.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M461.4,190.8 L465.9,183.8 L470.4,190.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<line x1="476.1" y1="183.8" x2="476.1" y2="200.2" stroke="#1f2328" stroke-width="1.8" />
+<path d="M471.6,197.2 L476.1,204.2 L480.6,197.2" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<rect x="487.0" y="178.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="497.9" y1="204.2" x2="497.9" y2="187.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M493.4,190.8 L497.9,183.8 L502.4,190.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<line x1="508.1" y1="183.8" x2="508.1" y2="200.2" stroke="#1f2328" stroke-width="1.8" />
+<path d="M503.6,197.2 L508.1,204.2 L512.6,197.2" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<rect x="519.0" y="178.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="535.0" y1="204.2" x2="535.0" y2="187.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M530.5,190.8 L535.0,183.8 L539.5,190.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<rect x="551.0" y="178.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="567.0" y1="204.2" x2="567.0" y2="187.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M562.5,190.8 L567.0,183.8 L571.5,190.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<rect x="583.0" y="178.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="599.0" y1="204.2" x2="599.0" y2="187.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M594.5,190.8 L599.0,183.8 L603.5,190.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<text x="700.0" y="199.0" font-size="14" text-anchor="start" fill="#5b6370" font-weight="normal" >5 orbitalů · max. 10 e⁻</text>
+<text x="440.0" y="258.0" font-size="20" text-anchor="end" fill="#1f2328" font-weight="bold" >5f<tspan baseline-shift="super" font-size="70%">4</tspan></text>
+<rect x="455.0" y="236.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="471.0" y1="262.2" x2="471.0" y2="245.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M466.5,248.8 L471.0,241.8 L475.5,248.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<rect x="487.0" y="236.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="503.0" y1="262.2" x2="503.0" y2="245.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M498.5,248.8 L503.0,241.8 L507.5,248.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<rect x="519.0" y="236.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="535.0" y1="262.2" x2="535.0" y2="245.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M530.5,248.8 L535.0,241.8 L539.5,248.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<rect x="551.0" y="236.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<line x1="567.0" y1="262.2" x2="567.0" y2="245.8" stroke="#1f2328" stroke-width="1.8" />
+<path d="M562.5,248.8 L567.0,241.8 L571.5,248.8" fill="none" stroke="#1f2328" stroke-width="1.8"/>
+<rect x="583.0" y="236.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<rect x="615.0" y="236.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<rect x="647.0" y="236.0" width="32.0" height="32.0" rx="0" fill="#fff" stroke="#1f2328" stroke-width="1.6" />
+<text x="700.0" y="257.0" font-size="14" text-anchor="start" fill="#5b6370" font-weight="normal" >7 orbitalů · max. 14 e⁻</text>
+<text x="490.0" y="312.0" font-size="13" text-anchor="middle" fill="#5b6370" font-weight="normal" >Hundovo pravidlo: v jedné podslupce nejdřív po jednom elektronu do každého orbitalu (stejný spin), teprve pak páry.</text>
+</svg>

@@ -203,3 +203,11 @@ img.vzorec{height:auto;display:block}
 .foto img{display:block;border-radius:12px;background:#f4f6f9}
 .foto figcaption{font-size:13px;line-height:1.25;color:#8a919b}
 .slide .col{display:flex;flex-direction:column;gap:12px;min-width:0}
+
+/* rámečkový diagram orbitalů (stejný zápis jako v kapitolách: <span class='orbitaly'><span class='ps'><span><i>↑↓</i></span><b>1s</b></span>…</span>) */
+.orbitaly{display:inline-flex;flex-wrap:wrap;gap:14px;align-items:flex-start;vertical-align:middle}
+.orbitaly .ps{display:inline-flex;flex-direction:column;align-items:center}
+.orbitaly .ps>span{display:inline-flex}
+.orbitaly i{font-style:normal;width:1.45em;height:1.45em;border:2px solid currentColor;display:inline-flex;align-items:center;justify-content:center;letter-spacing:-.12em;line-height:1}
+.orbitaly i+i{border-left:none}
+.orbitaly b{font-size:.62em;font-weight:600;margin-top:3px;line-height:1}

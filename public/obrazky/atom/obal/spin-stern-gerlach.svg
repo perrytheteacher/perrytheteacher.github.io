@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" width="980" height="360" role="img" aria-label="Stern–Gerlachův pokus: svazek atomů stříbra prochází nehomogenním magnetickým polem a na stínítku vytvoří dvě oddělené stopy odpovídající dvěma hodnotám spinového čísla, ne spojitý pruh" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker><radialGradient id="jadro" cx="35%" cy="35%"><stop offset="0" stop-color="#f3a09c"/><stop offset="1" stop-color="#c0392b"/></radialGradient></defs>
+<rect width="980" height="360" fill="#fff"/>
+<text x="490.0" y="28.0" font-size="20" text-anchor="middle" fill="#1f2328" font-weight="bold" >Spin: elektron má jen dvě možnosti – Stern–Gerlachův pokus (1922)</text>
+<rect x="40.0" y="150.0" width="70.0" height="60.0" rx="6" fill="#f4e3d3" stroke="#d97706" stroke-width="1.8" />
+<text x="75.0" y="184.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="normal" >pec</text>
+<text x="75.0" y="230.0" font-size="12" text-anchor="middle" fill="#5b6370" font-weight="normal" >páry Ag</text>
+<rect x="150.0" y="140.0" width="8.0" height="34.0" rx="0" fill="#5b6370" stroke="none" stroke-width="1.5" />
+<rect x="150.0" y="186.0" width="8.0" height="34.0" rx="0" fill="#5b6370" stroke="none" stroke-width="1.5" />
+<line x1="110.0" y1="180.0" x2="330.0" y2="180.0" stroke="#1a6d97" stroke-width="3" />
+<path d="M340,85 L560,85 L560,145 L460,168 L440,168 L340,145 Z" fill="#e6eef6" stroke="#1a6d97" stroke-width="1.8"/>
+<text x="450.0" y="122.0" font-size="22" text-anchor="middle" fill="#1a6d97" font-weight="bold" >S</text>
+<rect x="340.0" y="210.0" width="220.0" height="60.0" rx="0" fill="#f9e3e1" stroke="#c0392b" stroke-width="1.8" />
+<text x="450.0" y="248.0" font-size="22" text-anchor="middle" fill="#c0392b" font-weight="bold" >N</text>
+<text x="450.0" y="292.0" font-size="13" text-anchor="middle" fill="#5b6370" font-weight="normal" >nehomogenní magnetické pole</text>
+<path d="M330,180 Q450,180 560,160 L800,110" fill="none" stroke="#1a6d97" stroke-width="3"/>
+<path d="M330,180 Q450,180 560,200 L800,250" fill="none" stroke="#1a6d97" stroke-width="3"/>
+<rect x="800.0" y="60.0" width="16.0" height="240.0" rx="0" fill="#f3f4f6" stroke="#5b6370" stroke-width="1.5" />
+<ellipse cx="808" cy="110" rx="6" ry="14" fill="#1a6d97"/>
+<ellipse cx="808" cy="250" rx="6" ry="14" fill="#1a6d97"/>
+<text x="830.0" y="108.0" font-size="15" text-anchor="start" fill="#1a6d97" font-weight="bold" >m<tspan baseline-shift="sub" font-size="70%">s</tspan> = +½  ↑</text>
+<text x="830.0" y="256.0" font-size="15" text-anchor="start" fill="#1a6d97" font-weight="bold" >m<tspan baseline-shift="sub" font-size="70%">s</tspan> = −½  ↓</text>
+<text x="808.0" y="48.0" font-size="13" text-anchor="middle" fill="#5b6370" font-weight="normal" >stínítko</text>
+<line x1="870.0" y1="150.0" x2="870.0" y2="210.0" stroke="#9aa5b1" stroke-width="6" stroke-dasharray="2 3" />
+<text x="882.0" y="172.0" font-size="12" text-anchor="start" fill="#5b6370" font-weight="normal" >spojitý pruh</text>
+<text x="882.0" y="188.0" font-size="12" text-anchor="start" fill="#5b6370" font-weight="normal" >by čekala</text>
+<text x="882.0" y="204.0" font-size="12" text-anchor="start" fill="#5b6370" font-weight="normal" >klasická fyzika</text>
+<text x="490.0" y="322.0" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="normal" >Atom stříbra má jediný nespárovaný elektron (5s¹). Svazek se rozdělí jen na dvě stopy – průmět spinu má dvě hodnoty.</text>
+<text x="490.0" y="344.0" font-size="12" text-anchor="middle" fill="#5b6370" font-weight="normal" >Schéma, ne v měřítku. Spin je vnitřní vlastnost elektronu (vlastní moment hybnosti), ne otáčení kuličky.</text>
+</svg>
