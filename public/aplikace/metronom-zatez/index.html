@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metronom a časovač zotavení</title>
+<style>
+:root{--text:#1f2328;--muted:#5b6470;--line:#d5d9de;--modra:#1f6feb;--cervena:#c62828;--zelena:#2e7d32;--oranz:#b35c00;--fial:#6f42c1}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);max-width:1180px;margin:0 auto;padding:10px;background:#fff}
+h1{font-size:1.15rem;margin:0 0 4px}
+.napoveda{font-size:.85rem;color:var(--muted);margin:0 0 8px;line-height:1.35}
+.lista{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+button{font:inherit;font-size:.9rem;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;color:var(--text)}
+button:hover{background:#f1f3f5}
+button.hlavni{background:var(--modra);color:#fff;border-color:var(--modra);font-weight:600}
+button.hlavni:hover{background:#1a5fd0}
+button.stop{background:var(--cervena);color:#fff;border-color:var(--cervena);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.zalozka{font-size:.85rem;padding:4px 12px;border-radius:14px}
+.zalozka.aktivni{background:#1f2328;color:#fff;border-color:#1f2328}
+.telo{display:flex;flex-direction:column;gap:12px}
+@media (min-width:560px){.telo{flex-direction:row;align-items:stretch}.hlavni-panel{flex:1.2 1 0}.bocni{flex:1 1 0}}
+.karta{border:1px solid var(--line);border-radius:10px;padding:12px}
+.hlavni-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:330px}
+.faze{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.kruh{width:min(200px,42vh);height:min(200px,42vh);border-radius:50%;border:4px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:10px 0;transition:background .06s,border-color .06s}
+.kruh.dolu{background:#dbe7fd;border-color:var(--modra)}
+.kruh.nahoru{background:#e6f4ea;border-color:var(--zelena)}
+.kruh.dech-n{background:#e7f1fb;border-color:var(--modra)}
+.kruh.dech-v{background:#f4effc;border-color:var(--fial)}
+.kruh .velke{font-size:clamp(1.6rem,6vh,2.3rem);font-weight:800;line-height:1.05}
+.kruh .male{font-size:.95rem;color:var(--muted);margin-top:4px}
+.cas{font-size:clamp(2rem,8vh,3.2rem);font-weight:800;font-variant-numeric:tabular-nums}
+.pod{font-size:.95rem;color:var(--muted);min-height:1.4em}
+.ukoly{display:flex;flex-direction:column;gap:8px}
+.ukol{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:10px}
+.ukol .stitek{font-weight:700;min-width:2.4em;text-align:center;border-radius:6px;padding:3px 6px;color:#fff}
+.ukol.tf .stitek{background:var(--cervena)}
+.ukol.df .stitek{background:var(--modra)}
+.ukol.tk .stitek{background:var(--oranz)}
+.ukol .popis{flex:1;font-size:.9rem;line-height:1.3}
+.ukol .odpocet{font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.ukol.bezi{border-width:2px}
+.ukol.tf.bezi{border-color:var(--cervena);background:#fdecea}
+.ukol.df.bezi{border-color:var(--modra);background:#e7f1fb}
+.ukol.tk.bezi{border-color:var(--oranz);background:#fdf1e3}
+.ukol.ceka{opacity:.85}
+.plan{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}
+.plan th,.plan td{border-bottom:1px solid var(--line);padding:3px 4px;text-align:center}
+.plan th:first-child,.plan td:first-child{text-align:left}
+.plan tr.ted td{font-weight:700;background:#f6f8fa}
+.plan tr.hotovo td{color:var(--muted)}
+.nastaveni{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:.9rem}
+.nastaveni input[type=range]{width:100%}
+.nastaveni output{font-weight:700;min-width:4.5em;text-align:right;font-variant-numeric:tabular-nums}
+.zaskrt{font-size:.88rem;display:flex;gap:6px;align-items:center;margin-top:8px}
+.vyrazne{font-weight:700;color:var(--text)}
+.skryt{display:none!important}
+.legenda{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.35}
+@media (min-width:1000px) and (min-height:700px){.kruh{width:min(320px,40vh);height:min(320px,40vh)}.kruh .velke{font-size:clamp(2.3rem,6vh,3.6rem)}.cas{font-size:clamp(3rem,9vh,5rem)}.faze{font-size:1.1rem}.ukol .popis{font-size:1.05rem}.ukol .odpocet{font-size:1.6rem}.plan{font-size:1rem}}
+</style>
+</head>
+<body>
+<h1>Metronom a časovač zotavení</h1>
+<p class="napoveda">Zvuk musí být zapnutý. Telefon nebo počítač položte tak, aby na obrazovku viděla celá trojice.</p>
+
+<div class="lista" role="tablist">
+  <button class="zalozka aktivni" data-rezim="zatez" role="tab">Zátěž a zotavení</button>
+  <button class="zalozka" data-rezim="volny" role="tab">Volný metronom</button>
+  <button class="zalozka" data-rezim="dech" role="tab">Pomalé dýchání</button>
+</div>
+
+<div class="telo">
+  <div class="karta hlavni-panel">
+    <div class="faze" id="faze">Připraveno</div>
+    <div class="kruh" id="kruh"><div class="velke" id="velke">▶</div><div class="male" id="male">stiskni Start</div></div>
+    <div class="cas" id="cas">0:45</div>
+    <div class="pod" id="pod">30 dřepů za 45 s · 80 úderů za minutu</div>
+    <div class="lista" style="margin-top:10px;justify-content:center">
+      <button class="hlavni" id="start">Start</button>
+      <button id="stop" disabled>Zastavit</button>
+    </div>
+  </div>
+
+  <div class="karta bocni" id="bocni-zatez">
+    <div class="ukoly" id="ukoly">
+      <div class="ukol tf ceka" id="u-tf"><span class="stitek">TF</span><span class="popis"><b>B</b> počítá tep 15&nbsp;s<br><span id="tf-info">v 0., 1., 2., 3., 4. a 5.&nbsp;minutě</span></span><span class="odpocet" id="tf-cas">–</span></div>
+      <div class="ukol df ceka" id="u-df"><span class="stitek">DF</span><span class="popis"><b>C</b> počítá dechy 30&nbsp;s<br><span id="df-info">od 0., 2. a 4.&nbsp;minuty</span></span><span class="odpocet" id="df-cas">–</span></div>
+      <div class="ukol tk ceka" id="u-tk"><span class="stitek">TK</span><span class="popis">změřte tlak<br><span id="tk-info">ihned po dosednutí a v 5.&nbsp;minutě</span></span><span class="odpocet" id="tk-cas">–</span></div>
+    </div>
+    <table class="plan" id="plan">
+      <thead><tr><th>Minuta</th><th>TF 15 s</th><th>DF 30 s</th><th>TK</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="legenda">Zvuky: vysoký dvojtón = začátek a konec počítání tepu, hluboký tón = začátek a konec počítání dechů. Výsledek tepu × 4, dechů × 2.</p>
+    <label class="zaskrt"><input type="checkbox" id="odpocet3" checked> odpočet 3–2–1 před zátěží</label>
+  </div>
+
+  <div class="karta bocni skryt" id="bocni-volny">
+    <div class="nastaveni">
+      <span>Tempo</span><input type="range" id="bpm" min="30" max="200" step="1" value="80"><output id="bpm-out">80 /min</output>
+      <span>Délka</span><input type="range" id="delka" min="0" max="600" step="15" value="0"><output id="delka-out">bez limitu</output>
+    </div>
+    <div class="lista" style="margin-top:10px">
+      <button data-bpm="60">60</button><button data-bpm="80">80</button><button data-bpm="96">96</button><button data-bpm="120">120</button>
+    </div>
+    <label class="zaskrt"><input type="checkbox" id="stridat" checked> střídat „dolů / nahoru“ (2 údery = 1 opakování)</label>
+    <p class="legenda">Počítadlo ukazuje údery a opakování. Tempo 80 /min se střídáním = 40 dřepů za minutu, tedy 30 dřepů za 45 s.</p>
+  </div>
+
+  <div class="karta bocni skryt" id="bocni-dech">
+    <div class="nastaveni">
+      <span>Dechů za minutu</span><input type="range" id="dpm" min="4" max="15" step="1" value="6"><output id="dpm-out">6 /min</output>
+      <span>Délka</span><input type="range" id="ddelka" min="60" max="300" step="30" value="120"><output id="ddelka-out">2:00</output>
+    </div>
+    <p class="legenda">Nádech a výdech trvají stejně dlouho (při 6 dechech za minutu 5 s + 5 s). Dýchej klidně nosem, nepřeháněj hloubku. Při závrati přestaň a dýchej normálně.<br>Hodí se k pokusu „Mění se tep během nádechu a výdechu?“: spolužák zatím počítá tep.</p>
+  </div>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+let ctx = null, rezim = 'zatez', bezi = false, raf = 0, wake = null, casovace = [];
+function audio(){ if(!ctx){ const A = window.AudioContext || window.webkitAudioContext; ctx = new A(); } if(ctx.state === 'suspended') ctx.resume(); return ctx; }
+function ton(t, f, d, hl){ const c = audio(), o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(hl || 0.5, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + 0.02); }
+const zvukTF = t => { ton(t, 1320, 0.12, 0.45); ton(t + 0.16, 1320, 0.12, 0.45); };
+const zvukDF = t => { ton(t, 330, 0.45, 0.6); };
+const zvukKonec = t => { ton(t, 880, 0.7, 0.5); };
+async function bdi(){ try { if('wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); } catch(e){} }
+function spi(){ try { wake && wake.release(); } catch(e){} wake = null; }
+
+// ---------- přepínání režimů ----------
+document.querySelectorAll('.zalozka').forEach(b => b.onclick = () => {
+  if(bezi) zastav();
+  rezim = b.dataset.rezim;
+  document.querySelectorAll('.zalozka').forEach(x => x.classList.toggle('aktivni', x === b));
+  $('bocni-zatez').classList.toggle('skryt', rezim !== 'zatez');
+  $('bocni-volny').classList.toggle('skryt', rezim !== 'volny');
+  $('bocni-dech').classList.toggle('skryt', rezim !== 'dech');
+  klid();
+});
+
+// ---------- plán zotavení ----------
+const TF = [0,60,120,180,240,300], DF = [0,120,240], TK = [0,300], KONEC_Z = 315, ZATEZ = 45, TEMPO = 80;
+const tb = document.querySelector('#plan tbody');
+for(let m = 0; m <= 5; m++){
+  const tr = document.createElement('tr'); tr.id = 'r' + m;
+  tr.innerHTML = `<td>${m}.</td><td>${TF.includes(m*60)?'✓':''}</td><td>${DF.includes(m*60)?'✓':''}</td><td>${TK.includes(m*60)?'✓':''}</td>`;
+  tb.appendChild(tr);
+}
+
+// ---------- obecný plánovač úderů ----------
+let dalsiUder = 0, uder = 0, krokS = 0.75, konecUderu = Infinity, naUder = null, plan = null;
+function planovac(){
+  const c = audio();
+  while(dalsiUder < c.currentTime + 0.12 && dalsiUder < konecUderu - 0.001){
+    const t = dalsiUder, n = uder;
+    if(naUder) naUder(t, n);
+    uder++; dalsiUder += krokS;
+  }
+}
+function vizualne(t, fn){ const c = audio(); const ms = Math.max(0, (t - c.currentTime) * 1000); casovace.push(setTimeout(fn, ms)); }
+
+// ---------- režim zátěž ----------
+let t0 = 0, fazeZ = '';
+function startZatez(){
+  const c = audio(); const odp = $('odpocet3').checked ? 3 : 0;
+  t0 = c.currentTime + 0.3 + odp;
+  for(let i = 0; i < odp; i++){ const t = c.currentTime + 0.3 + i; ton(t, 660, 0.15, 0.5); vizualne(t, () => { $('faze').textContent = 'Připrav se'; $('velke').textContent = String(odp - i); $('male').textContent = 'stoupni si'; $('kruh').className = 'kruh'; }); }
+  krokS = 60 / TEMPO; dalsiUder = t0; uder = 0; konecUderu = t0 + ZATEZ;
+  naUder = (t, n) => {
+    const dolu = n % 2 === 0;
+    ton(t, dolu ? 1000 : 750, 0.06, 0.6);
+    vizualne(t, () => { fazeZ = 'zatez'; $('faze').textContent = 'Zátěž'; $('kruh').className = 'kruh ' + (dolu ? 'dolu' : 'nahoru'); $('velke').textContent = dolu ? 'DOLŮ' : 'NAHORU'; $('male').textContent = 'dřep ' + (Math.floor(n/2) + 1) + ' / 30'; });
+  };
+  // zvuky zotavení (předem naplánované)
+  const z = t0 + ZATEZ;
+  TF.forEach(s => { zvukTF(z + s); zvukTF(z + s + 15); });
+  DF.forEach(s => { zvukDF(z + s + (s===0?0.9:0)); zvukDF(z + s + 30); });
+  zvukKonec(z + KONEC_Z);
+  plan = { tick: tickZatez, konec: z + KONEC_Z };
+}
+function okno(sekunda, starty, delka){
+  for(const s of starty){ if(sekunda >= s && sekunda < s + delka) return { bezi: true, zbyva: s + delka - sekunda }; }
+  const dalsi = starty.find(s => s > sekunda);
+  return { bezi: false, za: dalsi === undefined ? null : dalsi - sekunda };
+}
+function tickZatez(){
+  const c = audio(), now = c.currentTime;
+  if(now < t0) { $('cas').textContent = fmt(ZATEZ); return; }
+  if(now < t0 + ZATEZ){ $('cas').textContent = fmt(t0 + ZATEZ - now); $('pod').textContent = 'zbývá do konce zátěže'; return; }
+  const s = now - t0 - ZATEZ;
+  if(fazeZ !== 'zot'){ fazeZ = 'zot'; $('faze').textContent = 'Zotavení vsedě'; $('kruh').className = 'kruh'; }
+  $('velke').textContent = s < 4 ? 'SEDNI SI' : fmt(s);
+  $('male').textContent = s < 4 ? 'a měřte' : 'od konce zátěže';
+  $('cas').textContent = fmt(KONEC_Z - s); $('pod').textContent = 'zbývá do konce měření';
+  const tf = okno(s, TF, 15), df = okno(s, DF, 30);
+  const u = (id, o, txt) => { const el = $('u-' + id); el.classList.toggle('bezi', o.bezi); el.classList.toggle('ceka', !o.bezi); $(id + '-cas').textContent = o.bezi ? fmt(o.zbyva) : (o.za === null ? 'hotovo' : 'za ' + fmt(o.za)); };
+  u('tf', tf); u('df', df);
+  const tkTed = (s < 45) || (s >= 300 && s < 315);
+  $('u-tk').classList.toggle('bezi', tkTed); $('u-tk').classList.toggle('ceka', !tkTed);
+  $('tk-cas').textContent = tkTed ? 'TEĎ' : (s < 300 ? 'za ' + fmt(300 - s) : 'hotovo');
+  const m = Math.min(5, Math.floor(s / 60));
+  for(let i = 0; i <= 5; i++){ const r = $('r' + i); r.classList.toggle('ted', i === m); r.classList.toggle('hotovo', i < m); }
+}
+
+// ---------- režim volný ----------
+function startVolny(){
+  const c = audio(), bpm = +$('bpm').value, delka = +$('delka').value, strid = $('stridat').checked;
+  krokS = 60 / bpm; t0 = c.currentTime + 0.2; dalsiUder = t0; uder = 0; konecUderu = delka ? t0 + delka : Infinity;
+  naUder = (t, n) => {
+    const dolu = n % 2 === 0;
+    ton(t, strid ? (dolu ? 1000 : 750) : 1000, 0.06, 0.6);
+    vizualne(t, () => { $('faze').textContent = bpm + ' úderů za minutu'; $('kruh').className = 'kruh ' + (strid ? (dolu ? 'dolu' : 'nahoru') : (dolu ? 'dolu' : '')); $('velke').textContent = strid ? (dolu ? 'DOLŮ' : 'NAHORU') : String(n + 1); $('male').textContent = strid ? 'opakování ' + (Math.floor(n/2) + 1) : 'úder'; });
+  };
+  if(delka) zvukKonec(t0 + delka);
+  plan = { tick: () => { const now = audio().currentTime - t0; $('cas').textContent = delka ? fmt(delka - now) : fmt(now); $('pod').textContent = delka ? 'zbývá' : 'uplynulo'; }, konec: delka ? t0 + delka + 0.2 : Infinity };
+}
+
+// ---------- režim dech ----------
+function startDech(){
+  const c = audio(), dpm = +$('dpm').value, delka = +$('ddelka').value, pul = 30 / dpm;
+  krokS = pul; t0 = c.currentTime + 0.2; dalsiUder = t0; uder = 0; konecUderu = t0 + delka;
+  naUder = (t, n) => {
+    const nadech = n % 2 === 0;
+    ton(t, nadech ? 520 : 390, 0.25, 0.35);
+    vizualne(t, () => { $('faze').textContent = dpm + ' dechů za minutu'; $('kruh').className = 'kruh ' + (nadech ? 'dech-n' : 'dech-v'); $('velke').textContent = nadech ? 'NÁDECH' : 'VÝDECH'; $('male').textContent = 'dech ' + (Math.floor(n/2) + 1); });
+  };
+  zvukKonec(t0 + delka);
+  plan = { tick: () => { const now = audio().currentTime - t0; $('cas').textContent = fmt(delka - now); $('pod').textContent = 'zbývá'; }, konec: t0 + delka + 0.2 };
+}
+
+// ---------- start / stop ----------
+function smycka(){
+  if(!bezi) return;
+  planovac(); plan.tick();
+  if(audio().currentTime >= plan.konec){ dokonceno(); return; }
+  raf = requestAnimationFrame(smycka);
+}
+let interval = 0;
+$('start').onclick = () => {
+  audio(); bezi = true; casovace = []; fazeZ = '';
+  $('start').disabled = true; $('stop').disabled = false;
+  document.querySelectorAll('.zalozka, #bocni-volny input, #bocni-dech input, #odpocet3').forEach(x => x.disabled = true);
+  if(rezim === 'zatez') startZatez(); else if(rezim === 'volny') startVolny(); else startDech();
+  bdi();
+  interval = setInterval(() => { if(bezi) planovac(); }, 25);   // plánuje i na pozadí
+  raf = requestAnimationFrame(smycka);
+};
+function zastav(){
+  bezi = false; cancelAnimationFrame(raf); clearInterval(interval); casovace.forEach(clearTimeout); casovace = [];
+  if(ctx){ ctx.close(); ctx = null; }
+  spi();
+  $('start').disabled = false; $('stop').disabled = true;
+  document.querySelectorAll('.zalozka, #bocni-volny input, #bocni-dech input, #odpocet3').forEach(x => x.disabled = false);
+}
+function dokonceno(){ zastav(); $('faze').textContent = 'Hotovo'; $('kruh').className = 'kruh'; $('velke').textContent = '✓'; $('male').textContent = rezim === 'zatez' ? 'zapište výsledky' : 'konec'; $('cas').textContent = '0:00'; }
+$('stop').onclick = () => { zastav(); klid(); };
+
+function klid(){
+  $('kruh').className = 'kruh'; $('velke').textContent = '▶'; $('male').textContent = 'stiskni Start';
+  ['tf','df','tk'].forEach(id => { $('u-' + id).classList.remove('bezi'); $('u-' + id).classList.add('ceka'); $(id + '-cas').textContent = '–'; });
+  document.querySelectorAll('#plan tr').forEach(r => r.classList.remove('ted','hotovo'));
+  if(rezim === 'zatez'){ $('faze').textContent = 'Připraveno'; $('cas').textContent = '0:45'; $('pod').textContent = '30 dřepů za 45 s · 80 úderů za minutu, pak 5 min zotavení'; }
+  if(rezim === 'volny'){ $('faze').textContent = 'Volný metronom'; const d = +$('delka').value; $('cas').textContent = d ? fmt(d) : '0:00'; $('pod').textContent = $('bpm').value + ' úderů za minutu'; }
+  if(rezim === 'dech'){ $('faze').textContent = 'Pomalé dýchání'; $('cas').textContent = fmt(+$('ddelka').value); $('pod').textContent = $('dpm').value + ' dechů za minutu'; }
+}
+// ovládací prvky
+const sync = () => {
+  $('bpm-out').textContent = $('bpm').value + ' /min';
+  const d = +$('delka').value; $('delka-out').textContent = d ? fmt(d) : 'bez limitu';
+  $('dpm-out').textContent = $('dpm').value + ' /min';
+  $('ddelka-out').textContent = fmt(+$('ddelka').value);
+  if(!bezi) klid();
+};
+['bpm','delka','dpm','ddelka','stridat'].forEach(id => $(id).addEventListener('input', sync));
+document.querySelectorAll('[data-bpm]').forEach(b => b.onclick = () => { if(bezi) return; $('bpm').value = b.dataset.bpm; sync(); });
+document.addEventListener('keydown', e => { if(e.code === 'Space' && e.target.tagName !== 'INPUT'){ e.preventDefault(); bezi ? $('stop').click() : $('start').click(); } });
+sync();
+})();
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import Aplikace from '../../../../components/Aplikace.astro';
 import Otazka from '../../../../components/Otazka.astro';
 
 Studijní text k laboratorní práci **Dýchání a krevní oběh v klidu a po zátěži** pro biologický seminář. Dýchací a cévní soustava pracují jako jeden zásobovací řetězec: plíce přivedou kyslík ke krvi, srdce ho rozveze po těle a oxid uhličitý dopraví zpět. Při zátěži musí řetězec zrychlit během několika sekund. Jak to zvládne a jak to změříme bez laboratorních přístrojů?
@@ -172,6 +173,12 @@ Pracující sval spotřebuje několikanásobně víc kyslíku a vyrobí víc CO<
 Po skončení zátěže tep nejdřív rychle klesá (první 1–2 minuty) a pak pomaleji. Trénovaní lidé se obvykle zotavují rychleji. **Křivka zotavení** proto řekne o reakci těla víc než jedno číslo.
 
 **Jak navrhnout měření (úkol 3).** Měníme jen jednu věc, zátěž (**nezávislá proměnná**). Měříme TF, DF a TK (**závislé proměnné**). Všechno ostatní držíme stejné: poloha při měření, druh a tempo zátěže, časy měření, způsob počítání (**kontrolované proměnné**). Předpověď má být měřitelná: ne „tep stoupne“, ale „tep stoupne aspoň o 30 min⁻¹ a do 3 minut klesne k původní hodnotě“.
+
+### Metronom a časovač zotavení
+
+Aplikace drží tempo dřepů (80 úderů za minutu, střídavě „dolů“ a „nahoru“, 30 dřepů za 45 s) a hned po zátěži odměřuje časy měření podle protokolu. Zvukem ohlásí začátek a konec každého počítání tepu (vysoký dvojtón) a dechů (hluboký tón), takže se trojice nemusí dívat na hodinky. Má i volný metronom a režim pomalého dýchání pro další pokusy. Spouští se tlačítkem Start nebo mezerníkem.
+
+<Aplikace src="/aplikace/metronom-zatez/" title="Metronom a časovač zotavení" vyska={720} stahnout="metronom-zatez.html" />
 
 ## 6 K myšlenkovému pokusu
 
