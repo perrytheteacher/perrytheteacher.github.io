@@ -96,6 +96,13 @@ Kapitola [Cévní a dýchací soustava – BS](/biologie/antropologie/04-cevni-d
 | tři metody měření TF | Která metoda měření tepu je nejspolehlivější? | stopky, tonometr, hodinky nebo aplikace | srovnání metod, systematická chyba |
 | krev pod mikroskopem | Jak rozlišíme krevní buňky? | trvalé preparáty krevního nátěru, mikroskop | žádné odběry krve od žáků |
 
+## Srdeční ozvy: schéma a aplikace
+
+- V kapitole je schéma pěti míst poslechu (A, P, E, T, M) a aplikace [Srdeční ozvy](/aplikace/srdecni-ozvy/) se syntetickým modelem zvuku: volba místa poslechu mění poměr hlasitosti 1. a 2. ozvy, posuvník tepu ukazuje zkracování diastoly a volba pomalého dýchání předvádí fyziologické rozštěpení 2. ozvy (nejlépe v bodě P).
+- **Doporučený postup:** nejdřív 3–5 min s aplikací (sluchátka nebo reproduktor, vyhledat poměr ozev v M a A), pak poslech fonendoskopem na vlastním hrudníku přes tenké tričko.
+- **Model není nahrávka:** časování systoly je přibližné (lineární pokles s tepem), barva zvuku je zjednodušená. Na nízkých tónech reproduktorů notebooků se zvuk ztrácí, proto je výchozí volba „zvuk pro reproduktory“ s vyššími tóny.
+- **Miskoncepce:** „ozvy vydává stah svalu“ (ne, zavírání chlopní a rozkmitání krve a stěn); „místa poslechu jsou přímo nad chlopněmi“ (ne, zvuk se nese po proudu krve); „rozštěpená 2. ozva = vada“ (při nádechu u mladých fyziologické).
+
 ## Box breathing (doplňující pokus)
 
 - Aplikace [Box breathing](/aplikace/box-breathing/) vede dech animovaným čtvercem; přednastaveno 4–4–4–4, prodloužený výdech 4–6 a 5–5. Žáci si zapisují tep a napětí 1–10 před a po.
