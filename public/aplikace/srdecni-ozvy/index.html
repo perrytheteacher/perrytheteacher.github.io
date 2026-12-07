@@ -17,6 +17,7 @@ button{font:inherit;font-size:.9rem;padding:6px 12px;border:1px solid var(--line
 button:hover{background:#f1f3f5}
 button.hlavni{background:var(--modra);color:#fff;border-color:var(--modra);font-weight:600}
 button.aktivni{background:#1f2328;color:#fff;border-color:#1f2328}
+button.rezim{font-size:.82rem;padding:3px 10px;border-radius:14px}
 .telo{display:flex;flex-direction:column;gap:12px}
 @media (min-width:560px){.telo{flex-direction:row;align-items:stretch}.levy{flex:1.25 1 0}.pravy{flex:1 1 0}}
 .karta{border:1px solid var(--line);border-radius:10px;padding:12px}
@@ -62,7 +63,9 @@ svg#mapa .bod.vybrany{fill-opacity:.55;stroke-width:4}
       <div class="ozva s2" id="o2"><b>2. ozva</b><br>zavírají se poloměsíčité chlopně, začíná <b>diastola</b></div>
     </div>
     <div class="cisla" id="cisla"></div>
-    <label class="zaskrt"><input type="checkbox" id="reproduktor" checked> zvuk pro reproduktory (vyšší tóny; pro sluchátka vypni)</label>
+    <div class="lista" style="margin-top:8px;font-size:.88rem"><span>Zvuk pro:</span>
+      <button class="rezim" data-zvuk="mob">mobil</button><button class="rezim" data-zvuk="rep">reproduktor</button><button class="rezim" data-zvuk="sl">sluchátka</button></div>
+    <p class="male" style="margin-top:4px">Malé reproduktory nepřehrají hluboké tóny, proto mobil hraje ozvy výš. Na iPhonu zkontroluj hlasitost; pokud zvuk nejde, vypni tichý režim.</p>
     <label class="zaskrt"><input type="checkbox" id="dychani"> pomalé dýchání: rozštěpení 2. ozvy při nádechu</label>
     <div class="dech" id="dech"></div>
   </div>
@@ -116,6 +119,23 @@ svg#mapa .bod.vybrany{fill-opacity:.55;stroke-width:4}
 <script>
 (() => {
 const $ = id => document.getElementById(id);
+// odemčení zvuku na mobilech: iOS přepínač ticha a první dotyk
+function odemkni(c){
+  try { if(navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+  try {
+    if(!window._ticho){
+      const sr = 8000, n = 800, b = new ArrayBuffer(44 + n*2), v = new DataView(b);
+      const w = (o, s) => { for(let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      w(0,'RIFF'); v.setUint32(4, 36 + n*2, true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+      v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
+      const a = new Audio(URL.createObjectURL(new Blob([b], {type:'audio/wav'}))); a.loop = true; a.setAttribute('playsinline',''); window._ticho = a;
+    }
+    window._ticho.play().catch(() => {});
+  } catch(e){}
+  try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch(e){}
+}
+function ztlum(){ try { window._ticho && window._ticho.pause(); } catch(e){} }
+
 const carka = x => String(x).replace('.', ',');
 const BODY = {
   A:{n:'A – aortální oblast', t:'2. mezižebří vpravo u hrudní kosti. Hlasitější je 2. ozva (zavírá se aortální chlopeň).', g1:.5, g2:1, rozst:.3},
@@ -124,11 +144,12 @@ const BODY = {
   T:{n:'T – trojcípá chlopeň', t:'4.–5. mezižebří vlevo u dolního okraje hrudní kosti. Hlasitější je 1. ozva.', g1:1, g2:.55, rozst:0},
   M:{n:'M – hrot srdce (dvojcípá chlopeň)', t:'5. mezižebří v levé střední čáře klíční. 1. ozva je výrazně hlasitější. Tady začni.', g1:1, g2:.45, rozst:0}
 };
+let zvuk = (window.matchMedia && matchMedia('(pointer:coarse)').matches) ? 'mob' : 'rep';
 let bod = 'M', ctx = null, bezi = false, raf = 0, interval = 0, dalsi = 0, t0 = 0, udalosti = [];
 function audio(){ if(!ctx){ const A = window.AudioContext || window.webkitAudioContext; ctx = new A(); } if(ctx.state === 'suspended') ctx.resume(); return ctx; }
 function systola(tf){ return Math.max(0.16, 0.50 - 0.0021 * tf); }   // interval 1.–2. ozva, přibližný model
 function ozva(t, druh, g){
-  const c = audio(), k = $('reproduktor').checked ? 2.4 : 1, hl = +$('hl').value / 100 * g;
+  const c = audio(), k = {sl:1, rep:2.4, mob:6}[zvuk], hl = +$('hl').value / 100 * g * (zvuk === 'mob' ? 1.4 : 1);
   const slozky = druh === 1 ? [[42,1,0.11],[68,.7,0.09],[105,.45,0.07]] : [[60,1,0.07],[95,.7,0.06],[150,.4,0.05]];
   const out = c.createGain(); out.gain.value = hl; out.connect(c.destination);
   for(const [f,a,d] of slozky){
@@ -212,11 +233,13 @@ $('tf').addEventListener('input', cisla); $('hl').addEventListener('input', cisl
 document.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { $('tf').value = b.dataset.tf; cisla(); });
 function vyberBod(k){ bod = k; document.querySelectorAll('#mapa .bod').forEach(c => c.classList.toggle('vybrany', c.dataset.bod === k)); $('popis').innerHTML = '<b>' + BODY[k].n + '</b><br>' + BODY[k].t; }
 document.querySelectorAll('#mapa .bod').forEach(c => c.addEventListener('click', () => vyberBod(c.dataset.bod)));
-function start(){ const c = audio(); bezi = true; t0 = c.currentTime; dalsi = c.currentTime + 0.15; udalosti = []; $('start').textContent = '■ Zastavit'; interval = setInterval(() => { if(bezi) planuj(); }, 100); raf = requestAnimationFrame(kresli); }
-function stop(){ bezi = false; cancelAnimationFrame(raf); clearInterval(interval); if(ctx){ ctx.close(); ctx = null; } $('start').textContent = '▶ Přehrát'; $('o1').classList.remove('zni'); $('o2').classList.remove('zni'); }
+function start(){ const c = audio(); odemkni(c); bezi = true; t0 = c.currentTime; dalsi = c.currentTime + 0.15; udalosti = []; $('start').textContent = '■ Zastavit'; interval = setInterval(() => { if(bezi) planuj(); }, 100); raf = requestAnimationFrame(kresli); }
+function stop(){ bezi = false; cancelAnimationFrame(raf); clearInterval(interval); if(ctx){ ctx.close(); ctx = null; } ztlum(); $('start').textContent = '▶ Přehrát'; $('o1').classList.remove('zni'); $('o2').classList.remove('zni'); }
 $('start').onclick = () => bezi ? stop() : start();
 document.addEventListener('keydown', e => { if(e.code === 'Space' && e.target.tagName !== 'INPUT'){ e.preventDefault(); $('start').click(); } });
-vyberBod('M'); cisla(); velikost(); uvod();
+function vyberZvuk(z){ zvuk = z; document.querySelectorAll('[data-zvuk]').forEach(b => b.classList.toggle('aktivni', b.dataset.zvuk === z)); }
+document.querySelectorAll('[data-zvuk]').forEach(b => b.onclick = () => vyberZvuk(b.dataset.zvuk));
+vyberZvuk(zvuk); vyberBod('M'); cisla(); velikost(); uvod();
 })();
 </script>
 </body>

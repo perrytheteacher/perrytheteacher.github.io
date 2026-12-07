@@ -122,6 +122,23 @@ button:disabled{opacity:.5;cursor:default}
 <script>
 (() => {
 const $ = id => document.getElementById(id);
+// odemčení zvuku na mobilech: iOS přepínač ticha a první dotyk
+function odemkni(c){
+  try { if(navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+  try {
+    if(!window._ticho){
+      const sr = 8000, n = 800, b = new ArrayBuffer(44 + n*2), v = new DataView(b);
+      const w = (o, s) => { for(let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      w(0,'RIFF'); v.setUint32(4, 36 + n*2, true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+      v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
+      const a = new Audio(URL.createObjectURL(new Blob([b], {type:'audio/wav'}))); a.loop = true; a.setAttribute('playsinline',''); window._ticho = a;
+    }
+    window._ticho.play().catch(() => {});
+  } catch(e){}
+  try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch(e){}
+}
+function ztlum(){ try { window._ticho && window._ticho.pause(); } catch(e){} }
+
 const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
 let ctx = null, rezim = 'zatez', bezi = false, raf = 0, wake = null, casovace = [];
 function audio(){ if(!ctx){ const A = window.AudioContext || window.webkitAudioContext; ctx = new A(); } if(ctx.state === 'suspended') ctx.resume(); return ctx; }
@@ -242,7 +259,7 @@ function smycka(){
 }
 let interval = 0;
 $('start').onclick = () => {
-  audio(); bezi = true; casovace = []; fazeZ = '';
+  odemkni(audio()); bezi = true; casovace = []; fazeZ = '';
   $('start').disabled = true; $('stop').disabled = false;
   document.querySelectorAll('.zalozka, #bocni-volny input, #bocni-dech input, #odpocet3').forEach(x => x.disabled = true);
   if(rezim === 'zatez') startZatez(); else if(rezim === 'volny') startVolny(); else startDech();
@@ -253,7 +270,7 @@ $('start').onclick = () => {
 function zastav(){
   bezi = false; cancelAnimationFrame(raf); clearInterval(interval); casovace.forEach(clearTimeout); casovace = [];
   if(ctx){ ctx.close(); ctx = null; }
-  spi();
+  spi(); ztlum();
   $('start').disabled = false; $('stop').disabled = true;
   document.querySelectorAll('.zalozka, #bocni-volny input, #bocni-dech input, #odpocet3').forEach(x => x.disabled = false);
 }
