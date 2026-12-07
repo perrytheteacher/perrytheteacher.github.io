@@ -96,6 +96,15 @@ Kapitola [Cévní a dýchací soustava – BS](/biologie/antropologie/04-cevni-d
 | tři metody měření TF | Která metoda měření tepu je nejspolehlivější? | stopky, tonometr, hodinky nebo aplikace | srovnání metod, systematická chyba |
 | krev pod mikroskopem | Jak rozlišíme krevní buňky? | trvalé preparáty krevního nátěru, mikroskop | žádné odběry krve od žáků |
 
+## Box breathing (doplňující pokus)
+
+- Aplikace [Box breathing](/aplikace/box-breathing/) vede dech animovaným čtvercem; přednastaveno 4–4–4–4, prodloužený výdech 4–6 a 5–5. Žáci si zapisují tep a napětí 1–10 před a po.
+- **Návrh pokusu (20–25 min):** box breathing × prodloužený výdech × kontrola (klidné sezení), každá varianta 3 min, mezi nimi 2 min normálního dýchání; pořadí v trojicích střídat (vyrovnání vlivu postupného zklidnění). Data třídy porovnat podle rozdílu před–po.
+- **Očekávání:** tep během pomalého dýchání kolísá s dechem (respirační sinusová arytmie); po cvičení často mírně nižší tep a napětí, ale u kontroly obvykle také. Rozdíl variant bývá menší než variabilita mezi žáky, což je dobrý materiál k diskusi o síle důkazů.
+- **Miskoncepce:** „zadržení dechu okysličí krev“ (ne, saturace se nezvýší, stoupá CO<sub>2</sub>); „čím hlouběji, tím lépe“ (hrozí hypokapnie a závrať); „kolísání tepu = arytmie, porucha“ (respirační sinusová arytmie je fyziologická).
+- Bezpečnost: dobrovolné, vsedě, při závrati přestat. Žáky s úzkostnými potížemi nenutit, cvičení nic neléčí.
+- Zdroje: Balban et al. 2023 (Cell Rep Med), Fincham et al. 2023 (Sci Rep, metaanalýza), Zaccaro et al. 2018 (Front Hum Neurosci).
+
 ## Obrázky a zdroje
 
 - Ilustrace dýchacích soustav živočichů a snímky měření jsou ilustrační (generované) a anatomicky zjednodušené; popisky v kapitole na to upozorňují. U snímku s oxymetrem není přístroj nasazený na prst, v popisku je správný postup.

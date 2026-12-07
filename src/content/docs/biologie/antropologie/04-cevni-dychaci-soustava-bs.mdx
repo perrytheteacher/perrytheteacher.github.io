@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 import Aplikace from '../../../../components/Aplikace.astro';
 import Otazka from '../../../../components/Otazka.astro';
 
@@ -36,6 +36,7 @@ Jak dýchací a cévní soustava společně zvýší přísun kyslíku ke svalů
 | 9 – Harveyho pokus | [3 Srdce a krevní oběh](#3-srdce-a-krevní-oběh) |
 | 10 – Myšlenkový pokus | [6 K myšlenkovému pokusu](#6-k-myšlenkovému-pokusu) |
 | Závěr – hodnoty tlaku | [4 Jak správně měřit](#4-jak-správně-měřit) |
+| Doplňující pokus – řízené dýchání | [7 Box breathing](#7-box-breathing-co-dělá-řízené-dýchání-s-tělem) |
 
 ## 1 Jak dýchají živočichové
 
@@ -186,6 +187,49 @@ Aplikace drží tempo dřepů (80 úderů za minutu, střídavě „dolů“ a �
 
 Pro ověření použij spolehlivé zdroje, například lékařskou wiki [WikiSkripta](https://www.wikiskripta.eu/) nebo [MSD Manual](https://www.msdmanuals.com/). Hledej heslo **ortostatická hypotenze**. Do protokolu uveď, odkud informace máš, a odliš, co jsi předpověděl/a a co jsi zjistil/a.
 
+## 7 Box breathing: co dělá řízené dýchání s tělem
+
+**Box breathing** (dýchání do čtverce) je technika řízeného dýchání se čtyřmi stejně dlouhými fázemi, nejčastěji po 4 sekundách: nádech – zadržení – výdech – zadržení. Jeden cyklus trvá 16 s, dýcháme tedy jen asi 3,75krát za minutu místo obvyklých 12–20. Dýchání je jediná automatická funkce, kterou umíme snadno ovládat vůlí, a přes ni můžeme ovlivnit i srdce.
+
+### Proč pomalé dýchání mění tep
+
+<figure class="obrazek">
+	<img src="/obrazky/antropologie/dychani-obeh/respiracni-sinusova-arytmie.svg" alt="Schéma: křivka objemu vzduchu v plicích stoupá při nádechu a klesá při výdechu; křivka tepové frekvence ji s malým zpožděním sleduje, při nádechu stoupá a při výdechu klesá" style="max-width:760px" />
+	<figcaption>Respirační sinusová arytmie u zdravého člověka. Kolísání tepu s dechem je normální a žádoucí, nejde o poruchu rytmu. Pomalé dýchání ho zvětšuje.</figcaption>
+</figure>
+
+<Steps>
+
+1. **Respirační sinusová arytmie.** Při nádechu se tep zrychlí, při výdechu zpomalí. Při výdechu totiž silněji působí **bloudivý nerv (nervus vagus)**, parasympatický nerv, který srdce brzdí; při nádechu jeho vliv slábne. Kolísání můžeš nahmatat sám: počítej tep při pomalém dýchání a všimni si, že se v rytmu dechu mění.
+
+2. **Variabilita srdeční frekvence (HRV).** Zdravé srdce netluče jako metronom, intervaly mezi stahy se neustále mírně mění. Větší variabilita v klidu obvykle znamená, že parasympatikus pracuje dobře. Pomalé dýchání kolem 6 dechů za minutu kolísání tepu výrazně zvětšuje, protože se při něm sčítá vliv dýchání a **baroreflexu** (regulace tlaku přes tlakové receptory v tepnách).
+
+3. **Výdech jako brzda.** Protože srdce zpomaluje hlavně při výdechu, techniky s **prodlouženým výdechem** posouvají rovnováhu autonomní nervové soustavy k parasympatiku („klid a trávení“) a od sympatiku („útok nebo útěk“). Box breathing má výdech stejně dlouhý jako nádech, jeho účinek stojí spíš na celkovém zpomalení dechu a soustředění na rytmus.
+
+4. **Oxid uhličitý.** Krátké zadržení dechu na 4 s je bezpečné; CO<sub>2</sub> v krvi mírně stoupne a dýchání se tím přirozeně zpomalí. Opačný problém nastane, když člověk dýchá pomalu, ale **příliš zhluboka**: vydýchá moc CO<sub>2</sub> (hypokapnie), cévy v mozku se zúží a přijde závrať nebo mravenčení rukou a kolem úst. Proto dýcháme klidně, nosem a bez přehánění hloubky.
+
+</Steps>
+
+### Co říkají výzkumy
+
+- V randomizované studii Stanfordovy univerzity (Balban et al., 2023) cvičilo 108 dobrovolníků měsíc denně 5 minut: buď všímavou meditaci, nebo jednu ze tří dechových technik, mezi nimi i box breathing. Všechny tři dechové techniky snížily úzkost a zlepšily náladu; nejvíc se nálada zlepšila a dechová frekvence klesla u **cyklického povzdechu** s prodlouženým výdechem, dechová cvičení jako celek předčila meditaci.
+- Souhrnné analýzy řady menších studií ukazují, že řízené dýchání stres a úzkost **mírně** snižuje. Účinek je malý až střední, studie jsou často krátké, s malými skupinami a účastníci vědí, co cvičí, takže část účinku může jít na vrub očekávání.
+- Okamžitý pokles tepu a pocit uvolnění během cvičení jsou dobře doložené. Tvrzení o dlouhodobém vlivu na zdraví (tlak, imunita, „detox“) z nich ale automaticky neplyne.
+
+### Vyzkoušej sám
+
+Aplikace vede dech animovaným čtvercem a zvukem. Kromě box breathingu umí i variantu s prodlouženým výdechem a rovnoměrné dýchání 5–5. Do tabulky si zapíšeš tep a pocit napětí před cvičením a po něm.
+
+<Aplikace src="/aplikace/box-breathing/" title="Box breathing – řízené dýchání" vyska={680} stahnout="box-breathing.html" />
+
+**Jak z toho udělat pokus:** porovnej 3 minuty box breathingu se 3 minutami prodlouženého výdechu a s **kontrolou** (3 minuty klidného sezení bez řízeného dýchání). Pořadí ve třídě střídejte, mezi variantami pár minut normálně dýchejte. Měř tep před a po (30 s × 2) a napětí na škále 1–10. Které rozdíly jsou větší než rozdíly mezi dvěma měřeními bez cvičení?
+
+:::caution[Bezpečnost]
+Při závrati, mravenčení nebo pocitu nedostatku vzduchu přestaň a dýchej normálně. Zadržení dechu nikdy necvič ve vodě, při řízení ani vestoje, když se ti točí hlava. Dechová cvičení nenahrazují léčbu úzkosti ani jiných potíží.
+:::
+
+**Zdroje:** Balban M. Y. et al.: Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine 4 (2023), 100895. Fincham G. W. et al.: Effect of breathwork on stress and mental health: A meta-analysis of randomised-controlled trials. Scientific Reports 13 (2023), 432. Zaccaro A. et al.: How breath-control can change your life: a systematic review on psycho-physiological correlates of slow breathing. Frontiers in Human Neuroscience 12 (2018), 353.
+
 ## Shrnutí
 
 - Dýchací orgány zvětšují plochu pro **difúzi** plynů: povrch těla, žábry, plášťová dutina, plicní vaky, vzdušnice, plíce. Ptáci mají jednosměrný průtok vzduchu plícemi díky vzdušným vakům.
@@ -197,6 +241,7 @@ Pro ověření použij spolehlivé zdroje, například lékařskou wiki [WikiSkr
 - Žilní chlopně pustí krev jen k srdci (Harvey, 1628).
 - Při zátěži stoupá TF, tepový objem, srdeční výdej, systolický TK a ventilace; diastolický TK a SpO<sub>2</sub> se mění málo.
 - Spolehlivé měření = stejný postup, klid před měřením, opakování, skryté počítání dechů.
+- Pomalé řízené dýchání (box breathing, prodloužený výdech) zvětšuje kolísání tepu s dechem a posiluje vliv bloudivého nervu; stres snižuje mírně, část účinku může být očekávání.
 
 ## Procvičování
 
@@ -256,6 +301,13 @@ Pro ověření použij spolehlivé zdroje, například lékařskou wiki [WikiSkr
 	vysvetleni="Chlopně pouštějí krev jen směrem k srdci. Proti nim krev neprotlačíš, nahromadí se před chlopní."
 />
 
+<Otazka
+	zadani="Při pomalém dýchání si nahmatáš tep. Kdy bude nejrychlejší?"
+	moznosti={["na konci výdechu", "během nádechu", "pořád stejný, srdce na dech nereaguje", "jen při zadržení dechu"]}
+	spravne={1}
+	vysvetleni="Respirační sinusová arytmie: při nádechu slábne brzdící vliv bloudivého nervu a tep se zrychlí, při výdechu se zase zpomalí."
+/>
+
 ## Kritické myšlení
 
 <details>
@@ -274,6 +326,12 @@ Ne. Data ukazují souvislost (korelaci), ne příčinu. Sportovat mohou častěj
 <summary>Spolužák tvrdí: „Tepny vedou okysličenou krev, žíly odkysličenou.“ Kde má pravdu a kde ne?</summary>
 
 Platí to jen pro velký oběh. V malém oběhu je to naopak: plicní tepna vede odkysličenou krev do plic, plicní žíly okysličenou krev zpět. Správné pravidlo je podle směru: tepna vede krev ze srdce, žíla do srdce. Liší se i stavbou: tepny mají silnou svalovou a pružnou stěnu, protože snášejí vysoký tlak, žíly tenčí stěnu a chlopně.
+</details>
+
+<details>
+<summary>Po 3 minutách box breathingu ti klesl tep o 6 tepů za minutu. Dokazuje to, že box breathing uklidňuje?</summary>
+
+Samo o sobě ne. Tep klesá i při obyčejném klidném sezení, protože se tělo po příchodu a rozhovoru postupně zklidňuje; mohl to být i rozdíl daný nepřesným počítáním (± několik tepů). Potřebuješ kontrolu: stejně dlouhé sezení bez řízeného dýchání, ideálně ve střídaném pořadí a u více lidí. Pocit napětí navíc ovlivní očekávání: kdo věří, že ho cvičení uklidní, to tak spíš i ohodnotí. Teprve když je pokles po cvičení opakovaně větší než po kontrole, můžeš mluvit o účinku.
 </details>
 
 <Aside type="tip" title="Pro učitele">
