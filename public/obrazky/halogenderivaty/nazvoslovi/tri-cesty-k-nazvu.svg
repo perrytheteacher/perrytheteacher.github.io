@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="Tři cesty k názvu: substituční název chlorethan pojmenuje celý řetězec, radikálový název ethylchlorid vznikne odstřižením chloru od zbytku ethyl, triviální název chloroform se učí zpaměti." font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<rect width="960" height="360" fill="#fff"/>
+<rect x="20" y="12" width="290" height="330" rx="14" fill="none" stroke="#1f5f8b" stroke-width="2"/>
+<text x="165" y="44" text-anchor="middle" font-size="22" font-weight="700" fill="#1f5f8b">Substituční název</text>
+<rect x="340" y="12" width="290" height="330" rx="14" fill="none" stroke="#8a4b00" stroke-width="2"/>
+<text x="485" y="44" text-anchor="middle" font-size="22" font-weight="700" fill="#8a4b00">Radikálový název</text>
+<rect x="660" y="12" width="290" height="330" rx="14" fill="none" stroke="#3d6b2f" stroke-width="2"/>
+<text x="805" y="44" text-anchor="middle" font-size="22" font-weight="700" fill="#3d6b2f">Triviální název</text>
+<text x="165" y="78" text-anchor="middle" font-size="16" fill="#444">pojmenuj celý řetězec</text>
+<rect x="58" y="104" width="214" height="52" rx="8" fill="none" stroke="#1f5f8b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="165" y="140" text-anchor="middle" font-size="26">CH<tspan baseline-shift="sub" font-size="70%">3</tspan>–CH<tspan baseline-shift="sub" font-size="70%">2</tspan>–Cl</text>
+<text x="165" y="190" text-anchor="middle" font-size="18">řetězec 2 C → <tspan font-weight="700">ethan</tspan></text>
+<text x="165" y="218" text-anchor="middle" font-size="18">halogen = předpona <tspan font-weight="700">chlor-</tspan></text>
+<text x="165" y="275" text-anchor="middle" font-size="26" font-weight="700" fill="#1f5f8b">chlorethan</text>
+<text x="165" y="312" text-anchor="middle" font-size="15" fill="#444">alkohol: koncovka -ol (ethanol)</text>
+<text x="485" y="78" text-anchor="middle" font-size="16" fill="#444">„odstřihni“ skupinu od zbytku R</text>
+<text x="460" y="140" text-anchor="end" font-size="26">CH<tspan baseline-shift="sub" font-size="70%">3</tspan>–CH<tspan baseline-shift="sub" font-size="70%">2</tspan></text>
+<line x1="477" y1="106" x2="477" y2="160" stroke="#8a4b00" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="477" y="104" text-anchor="middle" font-size="18" fill="#8a4b00">✂</text>
+<text x="495" y="140" font-size="26">Cl</text>
+<text x="415" y="190" text-anchor="middle" font-size="18">zbytek R</text><text x="415" y="214" text-anchor="middle" font-size="18" font-weight="700">ethyl</text>
+<text x="485" y="214" text-anchor="middle" font-size="20">+</text>
+<text x="555" y="190" text-anchor="middle" font-size="18">třída</text><text x="555" y="214" text-anchor="middle" font-size="18" font-weight="700">chlorid</text>
+<text x="485" y="275" text-anchor="middle" font-size="26" font-weight="700" fill="#8a4b00">ethylchlorid</text>
+<text x="485" y="312" text-anchor="middle" font-size="15" fill="#444">alkohol: ethyl + alkohol = ethylalkohol</text>
+<text x="805" y="78" text-anchor="middle" font-size="16" fill="#444">nelze složit – učí se jako dvojice</text>
+<text x="805" y="140" text-anchor="middle" font-size="26">CHCl<tspan baseline-shift="sub" font-size="70%">3</tspan></text>
+<text x="805" y="190" text-anchor="middle" font-size="18">systematicky trichlormethan</text>
+<text x="805" y="218" text-anchor="middle" font-size="18">ale běžně se říká</text>
+<text x="805" y="275" text-anchor="middle" font-size="26" font-weight="700" fill="#3d6b2f">chloroform</text>
+<text x="805" y="312" text-anchor="middle" font-size="15" fill="#444">další: glycerol, DDT, yperit</text>
+</svg>

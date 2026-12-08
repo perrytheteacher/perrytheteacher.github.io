@@ -10,6 +10,10 @@ Uhlovodíky, deriváty uhlovodíků, reakce organických sloučenin.
 
 ## Kapitoly
 
+**Halogenderiváty**
+
+1. [Názvosloví halogenderivátů a alkoholů](/chemie/organicka-chemie/halogenderivaty/01-nazvoslovi-halogenderivatu-a-alkoholu/)
+
 **Hydroxysloučeniny**
 
 1. [Alkoholy – názvosloví](/chemie/organicka-chemie/hydroxysloucheniny/01-alkoholy-nazvoslovi/)
