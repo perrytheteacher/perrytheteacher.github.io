@@ -12,7 +12,7 @@ Uhlovodíky, deriváty uhlovodíků, reakce organických sloučenin.
 
 **Halogenderiváty**
 
-1. [Názvosloví halogenderivátů a alkoholů](/chemie/organicka-chemie/halogenderivaty/01-nazvoslovi-halogenderivatu-a-alkoholu/)
+1. [Názvosloví halogenderivátů, alkoholů, etherů a sirných derivátů](/chemie/organicka-chemie/halogenderivaty/01-nazvoslovi-halogenderivatu-a-alkoholu/)
 
 **Hydroxysloučeniny**
 
