@@ -108,6 +108,7 @@ export default defineConfig({
 							],
 						},
 						oblast('Biochemie', 'chemie/biochemie'),
+						oblast('Chemický seminář (CHS)', 'chemie/chemicky-seminar'),
 					],
 				},
 				{
