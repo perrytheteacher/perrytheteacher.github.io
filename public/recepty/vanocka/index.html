@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recept na kynutou vánočku s rozinkami v rumu, vlašskými ořechy a mandlemi.">
+  <title>Vánočka | Perry the Teacher</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffcf5;
+      --ink: #29251f;
+      --accent: #6f3029;
+      --line: #dfd1bd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.05rem/1.65 system-ui, sans-serif;
+    }
+    main {
+      width: min(100% - 2.5rem, 68rem);
+      margin: 0 auto;
+      padding: clamp(2rem, 6vw, 5rem) 0;
+    }
+    header { border-block: 1px solid var(--line); padding-block: 1.2rem; }
+    h1, h2, h3 { font-family: Georgia, serif; line-height: 1.2; color: var(--accent); }
+    h1 { font-size: clamp(3rem, 10vw, 6rem); margin: 0 0 .85rem; }
+    h2 { font-size: 2rem; margin: 0 0 1rem; }
+    h3 { font-size: 1.3rem; margin: 0 0 .4rem; }
+    p { margin: 0 0 1rem; }
+    dl { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin: 0; }
+    dt { font-weight: 700; }
+    dd { margin: 0; }
+    .recipe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.75rem; margin-top: 2rem; }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+    ul li { margin-bottom: .35rem; }
+    ol li { padding-left: .35rem; margin-bottom: 1.3rem; }
+    ol li::marker { color: var(--accent); font-weight: 700; }
+    .tips { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1.5rem; }
+    @media (max-width: 46rem) {
+      .recipe { grid-template-columns: 1fr; gap: 1.35rem; }
+    }
+    @media print {
+      body { background: white; color: black; font-size: 10.5pt; }
+      main { width: auto; padding: 0; }
+      h1 { font-size: 30pt; }
+      h2 { font-size: 17pt; }
+      h3 { font-size: 12pt; }
+      h2, h3 { break-after: avoid; }
+      .recipe { display: block; }
+      .ingredients { margin-bottom: 1rem; }
+      ol li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Vánočka</h1>
+      <dl>
+        <div><dt>Příprava</dt><dd>55 minut</dd></div>
+        <div><dt>Kynutí</dt><dd>až 4½ hodiny</dd></div>
+        <div><dt>Pečení</dt><dd>60 minut</dd></div>
+      </dl>
+    </header>
+
+    <div class="recipe">
+      <section class="ingredients" aria-labelledby="suroviny">
+        <h2 id="suroviny">Suroviny</h2>
+        <p>Všechny suroviny by měly mít pokojovou teplotu.</p>
+        <ul>
+          <li>500 g prosáté polohrubé mouky</li>
+          <li>120 g krystalového cukru</li>
+          <li>100 g rozpuštěného másla</li>
+          <li>1 lžíce rozpuštěného sádla</li>
+          <li>1 kostka droždí (42 g)</li>
+          <li>1 vejce a 1 žloutek navíc</li>
+          <li>250 ml mléka</li>
+          <li>¼ lžičky soli</li>
+          <li>hrst rozinek naložených v rumu</li>
+          <li>hrst vlašských ořechů</li>
+          <li>hrst sekaných mandlí na posypání</li>
+          <li>1 rozšlehané vejce na potření</li>
+        </ul>
+        <p>Připravte si také 2 dřevěné špejle.</p>
+      </section>
+
+      <section aria-labelledby="postup">
+        <h2 id="postup">Postup</h2>
+        <ol>
+          <li>
+            <h3>Všechno sem!</h3>
+            <p>Droždí rozdrobte do velké mísy a se lžící cukru rozmíchejte do tekutého stavu. Přilijte trochu mléka, potom i vejce a žloutek. Promíchejte. Postupně přidejte máslo, sádlo, sůl, mouku, zbytek cukru a teprve pak i zbylé mléko.</p>
+          </li>
+          <li>
+            <h3>Opřete se do toho</h3>
+            <p>Hmotu propracujte nejprve vařečkou. Pak vyklopte na vál a hněťte rukama asi 10 minut. Dejte si načas, chvíli trvá, než mouka absorbuje vše tak, jak má. Teprve pak se ukáže, zda těsto lepí (podsypte moukou), nebo je málo pružné (podlijte lžičkou oleje). Pokud nemusíte, nepřidávejte nic.</p>
+          </li>
+          <li>
+            <h3>Kynutí – jděte do kina</h3>
+            <p>Vytvarujte bochánek, vraťte do mísy a přikryjte utěrkou. Nechte kynout na ne příliš teplém nevětraném místě 3–4 hodiny. Vyjměte a znovu prohněťte. Zároveň zapracujte ořechy a rozinky (ty ale velmi jemně – naložené plody mají tendenci se rozpadat).</p>
+          </li>
+          <li>
+            <h3>Cop ze čtyř, nebo ze tří?</h3>
+            <p>Teď těsto rozdělte nožem na 8 nebo 9 stejně velkých bochánků. Počet záleží na tom, zda ovládáte pletení copu ze 4 pramenů. Pokud ano, bochánků je 9 (4 + 3 + 2). Pokud ne, nevadí – upleťte klasický cop ze 3. Je jednodušší, i když méně pevný. Pak potřebujete 8 bochánků (3 + 3 + 2). Vyválejte je rukama na stejně dlouhé prameny.</p>
+          </li>
+          <li>
+            <h3>Pletení k spletení</h3>
+            <p>Začněte plést vždycky od středu směrem ke koncům, aby se prameny nevytahovaly a neměnily délku. Spodní patro pleťte tak, aby výsledek vypadal pravidelně hlavně z boku, který bude vidět. Konce zahněte dospod. Přeneste na plech a hřbetem ruky zploštěte svrchu po celé délce. Tak vytvoříte plochu, která ponese další patro. Upleťte ho, položte a opět lehce zploštěte. Konce posledního pletence zastrčte až pod samý spodek vánočky. Na závěr zapíchněte do vánočky dvě špejle šikmo proti sobě, aby se pletence při pečení neposunuly.</p>
+          </li>
+          <li>
+            <h3>Šup do trouby</h3>
+            <p>Troubu předehřejte na 220 °C. Vánočku nechte ještě 30 minut kynout na plechu. Těsně před pečením ji potřete rozšlehaným vejcem a posypte mandlemi. Pečte celkem hodinu: prvních 5–10 minut na 220 °C, dalších 25 minut na 150 °C a zbytek času na 100 °C. Po upečení nechte vánočku úplně vychladnout a pak ji pocukrujte.</p>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="tips" aria-labelledby="tipy">
+      <h2 id="tipy">Vánočka na jedničku</h2>
+      <p><strong>„Neutop mlynáře.“</strong> Většinu mléka přilévejte až po přidání mouky. Každá mouka saje trochu jinak, takže možná nespotřebujete všechno mléko z receptu.</p>
+      <p><strong>Lžíce sádla pro vláčnost.</strong> Dřív se říkalo, že správná vánočka je ze tří druhů tuku: másla, sádla a zpravidla loje. Tady k máslu stačí lžíce sádla, aby vánočka zůstala vláčná.</p>
+      <p><strong>Dejte těstu čas.</strong> Pomalé kynutí pomáhá vánočce držet tvar. Když těsto kyne příliš krátce, může při pečení nerovnoměrně popraskat.</p>
+    </section>
+  </main>
+</body>
+</html>
