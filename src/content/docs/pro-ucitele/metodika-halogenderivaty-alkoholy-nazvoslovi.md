@@ -12,7 +12,7 @@ Kapitola [Názvosloví halogenderivátů, alkoholů, etherů a sirných derivát
 
 Stáhnout: <a href="/prezentace/halogenderivaty-alkoholy-nazvoslovi/offline.html" download="halogenderivaty-alkoholy-nazvoslovi-prezentace.html">⬇ pro offline práci (HTML, i s aplikacemi)</a> · <a href="/prezentace/halogenderivaty-alkoholy-nazvoslovi/halogenderivaty-alkoholy-nazvoslovi.pdf" download>⬇ PDF</a> (snímek na stránku, všechny kroky odkryté, aplikace jako odkaz)
 
-Pro chemický seminář je kapitola i samostatně v sekci [Chemický seminář (CHS)](/chemie/chemicky-seminar/01-nazvoslovi-derivatu-uhlovodiku/) s vlastní kopií prezentace: **[▶ Prezentace pro CHS](/prezentace/chs-nazvoslovi-derivatu/)**.
+Pro chemický seminář je kapitola i samostatně v sekci [Chemický seminář (CHS)](/chemie/chemicky-seminar/01-nazvoslovi-derivatu-uhlovodiku/) s vlastní prezentací **[▶ Prezentace pro CHS](/prezentace/chs-nazvoslovi-derivatu/)** (73 snímků). Verze pro CHS má navíc soli sulfonových kyselin (sulfonany, mesylát, tosylát) a přehled významu sirných látek – odoranty, disulfidové můstky, vulkanizace, tenzidy, sulfonamidy, barviva (snímky 62–69, úloha I2).
 
 Ovládání: **F** celá obrazovka · **→ / mezerník** další krok (funguje i prezentér) · **N** poznámky pro učitele · **T** časovač aktivity · **O** přehled snímků · **B** černá obrazovka · **H** nápověda.
 :::
