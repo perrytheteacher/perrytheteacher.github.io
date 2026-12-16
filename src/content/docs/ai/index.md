@@ -13,3 +13,8 @@ Jak umělá inteligence funguje a jak ji rozumně využívat ve škole.
 - [Hodnocení písemných prací s pomocí AI](/ai/hodnoceni-pisemnych-praci-s-ai/) – kritéria před výukou, sumativní hodnocení písemky, slovní a formativní zpětná vazba, prompty ke stažení.
 
 Další články postupně doplňujeme.
+
+## Aplikace vytvořené s AI
+
+- [Vánoční pub kvíz](/vanocni-kviz/) – týmová hra na promítání: zvyky a tradice u nás i ve světě, biologie a chemie.
+- [Vánoční filmy z emotikonů](/vanocni-kviz/#filmy) – týmová hra s filmovými rébusy.
