@@ -8,6 +8,7 @@ Web: https://perrytheteacher.github.io
 - Dlaždice: `<Mrizka><Dlazdice href="/chemie/" nazev="Chemie" popis="..." ikona="chemie" barva="modra" /></Mrizka>`
 - `src/content/docs/pro-ucitele/` – metodická vrstva pro učitele
 - `public/aplikace/` – vlastní HTML aplikace (každá ve své složce se souborem `index.html`)
+- `public/vanocni-kviz/` – vánoční pub kvíz pro týmy, samostatná stránka mimo menu webu (otázky jsou v souboru `index.html` v bloku `KATEGORIE`)
 - `public/obrazky/` – obrázky (vložíte je do kapitoly zápisem `![popis](/obrazky/nazev.png)`)
 - `astro.config.mjs` – název webu a menu
 
