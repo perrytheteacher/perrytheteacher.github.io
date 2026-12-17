@@ -59,6 +59,10 @@ button:disabled{opacity:.4;cursor:default}
 .dvere.hotovo{background:var(--platno);color:var(--indigo);outline-color:transparent}
 .dvere.hotovo svg{width:4.4rem;height:4.4rem}
 .dvere .vit{font-size:1.9rem;line-height:1.2}
+.hustsi{grid-template-rows:repeat(3,minmax(0,1fr));gap:1rem}
+.hustsi .dvere{gap:.3rem;padding:.5rem 1.2rem;outline-offset:-.7rem}
+.hustsi .dvere svg{width:4.9rem;height:4.9rem}.hustsi .dvere .d{font-size:2.25rem}
+.hustsi .dvere.hotovo svg{width:3.4rem;height:3.4rem}
 .skore{display:grid;grid-template-columns:repeat(var(--s),minmax(0,1fr));gap:.6rem}
 .skore div{background:#fff;border-radius:.8rem;padding:.3rem 1rem;display:flex;align-items:center;gap:.7rem;font-size:2.3rem;font-weight:800;min-width:0}
 .skore span.j{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -119,11 +123,11 @@ sub{font-size:.7em;line-height:0}
 /* přehled */
 .pre{font-size:1.7rem}.pre h3{font-size:2.5rem;color:var(--indigo);margin:1.8rem 0 .5rem}.pre li{margin-bottom:.8rem}.pre strong{color:var(--zelena)}
 #arch{display:none}
-@media (max-aspect-ratio:1/1){html{font-size:min(2.1vw,1.5vh)}html{font-size:2vw}#app{width:100%;height:auto;min-height:100vh;margin:0}.rebus{white-space:normal;font-size:7rem}.uvod{grid-template-columns:1fr}.uvod h1{font-size:5rem}.deska{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:minmax(16rem,auto)}.skore{grid-auto-flow:row;grid-template-columns:1fr 1fr}.ot{grid-template-columns:1fr}.moz{grid-template-columns:1fr}.lista{flex-wrap:wrap}.uvod,.ot{flex:none}.svice .stojan{height:12rem}.ot h2{font-size:4rem}.lista button{font-size:2rem!important;padding:.6rem 1.2rem!important}}
+@media (max-aspect-ratio:1/1){html{font-size:min(2.1vw,1.5vh)}html{font-size:2vw}#app{width:100%;height:auto;min-height:100vh;margin:0}.rebus{white-space:normal;font-size:7rem}.uvod{grid-template-columns:1fr}.uvod h1{font-size:5rem}.deska,.hustsi{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:minmax(16rem,auto)}.skore{grid-auto-flow:row;grid-template-columns:1fr 1fr}.ot{grid-template-columns:1fr}.moz{grid-template-columns:1fr}.lista{flex-wrap:wrap}.uvod,.ot{flex:none}.svice .stojan{height:12rem}.ot h2{font-size:4rem}.lista button{font-size:2rem!important;padding:.6rem 1.2rem!important}}
 @media (prefers-reduced-motion:reduce){.plamen{animation:none}.fin .vosk{transition:none}}
 @media print{@page{size:A4 landscape;margin:10mm}html{font-size:16px}body{background:#fff;color:#000;min-height:0}#app{display:none!important}
 #arch{display:block;font:500 12pt/1.2 "Alegreya Sans",sans-serif}#arch h1{font-size:20pt;font-weight:700}#arch p{margin:2mm 0}
-#arch table{width:100%;border-collapse:collapse;table-layout:fixed}#arch th,#arch td{border:.3mm solid #000;height:11.6mm;padding:1mm 2mm;text-align:left;vertical-align:middle}#arch th{height:8mm}#arch .k{width:46mm;font-weight:800}#arch .u{width:17mm}
+#arch table{width:100%;border-collapse:collapse;table-layout:fixed}#arch th,#arch td{border:.3mm solid #000;height:10.4mm;padding:1mm 2mm;text-align:left;vertical-align:middle}#arch th{height:8mm}#arch .k{width:46mm;font-weight:800}#arch .u{width:17mm}
 #arch .pozn{font-size:8pt;color:#555}}
 :root{--vzor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2090%2090%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238fa3ea%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22rotate%280%2045%2045%29%22%3E%3Cpath%20d%3D%22M45%2045V23%22/%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2219%22%20r%3D%222%22/%3E%3Cpath%20d%3D%22M45%2033l-5-5M45%2033l5-5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2860%2045%2045%29%22%3E%3Cpath%20d%3D%22M45%2045V23%22/%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2219%22%20r%3D%222%22/%3E%3Cpath%20d%3D%22M45%2033l-5-5M45%2033l5-5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28120%2045%2045%29%22%3E%3Cpath%20d%3D%22M45%2045V23%22/%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2219%22%20r%3D%222%22/%3E%3Cpath%20d%3D%22M45%2033l-5-5M45%2033l5-5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28180%2045%2045%29%22%3E%3Cpath%20d%3D%22M45%2045V23%22/%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2219%22%20r%3D%222%22/%3E%3Cpath%20d%3D%22M45%2033l-5-5M45%2033l5-5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28240%2045%2045%29%22%3E%3Cpath%20d%3D%22M45%2045V23%22/%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2219%22%20r%3D%222%22/%3E%3Cpath%20d%3D%22M45%2033l-5-5M45%2033l5-5%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28300%2045%2045%29%22%3E%3Cpath%20d%3D%22M45%2045V23%22/%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2219%22%20r%3D%222%22/%3E%3Cpath%20d%3D%22M45%2033l-5-5M45%2033l5-5%22/%3E%3C/g%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%220%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2290%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%225%22/%3E%3C/g%3E%3C/svg%3E")}</style></head><body><main id="app"></main><section id="arch"></section>
 <script>
@@ -339,8 +343,15 @@ knihy:[
 };
 FILMY.forEach(k=>k.q.push(...DALSI_F[k.id]));
 
+// České filmové rébusy v základní hře (vybrané z filmového kvízu podle názvu)
+const VYBER = {
+pohadky:['Princezna se zlatou hvězdou','S čerty nejsou žerty','Anděl Páně','Pyšná princezna','Šíleně smutná princezna','Princ a Večernice','Byl jednou jeden král','Zlatovláska','Jak se budí princezny','O princezně Jasněnce a létajícím ševci'],
+ceskefilmy:['Pelíšky','Dívka na koštěti','Císařův pekař (Pekařův císař)','Hrátky s čertem','Tři bratři','Anděl Páně 2','Dařbuján a Pandrhola','Přání Ježíškovi','Nesmrtelná teta','Kytice']};
+const rebusy=id=>VYBER[id].map(a=>FILMY.flatMap(k=>k.q).find(q=>q.a===a));
+KATEGORIE.push({id:'pohadky',n:'České pohádky',p:'Poznáte je jen z emotikonů?',q:rebusy('pohadky')},{id:'ceskefilmy',n:'České filmy',p:'Filmové rébusy z emotikonů',q:rebusy('ceskefilmy')});
+
 const BARVY=['#c4222f','#1769c2','#16794a','#d98200','#7a35a8','#00838f','#8a4b1f','#c2297f'];
-const KVIZY={zvyky:{n:'Zvyky a věda',p:'Deset kategorií o zvycích a tradicích u nás i ve světě, s trochou biologie a chemie.',kat:KATEGORIE,roz:ROZSTREL,sl:5},
+const KVIZY={zvyky:{n:'Zvyky a věda',p:'Dvanáct kategorií: zvyky u nás i ve světě, biologie, chemie a české filmy z emotikonů.',kat:KATEGORIE,roz:ROZSTREL,sl:4},
 filmy:{n:'Filmy z emotikonů',p:'Šest kategorií vánočních filmů a pohádek. Uhodnete je jen z obrázků?',kat:FILMY,roz:ROZSTREL_F,sl:3}};
 const Q=()=>KVIZY[S.kviz]||KVIZY.zvyky, KAT=()=>Q().kat, ROZ=()=>Q().roz;
 const K=id=>KAT().find(k=>k.id===id), $=s=>document.querySelector(s);
@@ -380,6 +391,8 @@ animaky:ik(`<circle cx="32" cy="44" r="15"/><circle cx="32" cy="21" r="9"/><path
 strach:ik(`<path d="M32 56C10 42 6 30 8 21C11 9 26 8 32 20C38 8 53 9 56 21C58 30 54 42 32 56Z"/><path d="M35 18L27 30H37L29 43"/>`),
 knihy:ik(`<path d="M32 16C24 9 14 9 6 12V52C14 49 24 49 32 56C40 49 50 49 58 52V12C50 9 40 9 32 16ZM32 16V56"/><path d="${hvezda(45,30,7,3,5)}"/><path d="M13 22H25M13 30H25M13 38H25"/>`),
 koledy:ik(`<path d="M32 8C18 8 18 26 16 36Q15 44 9 48H55Q49 44 48 36C46 26 46 8 32 8ZM32 4V8M26 53A6 6 0 0 0 38 53M20 38H44"/>`+d([25,30],[32,30],[39,30]))};
+
+IKONY.pohadky=IKONY.princezny;IKONY.ceskefilmy=IKONY.komedie;
 
 /* zvuk */
 let ac;const AC=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();return ac};
@@ -457,11 +470,11 @@ uvod(){const min=Math.round((KAT().length*(S.pocet*(S.cas+32)+50)+180)/60);retur
 <div class="volby"><b>Otázek v kole</b>${volba('pocet',[2,3,4,5],S.pocet)}</div>
 <div class="volby"><b>Sada otázek</b>${volba('sada',Array.from({length:SAD()},(_,i)=>i+1),S.sada+1)}<span>každá má jiné otázky</span></div>
 <div class="volby"><b>Čas na otázku</b>${volba('sekund',[20,30,45,60],S.cas,['20 s','30 s','45 s','60 s'])}</div>
-<p class="odhad">Celá hra zabere přibližně <strong>${min} minut</strong>.</p>
+<p class="odhad">Celá hra zabere přibližně <strong>${min} minut</strong>. Skončit můžete po každém kole.</p>
 <div class="akce">${tl('start','Začít hru','hl')}${ulozena&&ulozena.tymy?tl('obnov','Pokračovat v rozehrané'):''}${tl('tisk','Vytisknout archy')}${tl('prehled','Otázky s odpověďmi')}${tl('cela','Celá obrazovka')}</div></div></div>
 <p class="ai">Tento materiál byl připraven s využitím generativní AI. Odbornou a pedagogickou kontrolu provedl Jaroslav Peřka, který odpovídá za jeho konečnou podobu.</p></div>`},
 deska(){const vse=S.por.length===KAT().length,t=naRade();return `<div class="lista"><span class="m d" style="font-size:3.4rem">${vse?'Všechna kola jsou odehraná':`Kategorii vybírá ${tecka(t)} ${esc(S.tymy[t])}`}</span>${tl('domu','Úvod','tichy')}${tl('cela','Celá obrazovka','tichy')}${S.por.length?tl('finale','Vyhlásit výsledky',vse?'hl':'tichy'):''}</div>
-<div class="deska" style="--k:${Q().sl}">${KAT().map(k=>{const h=S.por.includes(k.id);let v='';if(h){const m=Math.max(...S.tymy.map((_,t)=>body(t,k.id)));const w=S.tymy.filter((_,t)=>body(t,k.id)===m);v=`<span class="vit">${m?(w.length>2?w.length+' týmy':w.map(esc).join(', ')).replace(/^([5-8]) týmy/,'$1 týmů')+': '+bodu(m):'bez bodu'}</span>`}return `<button class="dvere ${h?'hotovo':''}" data-a="kat" data-v="${k.id}">${IKONY[k.id]}<span class="d">${k.n}</span>${v}</button>`}).join('')}</div>
+<div class="deska ${KAT().length>10?'hustsi':''}" style="--k:${Q().sl}">${KAT().map(k=>{const h=S.por.includes(k.id);let v='';if(h){const m=Math.max(...S.tymy.map((_,t)=>body(t,k.id)));const w=S.tymy.filter((_,t)=>body(t,k.id)===m);v=`<span class="vit">${m?(w.length>2?w.length+' týmy':w.map(esc).join(', ')).replace(/^([5-8]) týmy/,'$1 týmů')+': '+bodu(m):'bez bodu'}</span>`}return `<button class="dvere ${h?'hotovo':''}" data-a="kat" data-v="${k.id}">${IKONY[k.id]}<span class="d">${k.n}</span>${v}</button>`}).join('')}</div>
 <div class="skore" style="--s:${S.tymy.length>5?4:S.tymy.length}">${S.tymy.map((n,t)=>`<div>${tecka(t)}<span class="j">${esc(n)}</span><b>${celkem(t)}</b></div>`).join('')}</div>`},
 kolo(){const k=K(S.kat);return `<div class="ubrus kolo">${IKONY[k.id]}<h1>${k.n}</h1><p>${k.p}</p><p style="margin-top:2.6rem"><strong>Kdo hraje žolíka?</strong> Body z tohoto kola se mu zdvojnásobí.</p><div class="jok">${S.tymy.map((n,t)=>{const j=S.zol[t];return `<button data-a="zolik" data-v="${t}" aria-pressed="${j===S.kat}" ${j&&j!==S.kat?'disabled':''}>${tecka(t)}${esc(n)}${j&&j!==S.kat?' (použitý)':''}</button>`}).join('')}</div></div>${lista(`${S.por.length+1}. kolo z ${KAT().length}`,'První otázka')}`},
 otazka(){const q=otazky()[S.i];return `<div class="ubrus"><div class="ot"><div class="text"><h2>${q.o}</h2>${q.rebus?`<div class="rebus">${q.rebus}</div>`:''}${q.hra?tl('hraj','Přehrát znovu','hraj',q.hra):''}${q.m?moznosti(q):''}</div>

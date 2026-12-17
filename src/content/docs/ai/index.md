@@ -16,5 +16,5 @@ Další články postupně doplňujeme.
 
 ## Aplikace vytvořené s AI
 
-- [Vánoční pub kvíz](/vanocni-kviz/) – týmová hra na promítání: zvyky a tradice u nás i ve světě, biologie a chemie.
+- [Vánoční pub kvíz](/vanocni-kviz/) – týmová hra na promítání: zvyky a tradice u nás i ve světě, biologie, chemie a české filmy z emotikonů.
 - [Vánoční filmy z emotikonů](/vanocni-kviz/#filmy) – týmová hra s filmovými rébusy.
