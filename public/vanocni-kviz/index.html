@@ -45,20 +45,21 @@ button:disabled{opacity:.4;cursor:default}
 .akce button:not(.hl){font-size:1.8rem;padding:.5rem 1.1rem;border:.15rem solid var(--indigo)}
 .akce .hl{font-size:2.5rem}
 .ai{font-size:1.25rem;color:#4a5279;border-top:1px solid var(--bleda);padding-top:.5rem;margin-top:.5rem}
-.vyber{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.4rem}
-.vyber button{border:.2rem solid var(--indigo);font:700 2.1rem/1.1 Podkova,serif;padding:.8rem}
+.vyber{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.4rem}
+.vyber button{border:.2rem solid var(--indigo);font:700 2rem/1.1 Podkova,serif;padding:.8rem .4rem}
 .vyber button[aria-pressed=true]{background:var(--indigo);color:#fff}
 .rebus,.emo{font-family:EmojiKviz,"Alegreya Sans","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
 /* deska */
 .deska{display:grid;grid-template-columns:repeat(var(--k,5),minmax(0,1fr));grid-template-rows:1fr 1fr;gap:1.4rem;flex:1;min-height:0}
 .dvere{background:var(--noc);color:#fff;border:.25rem solid #fff;border-radius:1rem;outline:.15rem dashed var(--bleda);outline-offset:-.9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:.6rem}
-.dvere .d{font-size:2.4rem}
+.dvere .d{font-size:2.2rem}
 .dvere svg{width:7.8rem;height:7.8rem;flex:none}
 @media(hover:hover){.dvere:hover{border-color:var(--zlata)}}
 .dvere:focus-visible{outline:.4rem solid var(--zlata);outline-offset:.1rem}
 .dvere.hotovo{background:var(--platno);color:var(--indigo);outline-color:transparent}
 .dvere.hotovo svg{width:4.4rem;height:4.4rem}
 .dvere .vit{font-size:1.9rem;line-height:1.2}
+.nw{white-space:nowrap}
 .hustsi{grid-template-rows:repeat(3,minmax(0,1fr));gap:1rem}
 .hustsi .dvere{gap:.3rem;padding:.5rem 1.2rem;outline-offset:-.7rem}
 .hustsi .dvere svg{width:4.9rem;height:4.9rem}.hustsi .dvere .d{font-size:2.25rem}
@@ -103,7 +104,7 @@ button:disabled{opacity:.4;cursor:default}
 .res .moz li.ok{background:var(--zelena);color:#fff;border-color:var(--zelena);font-weight:800}.res .ok b{color:#fff}
 .odp{background:var(--zelena);color:#fff;border-radius:1rem;padding:1.2rem 2rem;font:700 5.4rem/1.1 Podkova,serif}
 .proc{font-size:3.4rem;line-height:1.22}
-sub{font-size:.7em;line-height:0}
+sub,sup{font-size:.7em;line-height:0}
 /* bodování */
 .bod{width:100%;border-collapse:collapse;margin:auto 0}
 .bod td{padding:.3rem .8rem;border-top:.1rem solid var(--bleda);font-size:2.6rem;vertical-align:middle}
@@ -123,7 +124,8 @@ sub{font-size:.7em;line-height:0}
 /* přehled */
 .pre{font-size:1.7rem}.pre h3{font-size:2.5rem;color:var(--indigo);margin:1.8rem 0 .5rem}.pre li{margin-bottom:.8rem}.pre strong{color:var(--zelena)}
 #arch{display:none}
-@media (max-aspect-ratio:1/1){html{font-size:min(2.1vw,1.5vh)}html{font-size:2vw}#app{width:100%;height:auto;min-height:100vh;margin:0}.rebus{white-space:normal;font-size:7rem}.uvod{grid-template-columns:1fr}.uvod h1{font-size:5rem}.deska,.hustsi{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:minmax(16rem,auto)}.skore{grid-auto-flow:row;grid-template-columns:1fr 1fr}.ot{grid-template-columns:1fr}.moz{grid-template-columns:1fr}.lista{flex-wrap:wrap}.uvod,.ot{flex:none}.svice .stojan{height:12rem}.ot h2{font-size:4rem}.lista button{font-size:2rem!important;padding:.6rem 1.2rem!important}}
+@media (max-aspect-ratio:1/1){html{font-size:min(2.1vw,1.5vh)}html{font-size:2vw}#app{width:100%;height:auto;min-height:100vh;margin:0}.rebus{white-space:normal;font-size:7rem}.uvod{grid-template-columns:1fr}.uvod h1{font-size:5rem}.deska,.nw{white-space:nowrap}
+.hustsi{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:minmax(16rem,auto)}.skore{grid-auto-flow:row;grid-template-columns:1fr 1fr}.ot{grid-template-columns:1fr}.moz{grid-template-columns:1fr}.lista{flex-wrap:wrap}.uvod,.ot{flex:none}.svice .stojan{height:12rem}.ot h2{font-size:4rem}.lista button{font-size:2rem!important;padding:.6rem 1.2rem!important}}
 @media (prefers-reduced-motion:reduce){.plamen{animation:none}.fin .vosk{transition:none}}
 @media print{@page{size:A4 landscape;margin:10mm}html{font-size:16px}body{background:#fff;color:#000;min-height:0}#app{display:none!important}
 #arch{display:block;font:500 12pt/1.2 "Alegreya Sans",sans-serif}#arch h1{font-size:20pt;font-weight:700}#arch p{margin:2mm 0}
@@ -360,16 +362,133 @@ KATEGORIE.push(
 const ROZSTREL_F = [{o:'Ve kterém roce vznikl britský němý film Santa Claus?', a:'1898', v:'Patří k nejstarším vánočním filmům a trvá jen něco přes minutu.'},
 {o:'Ve kterém roce promítali bratři Lumièrové poprvé filmy platícímu publiku?', a:'1895', v:'Stalo se to v Paříži 28. prosince, tři dny po Božím hodu vánočním.'}];
 
+// Varianta pro maturanty: otázky 1–5 tvoří sadu 1, otázky 6–10 sadu 2
+const MATURITA = [
+{ id:'m_rostliny', n:'Rostliny v zimě', p:'Anatomie a fyziologie rostlin', q:[
+ {o:'Na které vodivé pletivo hostitele se napojuje jmelí, když si bere vodu?', m:['na floem','na xylem','na kambium','na felogen'], s:1, v:'Napojuje se přeměněnými kořeny (haustorii) a bere vodu s ionty. Cukry si většinou vyrobí samo fotosyntézou.'},
+ {o:'Jaký typ fotosyntézy má vánoční kaktus?', m:['C<sub>3</sub>','C<sub>4</sub>','chemosyntézu','CAM'], s:3, v:'Průduchy otevírá v noci a CO<sub>2</sub> ukládá do vakuol jako malát. Ve dne ho uvolní pro Calvinův cyklus.'},
+ {o:'Vánoční hvězda kvete jen při dlouhých nocích. Který pigment jí měří délku tmy?', a:'Fytochrom', v:'Je to krátkodenní rostlina. Existují dvě formy fytochromu, které se mění působením červeného a dlouhovlnného červeného světla.'},
+ {o:'Který fytohormon hlavně udržuje pupeny barborky v dormanci?', m:['kyselina abscisová','ethylen','auxin','giberelin'], s:0, v:'Chlad její obsah v pupenech snižuje. Gibereliny naopak dormanci pomáhají ukončit.'},
+ {o:'Kolik sad chromozomů má výživné pletivo v semeni smrku?', a:'Jednu (je haploidní)', v:'Nahosemenné mají primární endosperm, který vzniká ze samičího gametofytu před oplozením. Krytosemenné mají endosperm obvykle triploidní.'},
+ {o:'Smrk nemá cévy. Kterými buňkami vede vodu?', a:'Cévicemi (tracheidami)', v:'Voda mezi nimi prochází dvojtečkami ve stěnách. Cévy (tracheje) jsou typické pro krytosemenné rostliny.'},
+ {o:'Poraněná vánoční hvězda roní bílou tekutinu. Ve kterých útvarech ji má?', a:'V mléčnicích', v:'Latex chrání pryšcovité rostliny před býložravci a může dráždit kůži.'},
+ {o:'Ozimá pšenice musí projít chladem, aby na jaře vykvetla. Jak se tomu říká?', m:['etiolace','abscise','vernalizace','gutace'], s:2, v:'Česky také jarovizace. Chlad epigeneticky umlčí geny, které kvetení brání.'},
+ {o:'Jaký typ plodu je mandarinka?', m:['malvice','hesperidium','peckovice','nažka'], s:1, v:'Je to zvláštní typ bobule. Jedlé dílky vyplňují šťavnaté váčky, silice jsou v nádržkách oplodí.'},
+ {o:'Co je botanicky kokosový ořech?', m:['peckovice','oříšek','tobolka','bobule'], s:0, v:'Kupujeme jen pecku se semenem. Kokosové mléko i dužina pocházejí z endospermu.'}]},
+{ id:'m_zivoci', n:'Zvířata v zimě', p:'Stavba těla, fyziologie a adaptace', q:[
+ {o:'Tepna v noze tučňáka předává teplo žíle, která vede hned vedle. Jak se princip jmenuje?', a:'Protiproudá výměna (tepla)', v:'Krev se do těla vrací předehřátá a nohy neztrácejí teplo. Stejný princip mají i rybí žábry při výměně plynů.'},
+ {o:'Jakou teplotu má voda u dna hlubšího zamrzlého rybníka, kde zimuje kapr?', m:['0 °C','4 °C','10 °C','−4 °C'], s:1, v:'Při 4 °C má voda největší hustotu, proto klesá ke dnu. Led je lehčí a plave.'},
+ {o:'Podle kterého pravidla mají příbuzní savci v chladnějších oblastech větší tělo?', m:['Allenova','Glogerova','Bergmannova','Haeckelova'], s:2, v:'Větší tělo má menší povrch vzhledem k objemu, a proto ztrácí méně tepla. Allenovo pravidlo mluví o uších a končetinách.'},
+ {o:'Sob je přežvýkavec. Která část jeho žaludku odpovídá žaludku člověka?', a:'Slez', v:'Bachor, čepec a kniha jsou předžaludky. V bachoru štěpí celulosu mikroorganismy.'},
+ {o:'Která tkáň vyrábí plchovi při probouzení teplo bez svalového třesu?', a:'Hnědá tuková tkáň', v:'Bílkovina termogenin (UCP1) v mitochondriích propustí protony mimo ATP-syntasu a energie se uvolní jako teplo.'},
+ {o:'Z čeho se skládá srdce kapra?', m:['z jedné síně a dvou komor','ze dvou síní a jedné komory','ze dvou síní a dvou komor','z jedné síně a jedné komory'], s:3, v:'Srdcem ryb prochází jen odkysličená krev, která pak míří do žaber.'},
+ {o:'Kterým orgánem kapr vyrovnává vztlak?', a:'Plynovým měchýřem', v:'U kapra je spojený s hltanem. Weberovy kůstky z něj navíc přenášejí zvuk do vnitřního ucha.'},
+ {o:'Ve které formě vylučuje vánoční husa většinu dusíku?', m:['jako kyselinu močovou','jako močovinu','jako amoniak','jako kreatin'], s:0, v:'Kyselina močová je málo rozpustná, takže pták ušetří vodu. Savci vylučují hlavně močovinu a většina ryb amoniak.'},
+ {o:'Osel z betléma je lichokopytník. Na kterém prstu stojí?', m:['na prvním','na druhém','na třetím','na pátém'], s:2, v:'Koňovití mají zachovaný jen třetí prst, kopyto je přeměněný drápek. Vůl je sudokopytník a stojí na třetím a čtvrtém.'},
+ {o:'Včely přečkají zimu v chomáči. Čím si vyrábějí teplo?', m:['třením křídel o sebe','stahy létacích svalů','kvašením medu','hnědým tukem'], s:1, v:'Svaly pracují, ale křídla stojí. Uprostřed chomáče je přes 20 °C a palivem je med.'}]},
+{ id:'m_telo', n:'Tělo o svátcích', p:'Co se v nás děje po večeři', q:[
+ {o:'Ve kterém orgánu se tvoří žluč, která pomáhá strávit smaženého kapra?', m:['ve žlučníku','ve slinivce','v játrech','ve dvanáctníku'], s:2, v:'Žlučník ji jen skladuje a zahušťuje. Soli žlučových kyselin tuk emulgují, štěpí ho pak lipasa.'},
+ {o:'Snědli jste talíř cukroví. Které buňky slinivky vyloučí inzulin?', a:'Beta-buňky (Langerhansových ostrůvků)', v:'Alfa-buňky vylučují glukagon, který glykémii naopak zvyšuje.'},
+ {o:'Který enzym v játrech mění ethanol ze svařáku na acetaldehyd?', a:'Alkoholdehydrogenasa', v:'Koenzymem je NAD<sup>+</sup>. Acetaldehyd pak oxiduje aldehyddehydrogenasa na kyselinu octovou.'},
+ {o:'Po svařáku se chodí častěji na záchod. Vyplavování kterého hormonu ethanol tlumí?', m:['vasopresinu (ADH)','inzulinu','adrenalinu','oxytocinu'], s:0, v:'Bez ADH se ve sběracích kanálcích ledvin vstřebá zpět méně vody a tělo se odvodňuje.'},
+ {o:'Který vitamin si kůže v prosinci u nás skoro nevyrobí?', a:'Vitamin D', v:'Chybí dost záření UVB, které v kůži mění 7-dehydrocholesterol na vitamin D<sub>3</sub>.'},
+ {o:'Z ucpaného komína uniká CO. Na který iont v hemoglobinu se váže?', a:'Na železnatý (Fe<sup>2+</sup>)', v:'Váže se zhruba 200krát pevněji než kyslík. Vzniká karboxyhemoglobin, který kyslík nepřenáší.'},
+ {o:'Který hormon vylučuje šišinka za dlouhých zimních nocí déle?', a:'Melatonin', v:'Vzniká z aminokyseliny tryptofanu přes serotonin. Světlo jeho tvorbu tlumí.'},
+ {o:'Který nerv řídí po štědrovečerní večeři trávení jako součást parasympatiku?', m:['trojklanný','lícní','sedací','bloudivý'], s:3, v:'Nervus vagus je desátý hlavový nerv. Zpomaluje srdce a podporuje pohyby střev i tvorbu trávicích šťáv.'},
+ {o:'Který hormon ze žaludku zvyšuje hlad ještě před večeří?', m:['leptin','ghrelin','sekretin','kalcitonin'], s:1, v:'Leptin z tukové tkáně působí opačně, dlouhodobě hlad tlumí.'},
+ {o:'Na mrazu vám zblednou prsty. Co se stalo s cévkami v kůži?', a:'Zúžily se (vazokonstrikce)', v:'Řídí to sympatikus. Krev zůstane v jádru těla a ztráty tepla klesnou.'}]},
+{ id:'m_bunka', n:'Buňka a mikrobi', p:'Kvasinky, viry a další hosté', q:[
+ {o:'Kolik molekul ATP čistě získá kvasinka z jedné glukosy při kvašení?', m:['2','4','12','asi 30'], s:0, v:'ATP vzniká jen při glykolýze. Při buněčném dýchání je zisk kolem 30 molekul.'},
+ {o:'Ve které části kvasinky probíhá alkoholové kvašení?', m:['v matrix mitochondrie','v jádře','v Golgiho aparátu','v cytosolu'], s:3, v:'Pyruvát se dekarboxyluje na acetaldehyd a ten se redukuje na ethanol. Tím se obnoví NAD<sup>+</sup> pro glykolýzu.'},
+ {o:'Která organela dodává energii bičíku kapří spermie?', a:'Mitochondrie', v:'Spermie kapra se rozhýbou až ve vodě, když klesne osmotický tlak okolí. Vydrží plavat jen desítky sekund.'},
+ {o:'Jaký genom má virus chřipky, který se o svátcích rád šíří?', m:['dvouvláknovou DNA','jednovláknovou RNA','plazmid','jednovláknovou DNA'], s:1, v:'Genom má osm úseků. Jejich promícháním mohou vznikat nové pandemické kmeny.'},
+ {o:'Který enzym viru chřipky blokuje oseltamivir, lék vyráběný i z badyánu?', m:['reverzní transkriptasu','DNA-ligasu','neuraminidasu','amylasu'], s:2, v:'Neuraminidasa uvolňuje nové viry z buňky. V názvu kmene H1N1 ji značí písmeno N.'},
+ {o:'Proč na chřipku nezabere penicilin?', a:'Chřipku způsobuje virus', v:'Penicilin brání stavbě bakteriální stěny z peptidoglykanu. Viry žádnou stěnu nemají.'},
+ {o:'Které bakterie vyrobí z nakrouhaného zelí zelí kysané?', a:'Bakterie mléčného kvašení', v:'Například laktobacily. Kyselina mléčná sníží pH a zastaví růst hnilobných bakterií.'},
+ {o:'Víno zapomenuté od Silvestra zkyslo na ocet. Který rod bakterií to způsobil?', m:['Rhizobium','Acetobacter','Escherichia','Clostridium'], s:1, v:'Oxiduje ethanol na kyselinu octovou a potřebuje k tomu kyslík. Není to tedy kvašení v pravém smyslu.'},
+ {o:'Kuba se vaří z krup a hub. Který polysacharid zpevňuje buněčné stěny hub?', m:['celulosa','murein','chitin','agar'], s:2, v:'Stejný polysacharid je i v kutikule členovců. Skládá se z jednotek N-acetylglukosaminu.'},
+ {o:'Proč jsou rozmražené maliny na dort měkké a pustí šťávu?', a:'Krystaly ledu protrhly buňky', v:'Poškodí se membrány i stěny a buňky ztratí turgor. Při rychlém zmrazení jsou krystaly menší a škody také.'}]},
+{ id:'m_genetika', n:'Genetika a evoluce', p:'Křížení, DNA a přírodní výběr', q:[
+ {o:'Alela N kapra je v sestavě NN letální. Jaký je mezi živými potomky Nn × Nn poměr Nn : nn?', m:['3 : 1','1 : 1','1 : 2 : 1','2 : 1'], s:3, v:'Čtvrtina zárodků (NN) uhyne. Alela N spolu s geny pro šupiny rozhoduje o tom, jestli bude kapr hladký nebo řádkový.'},
+ {o:'Santa má krevní skupinu 0 a jeho žena AB. Jaké skupiny mohou mít jejich děti?', a:'A nebo B', v:'Genotypy rodičů jsou ii a I<sup>A</sup>I<sup>B</sup>. Dítě tedy nemůže zdědit skupinu ani jednoho z rodičů.'},
+ {o:'Představte si, že červený nos je recesivní. Oba rodiče jsou heterozygoti. Jaká je šance na Rudolfa?', m:['1/4','1/2','3/4','1/8'], s:0, v:'Štěpný poměr fenotypů je 3 : 1. Rudolf by měl genotyp aa.'},
+ {o:'Tříbarevné kotě pod stromečkem bude skoro jistě samice. Na kterém chromozomu leží gen pro zrzavou barvu?', m:['na chromozomu Y','na chromozomu X','na chromozomu 1','v mitochondrii'], s:1, v:'V každé buňce samice je jeden chromozom X neaktivní (Barrovo tělísko). Proto vzniknou skvrny různých barev.'},
+ {o:'Zajíc bělák a liška polární v zimě zbělají, každý nezávisle. Jak se takový vývoj podobných znaků jmenuje?', a:'Konvergence (sbíhavý vývoj)', v:'Stejný selekční tlak vedl u vzdáleně příbuzných druhů k podobnému řešení.'},
+ {o:'Smrk má v tělních buňkách 24 chromozomů. Kolik jich má jeho samčí gameta?', a:'12', v:'Gamety jsou haploidní. Genom smrku je přitom asi šestkrát větší než lidský.'},
+ {o:'Barvoslepost je recesivní a vázaná na X. Matka je přenašečka, otec vidí dobře. Kolik synů nerozliší červené a zelené ozdoby?', m:['všichni','žádný','polovina','čtvrtina'], s:2, v:'Synové dostávají chromozom X vždy od matky. Dcery budou vidět dobře, polovina z nich bude přenašečkami.'},
+ {o:'Přepište templátové vlákno DNA <span class="nw">3′-TAC-5′</span> do mRNA.', a:'5′-AUG-3′', v:'Je to iniciační kodon. Kóduje methionin, kterým začíná překlad.'},
+ {o:'Děti nechávají Santovi mléko. Který enzym musí v dospělosti mít, aby ho strávil?', a:'Laktasu', v:'U většiny lidí její tvorba po dětství klesá. Mutace, které ji udržují, vznikly nezávisle v Evropě a v Africe.'},
+ {o:'V populaci skřítků v rovnováze má 9 % recesivní znak. Jaká je frekvence recesivní alely?', m:['0,09','0,3','0,7','0,91'], s:1, v:'Podle Hardyho–Weinbergova zákona je q<sup>2</sup> = 0,09, tedy q = 0,3. Heterozygotů je 2pq = 42 %.'}]},
+{ id:'m_roztoky', n:'Sníh, led, roztoky', p:'Obecná a fyzikální chemie', q:[
+ {o:'Které vazby drží molekuly vody v řídké mřížce ledu, takže led plave?', a:'Vodíkové', v:'Každá molekula v ledu váže čtyři sousedy. Po roztátí se část vazeb přeruší a molekuly se dostanou blíž k sobě.'},
+ {o:'Prádlo uschne i na mrazu. Jak se jmenuje přímá přeměna ledu v páru?', a:'Sublimace', v:'Stejně mizí suchý led, tedy pevný CO<sub>2</sub>. Opačný děj se jmenuje desublimace a vzniká jím jinovatka.'},
+ {o:'Která látka při stejné molalitě nejvíc sníží teplotu tuhnutí vody?', m:['glukosa','ethanol','NaCl','CaCl<sub>2</sub>'], s:3, v:'Rozhoduje počet částic. CaCl<sub>2</sub> disociuje na tři ionty, NaCl na dva a glukosa nedisociuje.'},
+ {o:'Uvolňuje se teplo, nebo se spotřebovává, když voda mrzne?', a:'Uvolňuje se', v:'Tuhnutí je exotermní děj, asi 334 kJ na kilogram. Sadaři proto při jarních mrazech kropí květy vodou.'},
+ {o:'Hřejivý polštářek s octanem sodným ztuhne po lupnutí plíškem. Jaký roztok v něm byl?', m:['přesycený','zředěný','nasycený','koloidní'], s:0, v:'Lupnutí spustí krystalizaci trihydrátu octanu sodného a uvolní se teplo. Povařením se polštářek obnoví.'},
+ {o:'Který děj zahřívá jednorázový ohřívač rukou se železným práškem?', a:'Oxidace železa', v:'Je to zrychlené rezavění. Sůl a uhlí v sáčku ho urychlují, kyslík jde ze vzduchu.'},
+ {o:'Citronová šťáva má pH 2, čistá voda pH 7. Kolikrát víc iontů H<sub>3</sub>O<sup>+</sup> je v litru šťávy?', m:['5krát','50krát','100 000krát','3,5krát'], s:2, v:'Stupnice pH je logaritmická. Rozdíl pěti jednotek znamená 10<sup>5</sup>.'},
+ {o:'Jaká disperzní soustava je zimní mlha?', m:['emulze','aerosol','suspenze','gel'], s:1, v:'Drobné kapičky vody jsou rozptýlené v plynu. Světlo na nich ukazuje Tyndallův jev.'},
+ {o:'Který plyn je v bombičkách do šlehačkové láhve?', m:['N<sub>2</sub>O','NO<sub>2</sub>','NH<sub>3</sub>','SO<sub>2</sub>'], s:0, v:'Oxid dusný se pod tlakem dobře rozpouští v tuku smetany. Jeho vdechování je nebezpečné.'},
+ {o:'Podle kterého zákona se v zavřené láhvi sektu rozpustí víc CO<sub>2</sub>?', m:['Hessova','Avogadrova','Daltonova','Henryho'], s:3, v:'Rozpustnost plynu roste s jeho parciálním tlakem. Po otevření tlak klesne a plyn uniká.'}]},
+{ id:'m_kovy', n:'Kovy a plameny', p:'Anorganická chemie kolem stromku', q:[
+ {o:'Hliník je neušlechtilý kov, a přesto alobal na vzduchu nekoroduje. Co ho chrání?', a:'Vrstvička oxidu hlinitého (Al<sub>2</sub>O<sub>3</sub>)', v:'Jev se jmenuje pasivace. Vrstvičku rozpustí kyselina i hydroxid, protože Al<sub>2</sub>O<sub>3</sub> je amfoterní.'},
+ {o:'Zvony se odlévají z bronzu. Který kov se do něj přidává k mědi?', a:'Cín', v:'Zvonovina má kolem 20 % cínu. Slitina mědi se zinkem je mosaz.'},
+ {o:'Olovo na lití se vyrábí z galenitu PbS. Jaké má v něm olovo oxidační číslo?', m:['I','II','IV','VI'], s:1, v:'Síra je tu ve formě sulfidu s oxidačním číslem −II. Stabilitu Pb<sup>II</sup> vysvětluje inertní elektronový pár.'},
+ {o:'Jak se jmenuje směs kyselin, která rozpustí i zlato tří králů?', a:'Lučavka královská', v:'Koncentrovaná HCl a HNO<sub>3</sub> v objemovém poměru 3 : 1. Vzniká kyselina tetrachloridozlatitá H[AuCl<sub>4</sub>].'},
+ {o:'Stříbrný příbor do Vánoc zčernal. Která látka na něm vznikla?', m:['AgCl','AgNO<sub>3</sub>','Ag<sub>2</sub>S','Ag<sub>2</sub>CO<sub>3</sub>'], s:2, v:'Vzniká působením sulfanu ze vzduchu nebo sirných látek z jídla. Pomůže alobal a horký roztok sody, hliník stříbro zredukuje.'},
+ {o:'Jaký vzorec má ztuhlá sádra v odlitém betlému?', m:['CaSO<sub>4</sub>·2H<sub>2</sub>O','CaCO<sub>3</sub>','Ca(OH)<sub>2</sub>','CaCl<sub>2</sub>'], s:0, v:'Pálená sádra CaSO<sub>4</sub>·½H<sub>2</sub>O vodu přijme zpět. Tuhnutí je exotermní, proto se odlitek zahřeje.'},
+ {o:'Nanočástice kterého kovu barví skleněné ozdoby rubínově červeně?', m:['hliníku','zinku','hořčíku','zlata'], s:3, v:'Barva souvisí s kmitáním elektronů na povrchu částic (plazmonová rezonance). Sklo obsahuje jen nepatrné množství zlata.'},
+ {o:'Hořící hořčík se nesmí hasit vodou. Který hořlavý plyn by vznikl?', a:'Vodík', v:'Mg + H<sub>2</sub>O → MgO + H<sub>2</sub>. Hoří i v CO<sub>2</sub>, hasí se proto suchým pískem.'},
+ {o:'Který vzácný plyn svítí ve výbojce červenooranžově?', a:'Neon', v:'Argon svítí modrofialově. Ostatní barvy „neonů“ vznikají jinými plyny nebo luminoforem na skle.'},
+ {o:'Modré diody ve světelném řetězu obsahují nitrid gallitý. Ve které skupině je gallium?', m:['v 1.','v 13.','v 14.','v 17.'], s:1, v:'Leží pod hliníkem a má tři valenční elektrony. Za modrou LED byla roku 2014 udělena Nobelova cena za fyziku.'}]},
+{ id:'m_organika', n:'Organika vůní', p:'Vzorce, izomery a reakce', q:[
+ {o:'Skořicový aldehyd má v řetězci dvojnou vazbu C=C. Který typ stereoizomerie to umožňuje?', a:'Geometrickou (cis-trans, E/Z)', v:'Ve skořici převládá <i>trans</i>-izomer, systematicky (<i>E</i>)-3-fenylprop-2-enal.'},
+ {o:'Eugenol z hřebíčku se barví roztokem FeCl<sub>3</sub>. Kterou skupinu tím dokazujeme?', m:['aldehydovou','karboxylovou','fenolovou –OH','aminovou'], s:2, v:'Fenoly tvoří s ionty Fe<sup>3+</sup> barevné komplexy. Alkoholy, například ethanol, takto nereagují.'},
+ {o:'Kolik chirálních center má molekula limonenu z pomerančové kůry?', m:['žádné','tři','dvě','jedno'], s:3, v:'Existují dva enantiomery. V citrusech převládá (<i>R</i>)-limonen, některé jehličnany obsahují (<i>S</i>)-limonen.'},
+ {o:'Vůně jehličí tvoří hlavně terpeny. Ze kterých pětiuhlíkatých jednotek se skládají?', a:'Z isoprenových', v:'Isopren je 2-methylbuta-1,3-dien. Monoterpeny, třeba pinen a limonen, mají dvě jednotky, tedy deset uhlíků.'},
+ {o:'Rumové aroma obsahuje ethyl-formiát. Ze které kyseliny a kterého alkoholu vznikne?', a:'Z kyseliny mravenčí a ethanolu', v:'Esterifikace je rovnovážná a katalyzuje ji silná kyselina:<br>HCOOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ HCOOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O'},
+ {o:'Parafín ve svíčce je směs alkanů. Jaký mají obecný vzorec?', m:['C<sub>n</sub>H<sub>2n</sub>','C<sub>n</sub>H<sub>2n+2</sub>','C<sub>n</sub>H<sub>2n−2</sub>','C<sub>n</sub>H<sub>n</sub>'], s:1, v:'Platí pro alkany bez cyklů. Delší řetězce mají silnější disperzní síly a vyšší teplotu tání.'},
+ {o:'Svíčky se vyrábějí i ze stearinu. Kolik uhlíků má kyselina stearová?', m:['18','12','14','20'], s:0, v:'Je to nasycená oktadekanová kyselina C<sub>17</sub>H<sub>35</sub>COOH. Palmitová má 16 uhlíků.'},
+ {o:'Vyrábíte dárkové mýdlo z tuku a hydroxidu sodného. Jak se reakce jmenuje?', a:'Zmýdelnění (saponifikace)', v:'Je to zásaditá hydrolýza esterů. Vedle sodných solí mastných kyselin vzniká glycerol.'},
+ {o:'Co vznikne redukcí aldehydové skupiny vanilinu?', m:['karboxylová kyselina','keton','primární alkohol','ester'], s:2, v:'Vznikne vanillylalkohol. Oxidací by naopak vznikla kyselina vanilová.'},
+ {o:'Ze kterého monomeru se vyrábí polystyrenové koule na stromeček?', a:'Ze styrenu (vinylbenzenu)', v:'Jde o polymeraci, při které se otevírá dvojná vazba a nevzniká vedlejší produkt. Pěnový polystyren je hlavně vzduch.'}]},
+{ id:'m_biochemie', n:'Biochemie cukroví', p:'Cukry, tuky, bílkoviny a enzymy', q:[
+ {o:'Včelí invertasa štěpí sacharosu vodou. Do které třídy enzymů patří?', m:['mezi ligasy','mezi hydrolasy','mezi transferasy','mezi isomerasy'], s:1, v:'Vzniká směs glukosy a fruktosy, kterou známe jako invertní cukr. Patří sem i trávicí amylasy, lipasy a proteasy.'},
+ {o:'Kterým činidlem dokážete škrob v bramborovém salátu?', a:'Roztokem jodu (Lugolovým)', v:'Jod se uloží do šroubovice amylosy a vznikne modrofialové zbarvení. Zahřátím zmizí.'},
+ {o:'Zredukuje cukr z cukřenky, tedy sacharosa, Fehlingovo činidlo?', a:'Ne', v:'Glukosa a fruktosa jsou spojené přes oba anomerní uhlíky. Reagovat začne až po hydrolýze.'},
+ {o:'Olej je kapalný, sádlo tuhé. Kterých mastných kyselin je v oleji víc?', a:'Nenasycených', v:'Dvojné vazby <i>cis</i> řetězec ohnou a molekuly se k sobě hůř skládají. Hydrogenací se olej ztuží.'},
+ {o:'Která látka je konečným produktem glykolýzy?', m:['citrát','acetyl-CoA','glycerol','pyruvát'], s:3, v:'Z jedné glukosy vzniknou dva pyruváty, dvě NADH a čistě dvě ATP. Do mitochondrií pokračuje pyruvát za přístupu kyslíku.'},
+ {o:'Kterou reakcí dokážete bílkoviny v kapřím mase fialovým zbarvením?', m:['biuretovou','Fehlingovou','jodoformovou','Tollensovou'], s:0, v:'Ionty Cu<sup>2+</sup> tvoří v zásaditém prostředí komplex s peptidovými vazbami.'},
+ {o:'Aspik ztuhne díky želatině. Ze které bílkoviny se želatina vyrábí?', a:'Z kolagenu', v:'Kolagen má trojitou šroubovici, která se varem rozplete. K jeho tvorbě tělo potřebuje vitamin C.'},
+ {o:'Ve které části mitochondrie probíhá Krebsův cyklus, který spaluje cukroví?', m:['na vnější membráně','v mezimembránovém prostoru','v matrix','na ribozomech'], s:2, v:'Výjimkou je sukcinátdehydrogenasa, ta sedí ve vnitřní membráně. Tam je i dýchací řetězec.'},
+ {o:'Do které skupiny látek patří theobromin z čokolády?', m:['mezi steroidy','mezi alkaloidy','mezi terpeny','mezi sacharidy'], s:1, v:'Je to methylxanthin podobný kofeinu. Psi ho odbourávají pomalu, proto je pro ně čokoláda jedovatá.'},
+ {o:'Ve které zásobní látce uloží játra glukosu z cukroví?', a:'V glykogenu', v:'Je to větvený polysacharid s vazbami α-1,4 a α-1,6. Když jsou zásoby plné, tvoří se z přebytku tuk.'}]},
+{ id:'m_vypocty', n:'Vánoční výpočty', p:'Připravte si kalkulačku', q:[
+ {o:'Zlatý dar váží 394 g. Kolik je to molů zlata?<br>M(Au) = 197 g/mol', a:'2 mol', v:'n = m / M = 394 / 197 = 2 mol. To je asi 1,2 · 10<sup>24</sup> atomů.'},
+ {o:'V troubě se rozložilo 0,1 mol NaHCO<sub>3</sub>. Kolik molů CO<sub>2</sub> vzniklo?<br>2 NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O', m:['0,2 mol','0,1 mol','0,05 mol','0,5 mol'], s:2, v:'Ze dvou molů NaHCO<sub>3</sub> vznikne jeden mol CO<sub>2</sub>. Vzniklo tedy poloviční látkové množství.'},
+ {o:'Kvasinky v těstě vytvořily 0,5 mol CO<sub>2</sub>. Jaký má objem za normálních podmínek?<br>V<sub>m</sub> = 22,4 l/mol', a:'11,2 litru', v:'V = n · V<sub>m</sub> = 0,5 · 22,4 = 11,2 l. V teplé troubě se plyn ještě roztáhne.'},
+ {o:'Do punče dáte 200 ml rumu se 40 % alkoholu a doplníte na 1 litr. Kolik objemových procent má punč?', a:'8 %', v:'V rumu je 0,4 · 200 = 80 ml ethanolu. 80 ml z 1 000 ml je 8 %.'},
+ {o:'Jaké pH má kyselina chlorovodíková o koncentraci 0,01 mol/l, kterou si skřítek spletl s octem?', m:['0,01','2','1','12'], s:1, v:'HCl je silná kyselina a disociuje úplně. pH = −log 0,01 = 2.'},
+ {o:'Připravujete 500 g 10% solanky na zledovatělý chodník. Kolik gramů soli navážíte?', a:'50 g', v:'m = w · m(roztoku) = 0,1 · 500 = 50 g. Vody bude 450 g.'},
+ {o:'Kolik molů CO<sub>2</sub> vznikne dokonalým spálením jednoho molu parafínu C<sub>25</sub>H<sub>52</sub>?', a:'25 mol', v:'C<sub>25</sub>H<sub>52</sub> + 38 O<sub>2</sub> → 25 CO<sub>2</sub> + 26 H<sub>2</sub>O'},
+ {o:'Kolik gramů ethanolu vznikne úplným zkvašením 180 g glukosy?<br>M(C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) = 180, M(ethanol) = 46 g/mol', m:['46 g','180 g','138 g','92 g'], s:3, v:'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2 C<sub>2</sub>H<sub>5</sub>OH + 2 CO<sub>2</sub>. Zbylých 88 g unikne jako CO<sub>2</sub>.'},
+ {o:'Kolik procent hmotnosti sádrovce CaSO<sub>4</sub>·2H<sub>2</sub>O tvoří voda?<br>M(sádrovec) = 172, M(voda) = 18 g/mol', m:['asi 21 %','asi 10 %','asi 36 %','asi 50 %'], s:0, v:'w = 2 · 18 / 172 = 0,209. Při mírném pálení sádrovec o většinu vody přijde.'},
+ {o:'Na baňku se vyloučilo 0,54 g stříbra. Kolik molů AgNO<sub>3</sub> se k tomu spotřebovalo?<br>M(Ag) = 108 g/mol', a:'0,005 mol', v:'n = 0,54 / 108 = 0,005 mol. Jeden mol AgNO<sub>3</sub> obsahuje jeden mol stříbra.'}]}
+];
+const ROZSTREL_M = [{o:'Jakou molární hmotnost má sacharosa z cukřenky? Tipujte bez počítání, v g/mol.', a:'342 g/mol', v:'C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> vznikne ze dvou hexos (2 · 180) odštěpením vody (18).'},
+{o:'Kolik genů pro bílkoviny má člověk?', a:'Asi 20 000', v:'Tvoří jen kolem 1 až 2 % genomu. Pšenice, ze které je mouka na cukroví, jich má přes sto tisíc.'}];
+
 const BARVY=['#c4222f','#1769c2','#16794a','#d98200','#7a35a8','#00838f','#8a4b1f','#c2297f'];
 const KVIZY={zvyky:{n:'Zvyky a věda',p:'Dvanáct kategorií: zvyky u nás i ve světě, biologie, chemie české pohádky a filmy z emotikonů.',kat:KATEGORIE,roz:ROZSTREL,sl:4},
-filmy:{n:'Filmy z emotikonů',p:'Dvě kategorie pohádek a čtyři kategorie filmů. Uhodnete je jen z obrázků?',kat:FILMY,roz:ROZSTREL_F,sl:3}};
+filmy:{n:'Filmy z emotikonů',p:'Dvě kategorie pohádek a čtyři kategorie filmů. Uhodnete je jen z obrázků?',kat:FILMY,roz:ROZSTREL_F,sl:3},
+maturita:{n:'Pro maturanty',p:'Pět kategorií z biologie a pět z chemie na úrovni maturity. Ke kvízu patří kalkulačka.',kat:MATURITA,roz:ROZSTREL_M,sl:5}};
 const Q=()=>KVIZY[S.kviz]||KVIZY.zvyky, KAT=()=>Q().kat, ROZ=()=>Q().roz[S.sada||0];
 const K=id=>KAT().find(k=>k.id===id), $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KLIC='vanocni-pub-kviz-2';
 const novy=()=>({ob:'uvod',kviz:'zvyky',tymy:['Sněhuláci','Perníčci','Kapři','Prskavky'],pocet:3,sada:0,cas:30,vys:{},zol:{},por:[],vyb:[],kat:null,i:0,fin:0,roz:null});
 let S=novy(), ulozena=null, zvuk=true, T=null;
-if(location.hash==='#filmy')S.kviz='filmy';
+const zHash=()=>{const h=location.hash.slice(1);if(KVIZY[h]&&h!==S.kviz){S.kviz=h;S.cas=h==='maturita'?45:30}};zHash();
 try{ulozena=JSON.parse(localStorage.getItem(KLIC));if(ulozena&&!ulozena.kviz)ulozena.kviz='zvyky'}catch(e){}
 const uloz=()=>{if(S.ob!=='uvod'&&S.ob!=='prehled')try{localStorage.setItem(KLIC,JSON.stringify(S))}catch(e){}};
 const body=(t,k)=>(S.vys[k]?.[t]||0)*(S.zol[t]===k?2:1);
@@ -404,6 +523,13 @@ knihy:ik(`<path d="M32 16C24 9 14 9 6 12V52C14 49 24 49 32 56C40 49 50 49 58 52V
 koledy:ik(`<path d="M32 8C18 8 18 26 16 36Q15 44 9 48H55Q49 44 48 36C46 26 46 8 32 8ZM32 4V8M26 53A6 6 0 0 0 38 53M20 38H44"/>`+d([25,30],[32,30],[39,30]))};
 
 IKONY.ceskefilmy=IKONY.komedie;
+Object.assign(IKONY,{m_rostliny:IKONY.zelen,m_zivoci:IKONY.zvirata,m_kovy:IKONY.lesk,m_biochemie:IKONY.kuchyne,
+m_telo:ik(`<path d="M32 56C10 42 6 30 8 21C11 9 26 8 32 20C38 8 53 9 56 21C58 30 54 42 32 56ZM9 33H22L27 23L35 43L40 33H55"/>`),
+m_bunka:ik(`<circle cx="32" cy="32" r="26"/><circle cx="26" cy="28" r="9"/><ellipse cx="44" cy="42" rx="8" ry="5" transform="rotate(-35 44 42)"/><path d="M14 44q5-4 9 1t9 1"/>`+d([26,28,3],[42,20],[49,28],[34,50])),
+m_genetika:ik(`<path d="M18 5C18 22 46 24 46 37C46 48 18 46 18 60M46 5C46 22 18 24 18 37C18 48 46 46 46 60M21 12H43M24 33H40M24 41H40M21 55H43"/>`),
+m_roztoky:ik([0,60,120,180,240,300].map(a=>`<path transform="rotate(${a} 32 32)" d="M32 32V6M32 15L25 9M32 15L39 9M32 23L27 19M32 23L37 19"/>`).join('')),
+m_organika:ik(`<path d="M32 22L47 31V48L32 57L17 48V31ZM32 22V12M47 31L56 26M17 48L8 53"/><circle cx="32" cy="39.5" r="9"/>`+d([32,8,3.4],[59,24,3],[5,55,3])),
+m_vypocty:ik(`<rect x="12" y="5" width="40" height="54" rx="5"/><path d="M20 13H44V23H20Z"/>`+d([22,33,2.6],[32,33,2.6],[42,33,2.6],[22,42,2.6],[32,42,2.6],[42,42,2.6],[22,51,2.6],[32,51,2.6],[42,51,2.6]))});
 
 /* zvuk */
 let ac;const AC=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();return ac};
@@ -451,7 +577,7 @@ function zpet(){switch(S.ob){
  kresli()}
 const A={dal,zpet,cas:casPrepni,
  tymu(n){n=+n;cti();while(S.tymy.length<n)S.tymy.push(['Sněhuláci','Perníčci','Kapři','Prskavky','Sobi','Rolničky','Jmelí','Vločky'].find(x=>!S.tymy.includes(x))||'Tým '+(S.tymy.length+1));S.tymy.length=n;kresli()},
- kviz(k){cti();S.kviz=k;history.replaceState(null,'',k==='filmy'?'#filmy':location.pathname);kresli()},
+ kviz(k){cti();if(k!==S.kviz)S.cas=k==='maturita'?45:30;S.kviz=k;history.replaceState(null,'',k==='zvyky'?location.pathname:'#'+k);kresli()},
  pocet(n){cti();S.pocet=+n;kresli()},sada(n){cti();S.sada=n-1;kresli()},sekund(n){cti();S.cas=+n;kresli()},
  start(){cti();S={...novy(),kviz:S.kviz,tymy:S.tymy.map((x,i)=>x.trim()||'Tým '+(i+1)),pocet:S.pocet,sada:S.sada,cas:S.cas,ob:'deska'};kresli()},
  obnov(){S=ulozena;kresli()},
@@ -470,7 +596,7 @@ function cti(){document.querySelectorAll('.tymy input').forEach((e,i)=>S.tymy[i]
 /* vykreslení */
 const tl=(a,t,c='',v='')=>`<button class="${c}" data-a="${a}" data-v="${v}">${t}</button>`;
 const lista=(stred,dalsi)=>`<div class="lista">${tl('zpet','Zpět','tichy')}<span class="m">${stred}</span>${tl('zvuk',zvuk?'Zvuk zapnut':'Zvuk vypnut','tichy')}${tl('cela','Celá obrazovka','tichy')}${dalsi?tl('dal',dalsi,'hl'):''}</div>`;
-const moznosti=(q,r)=>`<ol class="moz">${q.m.map((x,i)=>`<li class="${r&&i===q.s?'ok':''}"><b>${'ABCD'[i]}</b>${x}</li>`).join('')}</ol>`;
+const moznosti=(q,r)=>`<ol class="moz">${q.m.map((x,i)=>`<li class="${r&&i===q.s?'ok':''}"><b>${'ABCD'[i]}</b><span>${x}</span></li>`).join('')}</ol>`;
 const volba=(a,hod,vyb,pop)=>hod.map((h,i)=>`<button data-a="${a}" data-v="${h}" aria-pressed="${h===vyb}">${pop?pop[i]:h}</button>`).join('');
 const poradi=()=>S.tymy.map((_,t)=>t).sort((a,b)=>celkem(b)-celkem(a)||(b===S.roz)-(a===S.roz));
 const O={

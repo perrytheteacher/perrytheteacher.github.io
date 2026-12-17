@@ -18,3 +18,4 @@ Další články postupně doplňujeme.
 
 - [Vánoční pub kvíz](/vanocni-kviz/) – týmová hra na promítání: zvyky a tradice u nás i ve světě, biologie, chemie a české filmy z emotikonů.
 - [Vánoční filmy z emotikonů](/vanocni-kviz/#filmy) – týmová hra s filmovými rébusy.
+- [Vánoční kvíz pro maturanty](/vanocni-kviz/#maturita) – týmová hra s biologií a chemií na úrovni maturity.
